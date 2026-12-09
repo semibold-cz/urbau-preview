@@ -1,0 +1,2425 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="robots" content="noindex"><title>Lokalita Vlasatice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300&family=Zalando+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Vlasatice site (Webflow), only the rules the parts below use ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  font-family: sans-serif;
+}
+body {
+  margin: 0;
+}
+article, aside, details, figcaption, figure, footer, header, hgroup, main, menu, nav, section, summary {
+  display: block;
+}
+a {
+  background-color: #0000;
+}
+a:active, a:hover {
+  outline: 0;
+}
+b, strong {
+  font-weight: bold;
+}
+h1 {
+  margin: .67em 0;
+  font-size: 2em;
+}
+img {
+  border: 0;
+}
+button, input, optgroup, select, textarea {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+}
+button {
+  overflow: visible;
+}
+button, select {
+  text-transform: none;
+}
+button, html input[type="button"], input[type="reset"] {
+  -webkit-appearance: button;
+  cursor: pointer;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  height: 100%;
+}
+body {
+  color: #333;
+  background-color: #fff;
+  min-height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+img {
+  vertical-align: middle;
+  max-width: 100%;
+  display: inline-block;
+}
+.w-inline-block {
+  max-width: 100%;
+  display: inline-block;
+}
+h1, h2, h3, h4, h5, h6 {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+h1 {
+  margin-top: 20px;
+  font-size: 38px;
+  line-height: 44px;
+}
+h2 {
+  margin-top: 20px;
+  font-size: 32px;
+  line-height: 36px;
+}
+h3 {
+  margin-top: 20px;
+  font-size: 24px;
+  line-height: 30px;
+}
+h4 {
+  margin-top: 10px;
+  font-size: 18px;
+  line-height: 24px;
+}
+h5 {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+h6 {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 18px;
+}
+p {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+button, [type="button"], [type="reset"] {
+  cursor: pointer;
+  -webkit-appearance: button;
+  border: 0;
+}
+.w-dropdown {
+  text-align: left;
+  z-index: 900;
+  margin-left: auto;
+  margin-right: auto;
+  display: inline-block;
+  position: relative;
+}
+.w-dropdown-btn, .w-dropdown-toggle, .w-dropdown-link {
+  vertical-align: top;
+  color: #222;
+  text-align: left;
+  white-space: nowrap;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 20px;
+  text-decoration: none;
+  position: relative;
+}
+.w-dropdown-toggle {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  padding-right: 40px;
+  display: inline-block;
+}
+.w-dropdown-toggle:focus {
+  outline: 0;
+}
+:root {
+  --_theme---background--primary: var(--vlasatice--cream);
+  --font-family--body: "Zalando Sans", sans-serif;
+  --_theme---text--primary: var(--vlasatice--forest);
+  --_typography---body--body-font-size: 1rem;
+  --_typography---body--body-line-height: var(--font-height--xlarge);
+  --_typography---body--body-font-weight: var(--font-weight--normal);
+  --_typography---body--body-letter-spacing: var(--letter-spacing--default);
+  --_layout---spacing--none: 0rem;
+  --font-family--heading: "Zalando Sans", sans-serif;
+  --_typography---h1--h1-font-size: 4rem;
+  --_typography---h1--h1-line-height: var(--font-height--small);
+  --_typography---h1--h1-font-weight: var(--font-weight--normal);
+  --_typography---h1--h1-letter-spacing: var(--letter-spacing--default);
+  --_typography---h2--h2-font-size: 2.5rem;
+  --_typography---h2--h2-line-height: var(--font-height--medium);
+  --_typography---h2--h2-font-weight: var(--font-weight--normal);
+  --_typography---h2--h2-letter-spacing: var(--letter-spacing--default);
+  --_typography---h3--h3-font-size: 2rem;
+  --_typography---h3--h3-line-height: var(--font-height--medium);
+  --_typography---h3--h3-font-weight: var(--font-weight--normal);
+  --_typography---h3--h3-letter-spacing: var(--letter-spacing--default);
+  --_typography---h4--h4-font-size: 1.5rem;
+  --_typography---h4--h4-line-height: var(--font-height--large);
+  --_typography---h4--h4-font-weight: var(--font-weight--bold);
+  --_typography---h4--h4-letter-spacing: var(--letter-spacing--default);
+  --_typography---h5--h5-font-size: 1.25rem;
+  --_typography---h5--h5-line-height: var(--font-height--xlarge);
+  --_typography---h5--h5-font-weight: var(--font-weight--bold);
+  --_typography---h5--h5-letter-spacing: var(--letter-spacing--default);
+  --_typography---h6--h6-font-size: 1rem;
+  --_typography---h6--h6-line-height: var(--font-height--xlarge);
+  --_typography---h6--h6-font-weight: var(--font-weight--bold);
+  --_typography---h6--h6-letter-spacing: var(--letter-spacing--default);
+  --_theme---link--primary: var(--vlasatice--green);
+  --_layout---spacing--small: 1rem;
+  --_layout---spacing--xxsmall: .25rem;
+  --font-weight--medium: 500;
+  --_theme---border--primary: var(--neutral--neutral-light);
+  --_typography---font-size--medium: 1.25rem;
+  --font-height--xlarge: 1.5;
+  --_layout---spacing--medium: 2rem;
+  --_layout---spacing--global-padding: 2.5rem;
+  --_sizes---max-width--small: 20rem;
+  --_layout---spacing--xlarge: 4rem;
+  --_layout---spacing--xsmall: .5rem;
+  --_layout---spacing--xhuge: 8rem;
+  --_layout---spacing--xxhuge: 12rem;
+  --_layout---spacing--huge: 6rem;
+  --_layout---spacing--large: 3rem;
+  --_layout---spacing--xxlarge: 5rem;
+  --_layout---spacing--tiny: .125rem;
+  --_sizes---border-radius--small: .25rem;
+  --brand--orange: #a24820;
+  --_sizes---icon--small: 1rem;
+  --_sizes---icon--large: 2.5rem;
+  --font-weight--semi-bold: 600;
+  --neutral--neutral-light: #eee;
+  --_sizes---border-radius--medium: .5rem;
+  --_theme---text--alternate: var(--vlasatice--linen);
+  --_theme---text--secondary: var(--vlasatice--moss);
+  --_theme---system--success-background: var(--others--green-light);
+  --_theme---system--success-text: var(--others--green-dark);
+  --neutral--black: #000;
+  --_sizes---container--small: 48rem;
+  --_sizes---icon--medium: 2rem;
+  --font-weight--normal: 400;
+  --_layout---section-padding--small: 3rem;
+  --_typography---font-size--tiny: .75rem;
+  --_sizes---max-width--xxlarge: 80rem;
+  --font-weight--light: 300;
+  --_sizes---max-width--xsmall: 16rem;
+  --_typography---font-size--regular: 1rem;
+  --font-weight--xbold: 800;
+  --font-weight--bold: 700;
+  --_sizes---max-width--medium: 32rem;
+  --_sizes---max-width--large: 48rem;
+  --_theme---background--alternate: var(--vlasatice--green);
+  --vlasatice--forest: #2e392f;
+  --_typography---font-size--small: .875rem;
+  --_sizes---max-width--xlarge: 64rem;
+  --_theme---background--secondary: var(--vlasatice--sage);
+  --_layout---section-padding--large: 8rem;
+  --_typography---font-size--large: 1.5rem;
+  --_sizes---container--large: 80rem;
+  --_theme---system--error-background: var(--others--red-light);
+  --_theme---system--error-text: var(--others--red-dark);
+  --_sizes---max-width--xxsmall: 12rem;
+  --_theme---border--block-quote\<deleted\|variable-a5e47467-43be-0a09-f589-3f3a7d3eee60\>: var(--neutral--neutral-light);
+  --_theme---button-primary--background: var(--vlasatice--green);
+  --_theme---button-primary--text: var(--vlasatice--cream);
+  --_theme---button-secondary--background: var(--neutral--white);
+  --_theme---button-secondary--text: var(--neutral--black);
+  --_layout---section-padding--medium: 5rem;
+  --_sizes---container--medium: 64rem;
+  --_theme---system--warning-background: var(--others--yellow-light);
+  --_theme---system--warning-text: var(--others--yellow-dark);
+  --_sizes---grid-columns--xsmall: 15rem;
+  --_sizes---grid-columns--small: 20rem;
+  --_sizes---grid-columns--medium: 30rem;
+  --_sizes---grid-columns--large: 40rem;
+  --relume-library-lite--rl-black: black;
+  --relume-library-lite--rl-white: white;
+  --_theme---background--dark: var(--vlasatice--green-dark);
+  --vlasatice--cream: #f8f5f1;
+  --font-height--small: 1.1;
+  --_sizes---border-radius--large: 1rem;
+  --neutral--neutral: #666;
+  --_theme---border--secondary: var(--vlasatice--green);
+  --neutral--white: #fff;
+  --neutral--neutral-dark: #444;
+  --vlasatice--sage: #d1d4bf;
+  --vlasatice--linen: #f4eee3;
+  --vlasatice--moss: #4d574a;
+  --vlasatice--green: #4e6650;
+  --vlasatice--green-dark: #334c35;
+  --font-family--accent: Fraunces, sans-serif;
+  --brand--orange-light: #e7d0c4;
+  --brand--orange-dark: #7c3717;
+  --neutral--transparent: transparent;
+  --brand--orange-darker: #4f2310;
+  --others--green-light: #cef5ca;
+  --others--green-dark: #114e0b;
+  --others--yellow-light: #fcf8d8;
+  --others--yellow-dark: #5e5515;
+  --others--red-light: #f8e4e4;
+  --others--red-dark: #3b0b0b;
+  --font-weight--thin: 100;
+  --font-weight--xlight: 200;
+  --font-weight--black: 900;
+  --font-height--medium: 1.2;
+  --font-height--large: 1.4;
+  --letter-spacing--tighter: -.02em;
+  --letter-spacing--tight: -.01em;
+  --letter-spacing--default: 0em;
+  --letter-spacing--wide: .01em;
+  --letter-spacing--wider: .02em;
+  --_theme---link--secondary: var(--neutral--black);
+  --_sizes---focus--width: .125px;
+  --_sizes---focus--offset: .125px;
+  --_theme---button-primary--background-hover: var(--vlasatice--green-dark);
+  --_theme---button-secondary--background-hover: var(--neutral--neutral-light);
+  --_theme---system--focus-state: var(--vlasatice--green);
+  --_theme---system--selection-text: var(--vlasatice--cream);
+  --_theme---system--selection-background: var(--vlasatice--green);
+}
+body {
+  background-color: var(--_theme---background--primary);
+  font-family: var(--font-family--body);
+  color: var(--_theme---text--primary);
+  font-size: var(--_typography---body--body-font-size);
+  line-height: var(--_typography---body--body-line-height);
+  font-weight: var(--_typography---body--body-font-weight);
+  letter-spacing: var(--_typography---body--body-letter-spacing);
+}
+h1 {
+  margin-top: var(--_layout---spacing--none);
+  margin-bottom: var(--_layout---spacing--none);
+  font-family: var(--font-family--heading);
+  font-size: var(--_typography---h1--h1-font-size);
+  line-height: var(--_typography---h1--h1-line-height);
+  font-weight: var(--_typography---h1--h1-font-weight);
+  letter-spacing: var(--_typography---h1--h1-letter-spacing);
+}
+h2 {
+  margin-top: var(--_layout---spacing--none);
+  margin-bottom: var(--_layout---spacing--none);
+  font-family: var(--font-family--heading);
+  font-size: var(--_typography---h2--h2-font-size);
+  line-height: var(--_typography---h2--h2-line-height);
+  font-weight: var(--_typography---h2--h2-font-weight);
+  letter-spacing: var(--_typography---h2--h2-letter-spacing);
+}
+h3 {
+  margin-top: var(--_layout---spacing--none);
+  margin-bottom: var(--_layout---spacing--none);
+  font-family: var(--font-family--heading);
+  font-size: var(--_typography---h3--h3-font-size);
+  line-height: var(--_typography---h3--h3-line-height);
+  font-weight: var(--_typography---h3--h3-font-weight);
+  letter-spacing: var(--_typography---h3--h3-letter-spacing);
+}
+h4 {
+  margin-top: var(--_layout---spacing--none);
+  margin-bottom: var(--_layout---spacing--none);
+  font-family: var(--font-family--heading);
+  font-size: var(--_typography---h4--h4-font-size);
+  line-height: var(--_typography---h4--h4-line-height);
+  font-weight: var(--_typography---h4--h4-font-weight);
+  letter-spacing: var(--_typography---h4--h4-letter-spacing);
+}
+h5 {
+  margin-top: var(--_layout---spacing--none);
+  margin-bottom: var(--_layout---spacing--none);
+  font-family: var(--font-family--heading);
+  font-size: var(--_typography---h5--h5-font-size);
+  line-height: var(--_typography---h5--h5-line-height);
+  font-weight: var(--_typography---h5--h5-font-weight);
+  letter-spacing: var(--_typography---h5--h5-letter-spacing);
+}
+h6 {
+  font-family: var(--font-family--heading);
+  font-size: var(--_typography---h6--h6-font-size);
+  line-height: var(--_typography---h6--h6-line-height);
+  font-weight: var(--_typography---h6--h6-font-weight);
+  letter-spacing: var(--_typography---h6--h6-letter-spacing);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+p {
+  margin-bottom: var(--_layout---spacing--none);
+}
+a {
+  color: var(--_theme---link--primary);
+}
+img {
+  object-fit: cover;
+  border-radius: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  display: inline-block;
+}
+.container-large {
+  width: 100%;
+  max-width: 85rem;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.padding-global {
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+}
+.eyebrow_text {
+  color: var(--vlasatice--moss);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.eyebrow_text.is-light {
+  color: #faf9f6;
+}
+.navbar_brand {
+  z-index: 902;
+  align-items: center;
+  text-decoration: none;
+  display: flex;
+  position: relative;
+}
+.button {
+  grid-column-gap: .375rem;
+  grid-row-gap: .375rem;
+  background-color: var(--vlasatice--green);
+  color: var(--_theme---button-primary--text);
+  text-align: center;
+  letter-spacing: .02em;
+  text-transform: none;
+  border-radius: 999px;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  padding: .8rem 1.5rem .75rem;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .15s cubic-bezier(.23, 1, .32, 1);
+  display: flex;
+}
+.button:hover {
+  background-color: var(--vlasatice--green-dark);
+}
+.button:active {
+  transform: scale(.97);
+}
+.menu-icon_line {
+  background-color: var(--vlasatice--cream);
+  width: 40px;
+  height: 2px;
+  transition: transform .7s cubic-bezier(.19, 1, .22, 1), background-color 1s undefined;
+}
+.navbar_right {
+  z-index: 901;
+  grid-column-gap: 2.25rem;
+  grid-row-gap: 20px;
+  align-items: center;
+  display: flex;
+  position: relative;
+}
+.navbar_component {
+  z-index: 100;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.navbar_logo {
+  border-radius: 0;
+  width: auto;
+  height: 3rem;
+}
+.navbar_logo.is-dark {
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.menu-icon {
+  grid-column-gap: 6px;
+  grid-row-gap: 14px;
+  flex-direction: column;
+  justify-content: center;
+  width: 40px;
+  height: 30px;
+  display: flex;
+}
+.navbar_inner {
+  z-index: 1000;
+  justify-content: space-between;
+  align-items: center;
+  height: 7.0625rem;
+  display: flex;
+  position: relative;
+}
+.navbar_menu-toggle {
+  z-index: 901;
+  background-color: #0000;
+  padding: 0;
+  position: relative;
+}
+.heading-accent {
+  font-family: var(--font-family--accent);
+  text-align: left;
+  padding-left: 1em;
+  font-size: 1.15em;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1;
+  display: block;
+}
+.heading-accent.no-padding {
+  padding-left: 0;
+}
+.section-header_title {
+  grid-row-gap: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  display: flex;
+}
+.section-header_title.is-relative {
+  z-index: 2;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: sticky;
+}
+.section-header_title.is-relative.is-sticky {
+  top: 9rem;
+}
+.navbar_bg {
+  background-color: var(--vlasatice--linen);
+  transform-style: preserve-3d;
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, -100%, 0);
+}
+.navbar_cta {
+  z-index: 902;
+  position: relative;
+}
+.section_lokalita-hero {
+  background-color: var(--vlasatice--forest);
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+.lokalita-hero_image-wrapper {
+  position: absolute;
+  inset: 0;
+}
+.lokalita-hero_image {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.lokalita-hero_overlay {
+  background-image: linear-gradient(#2e392f4d 0%, #2e392f00 30%, #2e392fbf 100%);
+  position: absolute;
+  inset: 0;
+}
+.lokalita-hero_component {
+  z-index: 1;
+  grid-row-gap: 4rem;
+  flex-direction: column;
+  padding-top: 12rem;
+  padding-bottom: 6rem;
+  display: flex;
+  position: relative;
+}
+.lokalita-hero_content {
+  grid-row-gap: 1.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 64rem;
+  display: flex;
+}
+.lokalita-hero_lead {
+  color: #f8f5f1d9;
+  max-width: 32rem;
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+.section_lokalita-amenities {
+  background-color: var(--vlasatice--cream);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.lokalita-amenities_component {
+  grid-column-gap: 6rem;
+  grid-row-gap: 0rem;
+  grid-template-rows: auto;
+  grid-template-columns: 5fr 7fr;
+  align-items: start;
+  display: grid;
+}
+.lokalita-amenities_grid {
+  grid-column-gap: 3rem;
+  grid-row-gap: 3.5rem;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 7.5rem;
+  padding-bottom: 7.5rem;
+  display: grid;
+}
+.lokalita-amenities_column {
+  flex-direction: column;
+  max-width: 38rem;
+  display: flex;
+}
+.lokalita-amenities_title {
+  border-bottom: 1px solid var(--vlasatice--sage);
+  color: var(--vlasatice--forest);
+  grid-area: 1 / 2 / 2 / 3;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.lokalita-amenities_list {
+  flex-direction: column;
+  grid-area: 2 / 2 / 3 / 3;
+  display: flex;
+}
+.lokalita-amenities_row {
+  grid-column-gap: 1rem;
+  border-bottom: 1px solid var(--vlasatice--sage);
+  color: var(--vlasatice--forest);
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: .875rem;
+  padding-bottom: .875rem;
+  font-size: 1rem;
+  line-height: 1.35;
+  display: flex;
+}
+.lokalita-amenities_time {
+  color: var(--vlasatice--moss);
+  text-align: right;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: .875rem;
+}
+.lokalita-amenities_aside {
+  background-color: var(--vlasatice--sage);
+  background-image: url("assets/site/6ad863468c421503ae675dfb_vlasatice-ornament-grid-light-30.svg");
+  background-position: 0 0;
+  background-repeat: repeat;
+  background-size: auto 100vh;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
+  row-gap: 3rem;
+  min-height: 0;
+  margin-left: min(-2.5rem, 42.5rem - 50vw);
+  padding: 7.5rem 3rem 3rem max(2.5rem, 50vw - 42.5rem);
+  display: flex;
+  position: relative;
+  overflow: visible;
+}
+.lokalita-amenities_ornament {
+  z-index: 0;
+  opacity: .3;
+  width: 100%;
+  display: none;
+  position: absolute;
+  inset: 0% auto auto 0%;
+}
+.subpage-hero_heading {
+  color: var(--vlasatice--forest);
+  letter-spacing: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 5.25rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.subpage-hero_heading.is-light {
+  color: var(--vlasatice--cream);
+}
+@media screen and (min-width: 1920px) {
+.subpage-hero_heading {
+    font-size: 4vw;
+}
+}
+@media screen and (max-width: 991px) {
+body {
+    --_typography---body--body-font-size: 1rem;
+    --_typography---body--body-line-height: var(--font-height--xlarge);
+    --_typography---body--body-font-weight: var(--font-weight--normal);
+    --_typography---body--body-letter-spacing: var(--letter-spacing--default);
+    --_typography---h1--h1-font-size: 4rem;
+    --_typography---h1--h1-line-height: var(--font-height--small);
+    --_typography---h1--h1-font-weight: var(--font-weight--normal);
+    --_typography---h1--h1-letter-spacing: var(--letter-spacing--default);
+    --_typography---h2--h2-font-size: 2.5rem;
+    --_typography---h2--h2-line-height: var(--font-height--medium);
+    --_typography---h2--h2-font-weight: var(--font-weight--normal);
+    --_typography---h2--h2-letter-spacing: var(--letter-spacing--default);
+    --_typography---h3--h3-font-size: 2rem;
+    --_typography---h3--h3-line-height: var(--font-height--medium);
+    --_typography---h3--h3-font-weight: var(--font-weight--normal);
+    --_typography---h3--h3-letter-spacing: var(--letter-spacing--default);
+    --_typography---h4--h4-font-size: 1.5rem;
+    --_typography---h4--h4-line-height: var(--font-height--large);
+    --_typography---h4--h4-font-weight: var(--font-weight--bold);
+    --_typography---h4--h4-letter-spacing: var(--letter-spacing--default);
+    --_typography---h5--h5-font-size: 1.25rem;
+    --_typography---h5--h5-line-height: var(--font-height--xlarge);
+    --_typography---h5--h5-font-weight: var(--font-weight--bold);
+    --_typography---h5--h5-letter-spacing: var(--letter-spacing--default);
+    --_typography---h6--h6-font-size: 1rem;
+    --_typography---h6--h6-line-height: var(--font-height--xlarge);
+    --_typography---h6--h6-font-weight: var(--font-weight--bold);
+    --_typography---h6--h6-letter-spacing: var(--letter-spacing--default);
+    --_typography---font-size--medium: 1.25rem;
+    --_typography---font-size--tiny: .75rem;
+    --_typography---font-size--regular: 1rem;
+    --_typography---font-size--small: .875rem;
+    --_typography---font-size--large: 1.5rem;
+    --_layout---spacing--none: 0rem;
+    --_layout---spacing--small: 1rem;
+    --_layout---spacing--xxsmall: .25rem;
+    --_layout---spacing--medium: 1.5rem;
+    --_layout---spacing--global-padding: 2.5rem;
+    --_layout---spacing--xlarge: 3rem;
+    --_layout---spacing--xsmall: .5rem;
+    --_layout---spacing--xhuge: 6rem;
+    --_layout---spacing--xxhuge: 8rem;
+    --_layout---spacing--huge: 5rem;
+    --_layout---spacing--large: 2.5rem;
+    --_layout---spacing--xxlarge: 4rem;
+    --_layout---spacing--tiny: .125rem;
+    --_layout---section-padding--small: 3rem;
+    --_layout---section-padding--large: 6rem;
+    --_layout---section-padding--medium: 4rem;
+}
+.section-header_title.is-relative.is-sticky {
+    top: auto;
+}
+.lokalita-hero_component {
+    grid-row-gap: 3rem;
+    padding-top: 10rem;
+    padding-bottom: 5rem;
+}
+.section_lokalita-amenities {
+    padding-top: 0;
+    padding-bottom: 4rem;
+}
+.lokalita-amenities_component {
+    grid-column-gap: 0rem;
+    grid-row-gap: 0rem;
+    grid-template-columns: 1fr;
+}
+.lokalita-amenities_grid {
+    grid-row-gap: 3rem;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 4rem;
+    padding-bottom: 0;
+}
+.lokalita-amenities_aside {
+    background-image: none;
+    row-gap: 2.5rem;
+    min-height: 0;
+    margin-left: -2.5rem;
+    margin-right: -2.5rem;
+    padding: 5rem 2.5rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+}
+.lokalita-amenities_ornament {
+    max-width: 20rem;
+    display: block;
+}
+}
+@media screen and (max-width: 767px) {
+body {
+    --_typography---body--body-font-size: 1rem;
+    --_typography---body--body-line-height: var(--font-height--xlarge);
+    --_typography---body--body-font-weight: var(--font-weight--normal);
+    --_typography---body--body-letter-spacing: var(--letter-spacing--default);
+    --_typography---h1--h1-font-size: 2.5rem;
+    --_typography---h1--h1-line-height: var(--font-height--small);
+    --_typography---h1--h1-font-weight: var(--font-weight--normal);
+    --_typography---h1--h1-letter-spacing: var(--letter-spacing--default);
+    --_typography---h2--h2-font-size: 2rem;
+    --_typography---h2--h2-line-height: var(--font-height--medium);
+    --_typography---h2--h2-font-weight: var(--font-weight--normal);
+    --_typography---h2--h2-letter-spacing: var(--letter-spacing--default);
+    --_typography---h3--h3-font-size: 1.5rem;
+    --_typography---h3--h3-line-height: var(--font-height--medium);
+    --_typography---h3--h3-font-weight: var(--font-weight--normal);
+    --_typography---h3--h3-letter-spacing: var(--letter-spacing--default);
+    --_typography---h4--h4-font-size: 1.25rem;
+    --_typography---h4--h4-line-height: var(--font-height--large);
+    --_typography---h4--h4-font-weight: var(--font-weight--bold);
+    --_typography---h4--h4-letter-spacing: var(--letter-spacing--default);
+    --_typography---h5--h5-font-size: 1rem;
+    --_typography---h5--h5-line-height: var(--font-height--xlarge);
+    --_typography---h5--h5-font-weight: var(--font-weight--bold);
+    --_typography---h5--h5-letter-spacing: var(--letter-spacing--default);
+    --_typography---h6--h6-font-size: .875rem;
+    --_typography---h6--h6-line-height: var(--font-height--xlarge);
+    --_typography---h6--h6-font-weight: var(--font-weight--bold);
+    --_typography---h6--h6-letter-spacing: var(--letter-spacing--default);
+    --_typography---font-size--medium: 1.25rem;
+    --_typography---font-size--tiny: .75rem;
+    --_typography---font-size--regular: 1rem;
+    --_typography---font-size--small: .875rem;
+    --_typography---font-size--large: 1.25rem;
+    --_layout---spacing--none: 0rem;
+    --_layout---spacing--small: 1rem;
+    --_layout---spacing--xxsmall: .25rem;
+    --_layout---spacing--medium: 1.25rem;
+    --_layout---spacing--global-padding: 1.25rem;
+    --_layout---spacing--xlarge: 2rem;
+    --_layout---spacing--xsmall: .5rem;
+    --_layout---spacing--xhuge: 5rem;
+    --_layout---spacing--xxhuge: 6rem;
+    --_layout---spacing--huge: 4rem;
+    --_layout---spacing--large: 1.5rem;
+    --_layout---spacing--xxlarge: 3rem;
+    --_layout---spacing--tiny: .125rem;
+    --_layout---section-padding--small: 3rem;
+    --_layout---section-padding--large: 5rem;
+    --_layout---section-padding--medium: 3rem;
+}
+.padding-global {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+.navbar_logo {
+    height: 2.5rem;
+}
+.navbar_inner {
+    height: 5.625rem;
+}
+.navbar_cta {
+    display: none;
+}
+.lokalita-hero_component {
+    padding-bottom: 3rem;
+}
+.lokalita-amenities_grid {
+    grid-row-gap: 2.5rem;
+    grid-template-columns: 1fr;
+}
+.lokalita-amenities_title {
+    font-size: 1.25rem;
+}
+.lokalita-amenities_aside {
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    padding-top: 4rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+.lokalita-amenities_ornament {
+    max-width: 12rem;
+}
+.subpage-hero_heading {
+    font-size: 3.25rem;
+}
+}
+@media screen and (max-width: 479px) {
+.heading-accent {
+    font-size: 1em;
+}
+.subpage-hero_heading {
+    font-size: 2.5rem;
+}
+}
+/* Site custom code (site-head.html, navbar-embed.html, site-footer.html section 3) */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--vlasatice--sage); color: var(--vlasatice--forest); }
+* { -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: none; }
+[tabindex]:not([tabindex="-1"]):focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--vlasatice--green); outline-offset: 2px; }
+@media (max-width: 991px) { .navbar_menu-toggle { padding: 0.4375rem 0.125rem; margin: -0.4375rem -0.125rem; } }
+.navbar_menu-toggle { display: block; }
+.navbar_bg { transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1); }
+.navbar_logo { transition: opacity 1s cubic-bezier(0.19, 1, 0.22, 1); }
+.navbar_component.is-scrolled .navbar_bg { transform: translate3d(0, 0, 0); }
+.navbar_component.is-scrolled .navbar_logo { opacity: 0; }
+.navbar_component.is-scrolled .navbar_logo.is-dark { opacity: 1; }
+.navbar_component.is-scrolled .menu-icon_line { background-color: var(--vlasatice--forest); }
+@media (prefers-reduced-motion: reduce) { .navbar_bg, .navbar_logo, .menu-icon_line { transition: none; } }
+
+/* Map section inside the page: the site's global img rule (cover, 100% x 100%) must not reach the map's own
+   images, and the attribution moves below the fixed navbar on phones */
+.sm img { width: auto; height: auto; object-fit: fill; }
+.sm { --sm-nav: 5.625rem; }
+@media (min-width: 768px) { .sm { --sm-nav: 7.0625rem; } }
+
+</style>
+<style>
+  /* Layout: the Lokalita section of the Vlasatice site as one pinned scroll stage with a live 3D map;
+     copy card bottom on phones, left on desktop. Single light look on purpose: it mirrors the website. */
+  :root {
+    --cream: #f8f5f1; --linen: #efe9df; --sage: #d1d4bf; --forest: #2e392f; --moss: #4d574a; --green: #4e6650;
+    --font-body: "Zalando Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-accent: "Fraunces", Georgia, "Times New Roman", serif;
+    --ease-move: cubic-bezier(.23, 1, .32, 1);
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--moss); }
+  .card-title em, .lbl.is-water span { font-family: var(--font-accent); font-style: italic; font-weight: 300; }
+
+  /* ---------- MapLibre, the few rules it needs (its stylesheet cannot be loaded here) ---------- */
+  .maplibregl-map { position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  .maplibregl-canvas-container, .maplibregl-canvas { position: absolute; left: 0; top: 0; }
+  .maplibregl-canvas { outline: none; }
+  /* Own overlays inside the map element: routes canvas, then pins and labels (positioned by map.project) */
+  .sm-routes { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .mk { position: absolute; top: 0; left: 0; will-change: transform; pointer-events: none; }
+
+  /* ---------- pinned stage ---------- */
+  .sm { position: relative; }
+  .sm-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--linen); }
+  .sm-map { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease-out; }
+  .sm-map.is-ready { opacity: 1; }
+  .sm-map, .sm-map * { touch-action: pan-y; }
+
+  .lbl span { display: block; font-size: 13px; color: var(--moss); white-space: nowrap; text-shadow: 0 0 2px var(--linen), 0 0 6px var(--linen), 0 0 10px var(--linen); transition: opacity .3s ease-out; }
+  .lbl.is-city span { font-size: 17px; font-weight: 500; color: var(--forest); }
+  .lbl.is-water span { font-size: 20px; color: #2c4741; text-shadow: 0 0 6px rgba(248, 245, 241, .7); }
+  /* Pins are zero-size markers centred on the place; the dot sits on the point, the pill beside it */
+  .pin { width: 0; height: 0; }
+  .pin > span { position: absolute; left: -7px; top: 0; transform: translateY(-50%); display: flex; align-items: center; gap: 8px; transition: opacity .3s ease-out; }
+  .pin.is-home > span { left: -9px; }
+  .pin.is-left > span { left: auto; right: -7px; }
+  .pin i { width: 14px; height: 14px; border-radius: 50%; background: var(--forest); box-shadow: 0 0 0 3px var(--cream); flex: none; }
+  .pin b { background: var(--forest); color: var(--cream); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 400; white-space: nowrap; }
+  .pin b strong { font-weight: 500; }
+  .pin.is-home i { width: 18px; height: 18px; background: var(--green); }
+  .pin.is-done b { background: var(--cream); color: var(--forest); box-shadow: 0 1px 2px rgba(46, 57, 47, .15); }
+  .pin.is-left > span { flex-direction: row-reverse; }
+  /* Aqualand stands out (client feedback point 5): the water colour of its area on the map, a larger pill with waves */
+  .pin.is-feature i { width: 16px; height: 16px; background: #2f7d86; }
+  .pin.is-feature b { display: flex; align-items: center; gap: 6px; background: #2f7d86; font-size: 15px; padding: 7px 14px; }
+  .pin.is-feature b svg { width: 18px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  /* Walking destinations in the village: light pills with a line icon, the name and the minutes. On a phone the name
+     and the minutes without the icon: the icons alone did not say which place is which (Nicolas, 3. 12. 2026). */
+  .pin.is-foot i { width: 10px; height: 10px; box-shadow: 0 0 0 2px var(--cream); }
+  .pin.is-foot > span { left: -5px; }
+  .pin.is-foot.is-left > span { right: -5px; }
+  .pin.is-foot.is-up > span, .pin.is-foot.is-down > span { left: 0; gap: 4px; }
+  .pin.is-foot.is-up > span { flex-direction: column-reverse; transform: translate(-50%, calc(-100% + 5px)); }
+  .pin.is-foot.is-down > span { flex-direction: column; transform: translate(-50%, -5px); }
+  .pin.is-foot b { display: flex; align-items: center; gap: 5px; background: var(--cream); color: var(--forest); font-size: 12px; padding: 4px 10px 4px 8px; box-shadow: 0 1px 3px rgba(46, 57, 47, .22); }
+  .pin.is-foot b svg { width: 16px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-aspect-ratio: 1/1) { .pin.is-foot b svg { display: none; } .pin.is-foot b { padding: 4px 10px; } }
+  .pin.is-feature.is-done b { background: var(--cream); color: #2f7d86; }
+  .is-off > span { opacity: 0; }
+
+  .sm-clouds { position: absolute; inset: 0; pointer-events: none; }
+  /* Full cover at the end: the clouds alone leave a gap in the middle */
+  .sm-veil { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 50%, #fbf9f5 0%, var(--cream) 60%, #f1ece3 100%); opacity: 0; will-change: opacity; }
+  .sm-clouds img { position: absolute; left: 50%; width: 125%; margin-left: -62.5%; max-width: none; will-change: transform, opacity; }
+  .sm-clouds .c1 { top: -8%; }
+  .sm-clouds .c2 { bottom: -12%; transform: scaleY(-1); }
+  @media (max-aspect-ratio: 1/1) { .sm-clouds img { width: 350%; margin-left: -175%; } .sm-clouds .c1 { top: 0; } .sm-clouds .c2 { bottom: 0; } }
+  .sm-title { position: absolute; left: 0; right: 0; top: 18%; text-align: center; pointer-events: none; will-change: transform, opacity; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .sm-title h2 { margin: 0; font-weight: 400; font-size: clamp(36px, 6vw, 76px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+  .sm-title h2 em { font-family: var(--font-accent); font-style: italic; font-weight: 300; }
+  .sm-title p { margin: 14px 0 0; color: var(--moss); }
+  /* Buttons are the site's own: .button (green pill) and .button.is-secondary (green outline that fills on hover),
+     with the values of the Webflow classes, so the test page matches without the site CSS. No arrow: on the site
+     an arrow only marks a link to another site, a download or prev/next. Hover only where there is a real pointer. */
+  .sm .button { display: inline-flex; align-items: center; justify-content: center; width: max-content; margin: 0; border: 0; appearance: none;
+    font: 400 1.125rem/1.2 var(--font-body); letter-spacing: .02em; text-decoration: none; cursor: pointer; pointer-events: auto;
+    border-radius: 999px; padding: .8rem 1.5rem .75rem; background-color: var(--green); color: var(--cream);
+    transition: background-color .15s var(--ease-move), color .15s var(--ease-move), transform .15s var(--ease-move); -webkit-tap-highlight-color: transparent; }
+  .sm .button:active { transform: scale(.97); }
+  .sm .button.is-secondary { background-color: transparent; color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+  @media (hover: hover) and (pointer: fine) {
+    .sm .button:hover { background-color: #334c35; }
+    .sm .button.is-secondary:hover { background-color: var(--green); color: var(--cream); }
+  }
+  .sm .button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  /* Skip: the intro's only action, so the full green button there; on the cards the outline one, the stop's
+     content comes first. Both jump to the house picker. */
+  .sm-title .button { margin-top: 20px; }
+  .card-actions .button { margin-top: 14px; }
+  /* Style proposals (#styl-a, #styl-b): blur at the top and bottom of the map (tilt-shift, the scene reads as
+     a model on a table) and small drawn icons in the place labels */
+  .sm-tilt { position: absolute; inset: 0; pointer-events: none; -webkit-backdrop-filter: blur(var(--tilt, 3px)); backdrop-filter: blur(var(--tilt, 3px));
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 34%, transparent 70%, #000 100%); mask-image: linear-gradient(to bottom, #000 0%, transparent 34%, transparent 70%, #000 100%); }
+  .lbl span svg { display: inline-block; width: 20px; height: 16px; margin-right: 6px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  /* Orthophoto at the Vlasatice stop: plain images laid on the ground with a projective CSS transform */
+  .sm-ortho { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; pointer-events: none; visibility: hidden; will-change: transform, opacity; }
+  .sm-loading { position: absolute; left: 0; right: 0; bottom: 40%; text-align: center; font-size: 13px; color: var(--moss); transition: opacity .3s ease-out; pointer-events: none; }
+  .sm-loading.is-done { opacity: 0; }
+
+  /* Site plan render at the end: waits under the clouds, which part to show it */
+  .sm-render { position: absolute; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+  .sm-render.is-in { pointer-events: auto; }
+  .sm-render-box { position: absolute; }
+  .sm-render-box img, .sm-render-box svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  .sm-render polygon { fill: rgba(248, 245, 241, 0); stroke: rgba(248, 245, 241, 0); stroke-width: 6; cursor: pointer; transition: fill .15s var(--ease-move), stroke .15s var(--ease-move); }
+  .sm-render polygon.is-hint { stroke: rgba(248, 245, 241, .55); }
+  .sm-render polygon.is-active, .sm-render polygon:focus-visible { fill: rgba(248, 245, 241, .32); stroke: var(--cream); outline: none; }
+  @media (hover: hover) and (pointer: fine) { .sm-render polygon:hover { fill: rgba(248, 245, 241, .32); stroke: var(--cream); } }
+
+  /* Copy card: one card, text swapped per stop */
+  /* Compact on purpose (client feedback 2. 12. 2026, „tabulka trochu zavazí“): on a computer it sits in the
+     top left corner under the navbar, on a phone it is a low strip at the bottom; the camera keeps the places
+     it shows clear of it (fitStop) */
+  .sm-card { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    background: var(--cream); border-radius: 8px; padding: 14px 16px 16px; overflow: hidden; transition: opacity .3s ease-out, transform .7s cubic-bezier(.19, 1, .22, 1); }
+  .sm-card.is-off { opacity: 0; transform: translateY(16px); pointer-events: none; }
+  .card-bar { position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: var(--green); transform-origin: 0 0; transform: scaleX(0); }
+  .card-title { font-size: 24px; line-height: 1.08; margin: 4px 0 6px; letter-spacing: -.01em; }
+  .card-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; color: var(--moss); font-size: 15px; }
+  .card-meta strong { font-size: 24px; font-weight: 500; color: var(--forest); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .card-text { margin: 0; color: var(--moss); font-size: 15px; }
+  .card-meta .card-sub { flex-basis: 100%; font-size: 14px; }
+  /* The walkable 3D viewer over the whole page, opened from the 3D stop; faded in once it has drawn the same view */
+  .sm-3d { position: fixed; inset: 0; z-index: 2000; border: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .6s ease-out; background: transparent; }
+  .sm-3d.is-on { opacity: 1; pointer-events: auto; }
+  /* "Projít se areálem" right on the site: a large pill with a pulsing ring, placed over the site every frame */
+  .sm-walk { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 10px; padding: 13px 22px 13px 16px; border: 0; border-radius: 999px;
+    background: var(--forest); color: var(--cream); font: inherit; font-size: 17px; line-height: 1.1; white-space: nowrap; cursor: pointer;
+    box-shadow: 0 8px 28px rgba(46, 57, 47, .32); opacity: 0; pointer-events: none; transition: opacity .35s ease-out; will-change: transform; }
+  .sm-walk.is-on { opacity: 1; pointer-events: auto; }
+  .sm-walk svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sm-walk svg circle { fill: currentColor; stroke: none; }
+  .sm-walk::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 2px var(--forest); animation: sm-walk-ring 1.9s ease-out infinite; }
+  @keyframes sm-walk-ring { from { transform: scale(1); opacity: .6; } to { transform: scale(1.12, 1.45); opacity: 0; } }
+  @media (hover: hover) and (pointer: fine) { .sm-walk:hover { background: var(--green); } }
+  .sm-walk:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .sm-walk::before { animation: none; } .sm-walk { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .sm-3d { transition: none; } }
+  /* Photos of the places (client feedback 2. 12. 2026, point 7). Free photos from Wikimedia Commons for the
+     preview (sources in zdroje.md next to the photos), credited under the card as their licences ask. On a phone one small photo
+     beside the text keeps the strip low. */
+  .card-photo { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin: 2px 0 12px; }
+  .card-photo[hidden], .card-credit[hidden] { display: none; }
+  .card-photo figure { position: relative; margin: 0; }
+  /* a wide strip (2 : 1) keeps the card low, the client asked for a smaller card (point 2); two photos side by side are 4 : 3 */
+  .card-photo img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 4px; background: #e4e1d4; }
+  .card-photo figure + figure img, .card-photo figure:has(+ figure) img { aspect-ratio: 4 / 3; }
+  .card-photo figcaption { position: absolute; left: 6px; bottom: 6px; background: rgba(46, 57, 47, .82); color: var(--cream); border-radius: 999px; padding: 2px 9px; font-size: 12px; white-space: nowrap; }
+  .card-credit { margin: 10px 0 0; font-size: 10.5px; line-height: 1.35; color: var(--moss); opacity: .8; }
+  .card-credit a { color: inherit; }
+  /* Phone (Nicolas, 3. 12. 2026: the card was „crazy obrovská“): a low strip without the category line, a small
+     square photo, the skip as a text link, the way into the 3D only on the site itself (the large button there) */
+  @media (max-aspect-ratio: 1/1) {
+    .sm-card { padding: 12px 14px 10px; }
+    .sm-card .eyebrow { display: none; }
+    .card-title { font-size: 20px; margin: 0 0 4px; }
+    .card-meta { font-size: 14px; gap: 2px 10px; }
+    .card-meta strong { font-size: 20px; }
+    .card-meta .card-sub { font-size: 13px; }
+    .card-text { font-size: 14px; line-height: 1.35; }
+    .card-photo { float: right; width: 64px; margin: 2px 0 4px 10px; }
+    .card-photo img, .card-photo figure:has(+ figure) img { aspect-ratio: 1 / 1; }
+    .card-photo figure + figure, .card-photo figcaption { display: none; }
+    .card-actions .button { margin-top: 6px; }
+    #card3d { display: none; }
+    #cardSkip { background: none; border: 0; box-shadow: none; padding: 0; min-height: 0; font-size: 13px; color: var(--moss); text-decoration: underline; text-underline-offset: 2px; }
+    .card-credit { margin-top: 4px; font-size: 9.5px; }
+  }
+  @media (min-aspect-ratio: 1/1) {
+    .sm-card { left: max(40px, env(safe-area-inset-left, 0px)); right: auto; bottom: auto; top: calc(var(--sm-nav, 0px) + 24px); width: 340px; padding: 20px 24px 22px; }
+    .sm-card.is-off { transform: translateY(-16px); }
+    /* Site plan at the end: the card goes to the bottom left corner (Nicolas, 2. 12. 2026) */
+    .sm-card.is-plan { top: auto; bottom: max(32px, env(safe-area-inset-bottom, 0px)); }
+    .sm-card.is-plan.is-off { transform: translateY(16px); }
+    .card-title { font-size: 30px; }
+    .card-meta strong { font-size: 28px; }
+  }
+
+  /* Preview only (client feedback 2. 12. 2026, point 1): switch between the gradual and the original zoom into
+     Vlasatice, so the two can be compared; goes before the map moves to the site */
+  .sm-compare { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 22px; display: flex; gap: 2px; padding: 3px;
+    background: var(--cream); border-radius: 999px; box-shadow: 0 1px 3px rgba(46, 57, 47, .18); font-size: 12px; }
+  .sm-compare span { padding: 5px 4px 5px 10px; color: var(--moss); }
+  .sm-compare button { border: 0; background: none; font: inherit; color: var(--forest); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+  .sm-compare button[aria-pressed="true"] { background: var(--forest); color: var(--cream); }
+  @media (max-aspect-ratio: 1/1) { .sm-compare { display: none; } }   /* on a phone it was one more thing in the way */
+  .sm-attrib { position: absolute; right: max(8px, env(safe-area-inset-right, 0px)); bottom: 4px; font-size: 10px; color: var(--moss); opacity: .7; pointer-events: none; }
+  .sm-attrib .s { display: none; }
+  @media (max-aspect-ratio: 1/1) {
+    .sm-attrib { right: auto; left: max(16px, env(safe-area-inset-left, 0px)); top: calc(var(--sm-nav, 0px) + 6px); bottom: auto; font-size: 9px; white-space: nowrap; }
+    .sm-attrib .l { display: none; } .sm-attrib .s { display: inline; }   /* one short line on a phone */
+  }
+
+  .hud { position: fixed; z-index: 1000; top: max(8px, env(safe-area-inset-top, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); font: 12px/1.35 ui-monospace, Menlo, monospace;
+    background: var(--forest); color: var(--cream); padding: 6px 10px; border-radius: 6px; white-space: pre; }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    .sm-clouds { display: none; }
+    .sm-render, .sm-card, .lbl span, .pin > span { transition: none; }
+  }
+</style>
+
+<div data-wf--navbar--variant="base" class="navbar_component"><div aria-hidden="true" class="navbar_bg"></div><div class="padding-global"><div class="container-large"><div class="navbar_inner"><a href="https://vlasatice.webflow.io/" target="_blank" rel="noopener" class="navbar_brand"><img src="assets/site/6ac6350141a8fab191d24fbb_vlasatice-logo-light.svg" alt="Bydlení Vlasatice" class="navbar_logo"/><img src="assets/site/6ac63501981a484b55367e6a_vlasatice-logo-dark.svg" aria-hidden="true" alt="Bydlení Vlasatice" class="navbar_logo is-dark"/></a><div class="navbar_right"><div class="navbar_cta"><a href="https://vlasatice.webflow.io/byty" target="_blank" rel="noopener" class="button w-inline-block"><div>Prohlédnout nabídku</div></a></div><div data-delay="0" data-hover="false" class="w-dropdown"><a href="https://vlasatice.webflow.io/lokalita" target="_blank" rel="noopener" aria-label="Menu, celý web v nové záložce" class="navbar_menu-toggle w-dropdown-toggle"><div class="menu-icon"><div class="menu-icon_line is-top"></div><div class="menu-icon_line is-bottom"></div></div></a></div></div></div></div></div></div><section data-navbar-transparent="true" class="section_lokalita-hero"><div class="lokalita-hero_image-wrapper"><img src="assets/site/6b081e7e9e65b4d1cf75d706_vlasatice-lokalita-hero-letecky-v2.webp" sizes="100vw" srcset="assets/site/6b081e7e9e65b4d1cf75d706_vlasatice-lokalita-hero-letecky-v2-p-800.webp 800w, assets/site/6b081e7e9e65b4d1cf75d706_vlasatice-lokalita-hero-letecky-v2-p-1080.webp 1080w, assets/site/6b081e7e9e65b4d1cf75d706_vlasatice-lokalita-hero-letecky-v2-p-1600.webp 1600w, assets/site/6b081e7e9e65b4d1cf75d706_vlasatice-lokalita-hero-letecky-v2.webp 1920w" alt="Nová čtvrť ve Vlasaticích a krajina jižní Moravy s Pálavou, vizualizace" class="lokalita-hero_image"/></div><div class="lokalita-hero_overlay"></div><div class="padding-global"><div class="container-large"><div class="lokalita-hero_component"><div class="lokalita-hero_content"><div class="eyebrow_text is-light">Lokalita</div><h1 class="subpage-hero_heading is-light">Vlasatice jsou <span class="heading-accent">vesnice se vším všudy</span></h1><p class="lokalita-hero_lead">Žijte tam, kde se potkává klid jižní Moravy s<!-- --> <!-- -->dostupností Brna. 30&nbsp;minut autem do centra, 11&nbsp;minut do Pohořelic.</p></div></div></div></div></section>
+<section class="sm" id="sm" aria-label="Mapa okolí Vlasatic">
+  <div class="sm-stage" id="stage">
+    <div class="sm-map" id="map" aria-hidden="true"></div>
+    <div class="sm-render" id="render">
+      <div class="sm-render-box" id="renderBox">
+        <img src="assets/situace-letecky.webp" alt="Letecký pohled na Bydlení Vlasatice od parku, vizualizace" decoding="async">
+        <svg id="plan" viewBox="0 0 3072 1920" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
+    <div class="sm-clouds" id="clouds" aria-hidden="true">
+      <div class="sm-veil" id="veil"></div>
+      <img class="c1" src="assets/cloud-1.webp" alt="" decoding="async">
+      <img class="c2" src="assets/cloud-2.webp" alt="" decoding="async">
+    </div>
+    <div class="sm-title" id="title">
+      <h2>Jižní Morava <em>za humny</em></h2>
+      <p>Scrollujte</p>
+      <button type="button" class="button" id="titleSkip">Přeskočit na výběr domu</button>
+    </div>
+    <div class="sm-loading" id="loading">Načítám mapu…</div>
+    <div class="sm-card is-off" id="card" aria-live="polite">
+      <div class="card-bar" id="cardBar"></div>
+      <div class="card-photo" id="cardPhoto" hidden></div>
+      <div class="eyebrow" id="cardEyebrow"></div>
+      <div class="card-title" id="cardTitle"></div>
+      <div class="card-meta" id="cardMeta"></div>
+      <div class="card-actions">
+        <button type="button" class="button" id="card3d" hidden>Projít se areálem</button>
+        <button type="button" class="button is-secondary" id="cardSkip">Přeskočit na výběr domu</button>
+        <a class="button" id="cardLink" href="https://vlasatice.webflow.io/byty" target="_blank" rel="noopener" hidden>Detail domu</a>
+      </div>
+      <p class="card-credit" id="cardCredit" hidden></p>
+    </div>
+    <button type="button" class="sm-walk" id="walkCta" aria-label="Projít se areálem ve 3D"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="4" r="2"/><path d="M9.5 22l2.2-7.2 3.3 3.2V22M7 12.5l3.4-4.2 4.1 1.1 2.8 3.3M11.7 14.8l-1-6.4"/></svg><span>Projít se areálem</span></button>
+    <div class="sm-compare" id="compare" role="group" aria-label="Přiblížení k Vlasaticím"><span>Přiblížení</span><button type="button" data-v="gradual" aria-pressed="true">Pozvolné</button><button type="button" data-v="fast" aria-pressed="false">Původní</button></div>
+    <div class="sm-attrib"><span class="l">© OpenStreetMap contributors · terén Mapzen Terrain Tiles, Copernicus EU-DEM · ortofoto © ČÚZK</span><span class="s">© OpenStreetMap contributors · Mapzen, EU-DEM · ČÚZK</span></div>
+  </div>
+</section>
+<section class="section_lokalita-amenities"><div class="padding-global"><div class="container-large"><div class="lokalita-amenities_component"><div class="lokalita-amenities_aside"><div class="section-header_title is-relative is-sticky"><div class="eyebrow_text">Občanská vybavenost</div><h2>Co najdete<span class="heading-accent no-padding">v<!-- --> <!-- -->okolí</span></h2></div><img src="assets/site/6ac749a19ba839aebfeb84f9_vlasatice-ornament-grid-light.svg" loading="lazy" alt="" class="lokalita-amenities_ornament"/></div><div class="lokalita-amenities_grid"><div class="lokalita-amenities_column"><h3 class="lokalita-amenities_title">Vzdělávání</h3><div class="lokalita-amenities_list"><div class="lokalita-amenities_row"><div>MŠ Vlasatice</div><div class="lokalita-amenities_time">5<!-- --> <!-- -->min pěšky</div></div><div class="lokalita-amenities_row"><div>ZŠ Pohořelice</div><div class="lokalita-amenities_time">10<!-- --> <!-- -->min autem</div></div><div class="lokalita-amenities_row"><div>Gymnázium Pohořelice</div><div class="lokalita-amenities_time">10<!-- --> <!-- -->min autem</div></div></div></div><div class="lokalita-amenities_column"><h3 class="lokalita-amenities_title">Nákupy a<!-- --> <!-- -->služby</h3><div class="lokalita-amenities_list"><div class="lokalita-amenities_row"><div>Potraviny Vlasatice</div><div class="lokalita-amenities_time">3<!-- --> <!-- -->min pěšky</div></div><div class="lokalita-amenities_row"><div>Supermarkety Pohořelice</div><div class="lokalita-amenities_time">8<!-- --> <!-- -->min autem</div></div><div class="lokalita-amenities_row"><div>Obchodní centra Brno</div><div class="lokalita-amenities_time">24<!-- --> <!-- -->min autem</div></div></div></div><div class="lokalita-amenities_column"><h3 class="lokalita-amenities_title">Sport a<!-- --> <!-- -->příroda</h3><div class="lokalita-amenities_list"><div class="lokalita-amenities_row"><div>Nové Mlýny, vodní sporty</div><div class="lokalita-amenities_time">15<!-- --> <!-- -->min autem</div></div><div class="lokalita-amenities_row"><div>Pálava, turistika a<!-- --> <!-- -->kolo</div><div class="lokalita-amenities_time">20<!-- --> <!-- -->min autem</div></div><div class="lokalita-amenities_row"><div>Cyklostezky jižní Moravy</div><div class="lokalita-amenities_time">10<!-- --> <!-- -->min</div></div></div></div><div class="lokalita-amenities_column"><h3 class="lokalita-amenities_title">Doprava</h3><div class="lokalita-amenities_list"><div class="lokalita-amenities_row"><div>Autobus do Brna</div><div class="lokalita-amenities_time">zastávka 200<!-- --> <!-- -->m</div></div><div class="lokalita-amenities_row"><div>Vlak Pohořelice</div><div class="lokalita-amenities_time">10<!-- --> <!-- -->min autem</div></div><div class="lokalita-amenities_row"><div>Letiště Brno</div><div class="lokalita-amenities_time">20<!-- --> <!-- -->min autem</div></div></div></div></div></div></div></div></section>
+<script>
+// Navbar state, as on the site (site-footer.html section 3): transparent over the hero, linen bar further down
+(function () {
+  var nav = document.querySelector('.navbar_component'), ticking = false;
+  function update() { ticking = false; nav.classList.toggle('is-scrolled', window.scrollY > window.innerHeight * 0.75); }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update); update();
+})();
+</script>
+
+
+<script>
+// Starts every download the map needs at once, before the MapLibre library (which blocks the page while it
+// loads) and in parallel: the map data and all 30 terrain tiles. The terrain then reaches MapLibre from
+// memory (see the vdem protocol below), so the warm-up never waits for the network tile by tile.
+window.__pre = (function () {
+  var base = new URL('assets/', document.baseURI).href, dem = {};
+  ["10/558/350", "10/558/351", "10/558/352", "10/559/350", "10/559/351", "10/559/352", "11/1116/701", "11/1116/702", "11/1116/703", "11/1116/704", "11/1116/705", "11/1117/701", "11/1117/702", "11/1117/703", "11/1117/704", "11/1117/705", "11/1118/701", "11/1118/702", "11/1118/703", "11/1118/704", "11/1118/705", "11/1119/701", "11/1119/702", "11/1119/703", "11/1119/704", "11/1119/705", "8/139/87", "8/139/88", "9/279/175", "9/279/176"].forEach(function (k) {
+    dem[k] = fetch(base + 'dem/' + k + '.png').then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { return null; });
+  });
+  var t0 = performance.now();
+  return { dem: dem, t0: t0, map: fetch(base + 'map.json').then(function (r) { return r.json(); }) };
+})();
+</script>
+<script src="vendor/maplibre-gl.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ROUTES = {"pohorelice": {"min": 11, "km": 10.1, "coords": [[16.4886, 48.9336], [16.4886, 48.93207], [16.48876, 48.93176], [16.48952, 48.93106], [16.49137, 48.93194], [16.49166, 48.93206], [16.49204, 48.93211], [16.51577, 48.93211], [16.52277, 48.93144], [16.52438, 48.93139], [16.52657, 48.93141], [16.52768, 48.93152], [16.52982, 48.93192], [16.53112, 48.93235], [16.53181, 48.93184], [16.53341, 48.93106], [16.53377, 48.93097], [16.5342, 48.93104], [16.53388, 48.93139], [16.5334, 48.93216], [16.53313, 48.93301], [16.53309, 48.93378], [16.53354, 48.93608], [16.53357, 48.93753], [16.53325, 48.93917], [16.53257, 48.94076], [16.53212, 48.9415], [16.53089, 48.94299], [16.52988, 48.94389], [16.5264, 48.94658], [16.52515, 48.94781], [16.5243, 48.94891], [16.52355, 48.95025], [16.52302, 48.95167], [16.52072, 48.95936], [16.52053, 48.96033], [16.52049, 48.96178], [16.51962, 48.96152], [16.51943, 48.96191], [16.51953, 48.96279], [16.51945, 48.96343], [16.51752, 48.96984], [16.51707, 48.97058], [16.51693, 48.97103], [16.51693, 48.97181], [16.51517, 48.97768], [16.5152, 48.97818], [16.5155, 48.97854], [16.51839, 48.98055], [16.51879, 48.98074], [16.51948, 48.98083], [16.52119, 48.98083], [16.52266, 48.98093], [16.52325, 48.98103], [16.52415, 48.98136], [16.5244, 48.9812]]}, "aqualand": {"min": 9, "km": 8.3, "coords": [[16.4886, 48.9336], [16.4886, 48.93207], [16.48876, 48.93176], [16.48952, 48.93106], [16.49137, 48.93194], [16.49166, 48.93206], [16.49204, 48.93211], [16.51577, 48.93211], [16.52277, 48.93144], [16.52438, 48.93139], [16.52657, 48.93141], [16.52768, 48.93152], [16.52982, 48.93192], [16.53112, 48.93235], [16.53181, 48.93184], [16.53341, 48.93106], [16.53377, 48.93097], [16.5342, 48.93104], [16.53489, 48.93041], [16.53578, 48.92987], [16.55842, 48.91855], [16.56423, 48.91558], [16.56572, 48.91472], [16.56632, 48.91429], [16.56753, 48.91322], [16.57105, 48.9089], [16.57211, 48.90782], [16.57268, 48.90736], [16.57378, 48.90664], [16.57556, 48.90584], [16.57597, 48.90552], [16.57538, 48.90455], [16.57506, 48.90444], [16.57488, 48.90406], [16.57349, 48.90312], [16.57303, 48.90289]]}, "brno": {"min": 26, "km": 34.4, "coords": [[16.4886, 48.9336], [16.4886, 48.93207], [16.48876, 48.93176], [16.48952, 48.93106], [16.49137, 48.93194], [16.49166, 48.93206], [16.49204, 48.93211], [16.51577, 48.93211], [16.52277, 48.93144], [16.52438, 48.93139], [16.52657, 48.93141], [16.52768, 48.93152], [16.52982, 48.93192], [16.53112, 48.93235], [16.53181, 48.93184], [16.53341, 48.93106], [16.53377, 48.93097], [16.5342, 48.93104], [16.53388, 48.93139], [16.5334, 48.93216], [16.53313, 48.93301], [16.53309, 48.93378], [16.53345, 48.93553], [16.53359, 48.9368], [16.5335, 48.93808], [16.53303, 48.93978], [16.53257, 48.94076], [16.53212, 48.9415], [16.53089, 48.94299], [16.52988, 48.94389], [16.52694, 48.94613], [16.52574, 48.94719], [16.52465, 48.94842], [16.524, 48.9494], [16.52355, 48.95025], [16.52302, 48.95167], [16.52083, 48.95896], [16.52059, 48.96], [16.52042, 48.96187], [16.52074, 48.96394], [16.52136, 48.9657], [16.52243, 48.96747], [16.52373, 48.96896], [16.52531, 48.9703], [16.52658, 48.97118], [16.53241, 48.97472], [16.53544, 48.97683], [16.53806, 48.97901], [16.54057, 48.98157], [16.54288, 48.98445], [16.54522, 48.98799], [16.54695, 48.99127], [16.54765, 48.99291], [16.54853, 48.99546], [16.54922, 48.99872], [16.54946, 49.00065], [16.54959, 49.00262], [16.54964, 49.00441], [16.54957, 49.00753], [16.54923, 49.01182], [16.5488, 49.01474], [16.54811, 49.01844], [16.54444, 49.03337], [16.54375, 49.03706], [16.54337, 49.04043], [16.5433, 49.04343], [16.54348, 49.0465], [16.54385, 49.04917], [16.5447, 49.05283], [16.54556, 49.05546], [16.54697, 49.05885], [16.548, 49.06075], [16.54952, 49.06305], [16.55087, 49.06475], [16.55223, 49.06631], [16.55782, 49.07248], [16.56018, 49.07503], [16.56287, 49.07759], [16.56461, 49.07897], [16.56615, 49.08007], [16.56886, 49.0817], [16.57151, 49.08305], [16.57433, 49.08425], [16.57659, 49.08507], [16.58153, 49.0866], [16.58589, 49.0881], [16.58723, 49.08864], [16.58932, 49.08961], [16.59203, 49.0911], [16.59382, 49.09229], [16.59494, 49.09312], [16.59668, 49.09462], [16.59783, 49.09575], [16.59895, 49.09704], [16.60034, 49.09884], [16.60173, 49.10079], [16.60289, 49.1027], [16.60415, 49.10567], [16.60458, 49.10715], [16.60489, 49.10868], [16.6051, 49.11052], [16.60507, 49.11311], [16.60394, 49.12629], [16.60387, 49.12888], [16.6039, 49.13371], [16.60372, 49.13632], [16.60347, 49.13821], [16.59952, 49.16132], [16.59908, 49.16462], [16.59891, 49.16721], [16.599, 49.1686], [16.59928, 49.1695], [16.59951, 49.16998], [16.60019, 49.17092], [16.60127, 49.17214], [16.60175, 49.1728], [16.60218, 49.17373], [16.60377, 49.17786], [16.60391, 49.17858], [16.60376, 49.17998], [16.60382, 49.18131], [16.604, 49.18164], [16.60431, 49.18169], [16.6041, 49.18176], [16.6041, 49.18203]]}, "olympia": {"min": 24, "km": 31.0, "coords": [[16.60451, 49.11918], [16.60461, 49.12029], [16.60525, 49.12135], [16.60542, 49.12186], [16.60542, 49.12219], [16.60514, 49.12336], [16.60624, 49.12378], [16.60821, 49.12445], [16.60977, 49.1247], [16.61137, 49.12475], [16.61755, 49.12444], [16.6184, 49.12446], [16.61982, 49.12475], [16.62095, 49.12523], [16.62155, 49.12565], [16.62216, 49.1263], [16.6238, 49.12937], [16.62432, 49.13], [16.6249, 49.1305], [16.62558, 49.13091], [16.62672, 49.13147], [16.63185, 49.13379], [16.63171, 49.13417], [16.63175, 49.13451], [16.63186, 49.13471], [16.63201, 49.13481], [16.63235, 49.13487], [16.6337, 49.13488], [16.63398, 49.13502], [16.63424, 49.1356], [16.6354, 49.13646], [16.63558, 49.13687], [16.63547, 49.13755], [16.6352, 49.13812], [16.6339, 49.13815], [16.63387, 49.13819]], "from": "brno"}, "pesky-skola": {"min": 5, "km": 0.4, "coords": [[16.48642, 48.93117], [16.48538, 48.93124], [16.48541, 48.93118], [16.48407, 48.93101], [16.4838, 48.93154], [16.48348, 48.93189], [16.48336, 48.93258], [16.48316, 48.93259], [16.48318, 48.93276]], "stop": "vlasatice", "foot": true}, "pesky-skolka": {"min": 12, "km": 0.87, "coords": [[16.48642, 48.93117], [16.48538, 48.93124], [16.48541, 48.93118], [16.48407, 48.93101], [16.48403, 48.93095], [16.48187, 48.93162], [16.48192, 48.93194], [16.48169, 48.93244], [16.48177, 48.93344], [16.48167, 48.93389], [16.48031, 48.93402], [16.47916, 48.93509]], "stop": "vlasatice", "foot": true}, "pesky-obchod": {"min": 3, "km": 0.22, "coords": [[16.48642, 48.93117], [16.48538, 48.93124], [16.48486, 48.93252]], "stop": "vlasatice", "foot": true}, "pesky-autobus": {"min": 3, "km": 0.22, "coords": [[16.48642, 48.93117], [16.48538, 48.93124], [16.48541, 48.93118], [16.48407, 48.93101], [16.48403, 48.93095], [16.48373, 48.93104]], "stop": "vlasatice", "foot": true}, "pesky-hriste": {"min": 4, "km": 0.26, "coords": [[16.48642, 48.93117], [16.48607, 48.9312], [16.48618, 48.93195], [16.48606, 48.93332]], "stop": "vlasatice", "foot": true}}, PLAN = {"viewBox": "0 0 3072 1920", "units": [{"slug": "dum-c1", "label": "C1", "points": "910,953 841,1050 840,1119 840,1145 713,1177 794,1230 852,1268 999,1215 998,1101 1055,1023 1033,1001"}, {"slug": "dum-c2", "label": "C2", "points": "910,953 808,910 740,1000 739,1021 647,1036 647,1056 554,1075 713,1177 840,1145 841,1050"}, {"slug": "dum-c3", "label": "C3", "points": "788,934 724,877 639,841 575,920 578,1000 460,1021 554,1075 647,1056 647,1036 739,1021 740,1000"}, {"slug": "dum-c4", "label": "C4", "points": "639,841 564,810 502,885 503,909 426,921 426,934 368,944 372,961 412,987 405,990 457,1020 578,998 575,920"}, {"slug": "dum-d1", "label": "D1", "points": "435,920 410,896 404,890 401,801 368,742 256,754 232,790 232,797 101,808 103,837 124,853 153,870 267,945"}, {"slug": "dum-d2", "label": "D2", "points": "578,720 477,731 508,787 511,879 543,902 660,880 661,826 616,804 614,777"}, {"slug": "dum-d3", "label": "D3", "points": "846,850 802,836 804,836 803,760 764,699 668,710 643,736 636,744 637,783 615,787 616,804 661,826 660,880"}, {"slug": "dum-d4", "label": "D4", "points": "939,680 853,690 884,743 886,825 910,838 956,828 1007,823 980,801 978,732"}, {"slug": "dum-d5", "label": "D5", "points": "1015,765 955,748 882,804 883,896 855,903 821,909 869,925 943,912 942,825"}, {"slug": "dum-d6", "label": "D6", "points": "1286,856 1226,825 1147,802 1074,867 1071,957 991,975 1058,1002 1106,1027 1216,987 1220,913"}, {"slug": "dum-d7", "label": "D7", "points": "1299,845 1220,913 1216,978 1327,1016 1329,952 1413,877"}, {"slug": "dum-d8", "label": "D8", "points": "1456,1078 1478,1102 1492,1118 1551,1182 1550,1227 1575,1243 1622,1255 1689,1259 1759,1240 1871,1199 1875,1085 1777,1054 1780,1017 1779,1004 1701,959 1547,916 1461,995"}, {"slug": "dum-e1", "label": "E1", "points": "368,742 401,801 404,890 435,920 503,909 543,902 511,879 508,787 477,731"}, {"slug": "dum-e2", "label": "E2", "points": "764,699 804,760 805,836 846,850 910,838 897,829 886,825 889,824 884,743 853,690"}, {"slug": "dum-e3", "label": "E3", "points": "1080,784 1015,765 942,825 943,912 871,926 924,948 1012,932 1013,843"}, {"slug": "dum-e4", "label": "E4", "points": "1147,802 1080,784 1014,843 1012,932 924,948 991,975 1071,957 1074,867"}, {"slug": "dum-e5", "label": "E5", "points": "1413,877 1329,952 1327,1016 1355,1026 1434,1054 1456,1078 1461,995 1547,916"}, {"slug": "bytovy-dum-a", "label": "Bytový dům A", "points": "1115,940 998,1101 1000,1289 1302,1465 1546,1399 1551,1179 1434,1056 1432,1054"}, {"slug": "bytovy-dum-b", "label": "Bytový dům B", "points": "2566,1064 2454,915 2242,970 2216,992 2192,959 1943,1023 1824,1125 1819,1299 2055,1410 2293,1326 2346,1338 2551,1269"}]}, ORTHO = {"inner": {"nw": [16.472091, 48.944629], "se": [16.504909, 48.923069], "px": 2560, "mPerPx": 0.78}, "outer": {"nw": [16.440639, 48.965281], "se": [16.536361, 48.902399], "px": 2048, "mPerPx": 3.42}};
+  var HOME = [16.4886, 48.9336];
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Copy per stop. Times and distances: Mapy.com, fastest car route (12. 11. 2026), to be confirmed by the client.
+  // Brno (client feedback point 4, „měřil po hranici Modřic, pak by mohla linka jít dál k Olympii a k Spielberk
+  // office“): the time runs to where the road enters Modřice, the line goes on to Spielberk with a branch to
+  // Olympia. These three are OSRM routes (3. 12. 2026) with OSRM's times scaled by 30 / 31.9, Mapy.com's time to
+  // the centre of Brno against OSRM's, so they match the others; estimates until the client confirms them.
+  var COPY = {
+    region:     { eyebrow: 'Jižní Morava', title: 'Mezi Brnem <em>a&nbsp;Pálavou</em>', text: 'Rovina u&nbsp;Novomlýnských nádrží, kopce Pálavy na obzoru.', photos: ['region'] },
+    pohorelice: { eyebrow: 'Nejbližší město', title: 'Pohořelice', min: 11, km: '8,6', via: 'obchody, škola', photos: ['pohorelice'] },
+    brno:       { eyebrow: 'Práce a nákupy', title: 'Brno', min: 17, km: '25,7', via: 'k&nbsp;hranici Modřic', also: 'Olympia 24&nbsp;min · Spielberk 26&nbsp;min', photos: ['olympia', 'spielberk'] },
+    aqualand:   { eyebrow: 'Voda a sport', title: 'Aqualand <em>Moravia</em>', min: 9, km: '8,3', via: 'u&nbsp;nádrží', photos: ['aqualand'] },
+    vlasatice:  { eyebrow: 'Bydlení Vlasatice', title: 'Tady <em>budete doma</em>', text: '17 rodinných domů a&nbsp;18 bytů na kraji vesnice. Pěšky do školy 5&nbsp;min, do školky 12&nbsp;min, obchod a&nbsp;autobus 3&nbsp;min.' },
+    render:     { eyebrow: 'Situace', title: 'Vyberte <em>si dům</em>', text: 'Ťukněte na dům a&nbsp;uvidíte jeho označení.' }
+  };
+  // Photos for the preview: Wikimedia Commons under CC licences, author and licence in the card (sources in
+  // zdroje.md next to the photos). For the web the client should supply their own or confirm these.
+  var PHOTO = {
+    region:     { src: 'foto/vlasatice-okoli-region.webp', alt: 'Pálava za Novomlýnskými nádržemi', name: 'Pálava', by: 'Tadeáš Bednarz', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:P%C3%A1lava_mountains_as_seen_from_Nov%C3%A9_Ml%C3%BDny_Reservoir_2020_01.jpg' },
+    pohorelice: { src: 'foto/vlasatice-okoli-pohorelice.webp', alt: 'Náměstí Svobody v Pohořelicích', name: 'Pohořelice', by: 'Petr Novák, Wikipedia', lic: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Pohorelice_namesti_Svobody.jpg' },
+    olympia:    { src: 'foto/vlasatice-okoli-olympia.webp', alt: 'Vstup do obchodního centra Olympia', name: 'Olympia', by: 'Pavel Ševela', lic: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Olympia_Brno_(3).jpg' },
+    spielberk:  { src: 'foto/vlasatice-okoli-spielberk.webp', alt: 'Kancelářské budovy Spielberk Office Centre', name: 'Spielberk', by: 'RomanM82', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Brno_-_ul._Holandsk%C3%A1,_obr1.jpg' },
+    aqualand:   { src: 'foto/vlasatice-okoli-aqualand.webp', alt: 'Tobogány a bazén v Aqualandu Moravia', name: 'Aqualand', by: 'aqualand-moravia.cz', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Abyss_a_Boomerago.jpg' }
+  };
+  // Destination pins. A pin appears when its route has been drawn up to it; Modřice sits partway along the
+  // Brno line (where its time is measured to), the others at the ends of their routes.
+  var PINS = {
+    pohorelice: { ll: [16.5244, 48.9812], name: 'Pohořelice', min: 11, route: 'pohorelice' },
+    modrice:    { ll: [16.60403, 49.10536], name: 'Modřice', min: 17, route: 'brno', left: true },   // pill left of the dot, Olympia is close on its right
+    olympia:    { ll: [16.63387, 49.13819], name: 'Olympia', min: 24, route: 'olympia' },
+    spielberk:  { ll: [16.6041, 49.18203], name: 'Spielberk', min: 26, route: 'brno' },
+    aqualand:   { ll: [16.5736, 48.9024], name: 'Aqualand', min: 9, route: 'aqualand', cls: 'is-feature' },
+    // Walking from the site (client feedback point 9, „v rámci obce zobrazovat pěší cíle“; Nicolas, 3. 12. 2026: only
+    // what matters to buyers, school, kindergarten and the like). Places from OpenStreetMap (ZŠ Vlasatice č. p. 3,
+    // MŠ č. p. 436), routes on foot from the OSRM foot profile (routing.openstreetmap.de), minutes at 4.5 km/h.
+    skola:      { ll: [16.48316, 48.93276], name: 'Škola', min: 5, route: 'pesky-skola', cls: 'is-foot', icon: 'skola', left: true },
+    skolka:     { ll: [16.47884, 48.93486], name: 'Školka', min: 12, route: 'pesky-skolka', cls: 'is-foot', icon: 'skolka', left: true },
+    obchod:     { ll: [16.48463, 48.93248], name: 'Obchod', min: 3, route: 'pesky-obchod', cls: 'is-foot', icon: 'obchod' },
+    autobus:    { ll: [16.48376, 48.93109], name: 'Autobus', min: 3, route: 'pesky-autobus', cls: 'is-foot', icon: 'autobus', left: true },
+    hriste:     { ll: [16.48575, 48.93331], name: 'Hřiště', min: 4, route: 'pesky-hriste', cls: 'is-foot', icon: 'hriste' }
+  };
+  // Line icons of the walking destinations (20 x 18)
+  var FOOT_ICONS = {
+    skola: '<path d="M3 16V8l7-5 7 5v8M8 16v-4h4v4M10 8.5v.5"/>',
+    skolka: '<circle cx="10" cy="9" r="6"/><path d="M4 9h12M10 3c-2.4 2.2-2.4 9.8 0 12"/>',
+    obchod: '<path d="M2.5 7h15l-2 8h-11zM7 7l3-4 3 4"/>',
+    autobus: '<rect x="4" y="2" width="12" height="11" rx="2"/><path d="M4 8.5h12M7 16v-3M13 16v-3"/>',
+    hriste: '<path d="M3 16V3h14v13M8 3v7M12 3v7M7 10h2M11 10h2"/>'
+  };
+  // Outline of Aqualand Moravia (OpenStreetMap, leisure=water_park), shown in water colour on the map
+  var AQUALAND = [[16.56992,48.90156],[16.57003,48.90144],[16.57076,48.90065],[16.57484,48.90225],[16.57552,48.90251],[16.5757,48.90261],[16.5759,48.90279],[16.57596,48.90303],[16.57596,48.90319],[16.57602,48.90323],[16.57595,48.90344],[16.57592,48.90346],[16.57595,48.90349],[16.57577,48.90361],[16.5752,48.904],[16.57506,48.90394],[16.57495,48.90387],[16.57479,48.90377],[16.5741,48.90336],[16.57389,48.90324],[16.57355,48.90294],[16.5733,48.90271],[16.57313,48.90286],[16.57269,48.90265],[16.57253,48.90258],[16.57118,48.90205],[16.57031,48.90171],[16.56992,48.90156]];
+
+  // ---------- 3D model of the site (Nicolas, 3. 12. 2026): after the village the camera lands on it ----------
+  // A stop of its own between the village and the render: the camera flies down onto the model standing in the
+  // village, then dives into the clouds that open over the render with the clickable houses, as before.
+  // The model is the architect's redesign of 21. 7. 2026 (src/vlasatice/model-3d), the walk-through's full model.
+  // Placement: its neighbouring buildings matched against the OpenStreetMap buildings of Vlasatice (georef.py,
+  // 0.82 normalised correlation): the model point x 45.37, z 110.27 (metres) lies at SITE.ll, and the model's
+  // north (-z) is turned 6.2 degrees counter-clockwise from true north. The site lies about 270 m south of HOME.
+  // On by default; #bez-3d gives the map without the stop.
+  var MODEL3D = !/bez-3d/.test(location.hash);
+  var SITE = { ll: [16.48687, 48.931148], at: [45.37, 110.27], rot: 6.2, box: [-14, 126, 80, 143] };
+  function siteLL(x, z) {            // model metres to longitude and latitude
+    var a = SITE.rot * Math.PI / 180, dx = x - SITE.at[0], dn = -(z - SITE.at[1]);
+    var e = dx * Math.cos(a) - dn * Math.sin(a), n = dx * Math.sin(a) + dn * Math.cos(a);
+    return [SITE.ll[0] + e / (111320 * Math.cos(SITE.ll[1] * Math.PI / 180)), SITE.ll[1] + n / 110540];
+  }
+  var SITE_RING = [[SITE.box[0], SITE.box[2]], [SITE.box[1], SITE.box[2]], [SITE.box[1], SITE.box[3]], [SITE.box[0], SITE.box[3]]].map(function (p) { return siteLL(p[0], p[1]); });
+  COPY.site = { eyebrow: 'Bydlení Vlasatice', title: 'Areál <em>zblízka</em>', text: 'Řadové domy, dvojdomy a&nbsp;dva bytové domy podle studie architekta.' };
+
+  // Stops in the client's order. Each stop frames what it must show (route stops: the whole route,
+  // start to finish) at its own pitch and bearing, so the camera swings and zooms out and in between them.
+  var STOPS = [
+    { id: 'region',     pitch: 52, bearing: -10, fit: [[16.6084, 49.1947], [16.6378, 48.8056], HOME, [16.67, 48.86]] },
+    { id: 'pohorelice', pitch: 60, route: 'pohorelice' },      // route stops: bearing from routeBearing()
+    { id: 'brno',       pitch: 52, route: 'brno' },
+    { id: 'aqualand',   pitch: 60, route: 'aqualand' },
+    { id: 'vlasatice',  pitch: 62, bearing: 8,   fit: [[16.4775, 48.9285], [16.498, 48.9392]] }
+  ].concat(MODEL3D ? [{ id: 'site', pitch: 58 }] : [], [
+    { id: 'render',     pitch: 66, bearing: 12,  dive: true }      // dives on from the stop before it (zoom + 1.1)
+  ]);
+  // Timeline in units of 0.85 screen height. Every stop holds (route draws) and then flies to the next one.
+  // Zoom into Vlasatice (client feedback 2. 12. 2026, point 1: „přiblížení je v jedné chvíli dost prudké“): the
+  // flight from Aqualand down to the village covers about 16x of zoom. Originally it took 0.57 screen heights
+  // with a cubic ease; the gradual version gives it 1.34 screen heights (the hold stays as long) and a sine
+  // ease, whose top speed is half the cubic one. The preview switch (#compare) flips between the two.
+  var INTRO = 1.3, UNIT_VH = 0.85, DRIFT = 4;     // DRIFT: bearing drift in degrees while a stop holds
+  var LOAD3D_AT = STOPS.findIndex(function (s) { return s.id === 'brno'; });   // the stop from which the site model loads
+  var BASE_LEN = { region: 1.1, pohorelice: 1.5, brno: 1.6, aqualand: 1.5, vlasatice: 1.6, site: 1.4, render: 1.6 }, BASE_HOLD = 0.55;
+  var gradual = !/puvodni/.test(location.hash);
+  var LEN, HOLDS, starts, total;     // HOLDS: share of each stop spent in place
+  function timeline() {
+    LEN = Object.assign({}, BASE_LEN); HOLDS = {};
+    STOPS.forEach(function (s) { HOLDS[s.id] = BASE_HOLD; });
+    if (gradual) { LEN.aqualand = 2.4; HOLDS.aqualand = BASE_LEN.aqualand * BASE_HOLD / LEN.aqualand; }
+    starts = {}; total = INTRO;
+    STOPS.forEach(function (s) { starts[s.id] = total; total += LEN[s.id]; });
+  }
+  timeline();
+  function flightEase(id, t) { return gradual && id === 'aqualand' ? sineInOut(t) : inOut(t); }
+  window.__sm = function () { return { starts: starts, LEN: LEN, HOLDS: HOLDS, INTRO: INTRO, UNIT_VH: UNIT_VH }; };   // for tests
+
+  var section = document.getElementById('sm'), stage = document.getElementById('stage');
+  var clouds = document.querySelectorAll('#clouds img'), title = document.getElementById('title');
+  var render = document.getElementById('render'), renderBox = document.getElementById('renderBox'), plan = document.getElementById('plan');
+  var card = document.getElementById('card'), bar = document.getElementById('cardBar'), attrib = document.querySelector('.sm-attrib');
+  var W, H;
+
+  var C = { field: '#efe9df', wood: '#d6dbc4', vine: '#c8ccae', town: '#e5dac7', water: '#8ea9a2', road: '#ffffff', casing: '#d6cdbb',
+            building: '#ece4d6', moss: '#4d574a', cream: '#f8f5f1', forest: '#2e392f', green: '#4e6650' };
+  var assets = new URL('assets/', document.baseURI).href;
+
+  // ---------- style proposals (client feedback 2. 12. 2026, point 8: „inspirovat se grafikou her“) ----------
+  // #styl-a stylises the map itself: patchwork fields, vineyard rows, forests as dots, a painted relief, light
+  // shores, a light tilt-shift. #styl-b makes it a diorama: the same with low-poly trees in the forests around
+  // Vlasatice, the reservoirs and Pálava, stronger relief and colours, a stronger tilt-shift, and the village
+  // as a model instead of the orthophoto. Proposals for choosing a direction: the field pattern is generated
+  // here (blocks of 700 to 1200 m in 3 km super-blocks, each turned, cut into 2 to 4 strips); a finished map
+  // would take the real field borders from the open LPIS data.
+  // B is the chosen direction (Nicolas, 3. 12. 2026) and the default; #styl-a and #bez-stylu (the map before the
+  // proposals) stay for comparison.
+  var LOOK = (location.hash.match(/styl-([ab])/) || [])[1] || (/bez-stylu/.test(location.hash) ? null : 'b');
+  var LOOKS = {
+    a: { fields: ['#efe3c8', '#e5d5b1', '#dde1c2', '#ebdfc6', '#d3d9b5', '#e8d6b3'], seam: '#f6f0e4', wood: '#c9d1b4', dots: '#a6b493',
+         vine: '#dcd9b8', rows: '#b3b98f', town: '#e9dcc6', water: '#86aba4', shore: '#d3e3dc', building: '#efe5d3',
+         shade: { s: '#5f6b5c', h: '#fff8ea', x: .75 }, terrain: 2.2, tilt: '3px', sky: ['#e9e1d2', '#f8f1e4', '#f6efe3'] },
+    b: { fields: ['#e9d8a6', '#d6dca0', '#c4d29a', '#ead9b0', '#d8c99a', '#cfd7a6'], seam: '#f3ead2', wood: '#93a77f', dots: null,
+         vine: '#cdd3a5', rows: '#8f9f6a', town: '#e8d6bb', water: '#6fa3a0', shore: '#dcece6', building: '#e09f7b',
+         crowns: ['#6f8f5c', '#7f9e69', '#5d7c50'], trunk: '#8a6a4f',
+         shade: { s: '#4a5848', h: '#fff3d6', x: .9 }, terrain: 2.6, tilt: '6px', sky: ['#efd9bd', '#f7e8d2', '#f4e6d2'] }
+  };
+  function lookData(data) {
+    var seed = 20261202, rnd = function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    var uni = function (a, b) { return a + (b - a) * rnd(); };
+    var KX = 111320 * Math.cos(48.95 * Math.PI / 180), KY = 110540, feats = [];
+    var ll = function (p) { return [+(p[0] / KX).toFixed(5), +(p[1] / KY).toFixed(5)]; };
+    function clip(poly, x0, y0, x1, y1) {          // Sutherland-Hodgman to an axis-aligned box
+      [[0, x0, 1], [0, x1, -1], [1, y0, 1], [1, y1, -1]].forEach(function (e) {
+        var ax = e[0], v = e[1], sg = e[2], out = [];
+        var inn = function (p) { return (p[ax] - v) * sg >= 0; };
+        var cut = function (a, b) { var t = (v - a[ax]) / (b[ax] - a[ax]); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
+        poly.forEach(function (p, i) { var q = poly[(i + poly.length - 1) % poly.length]; if (inn(p)) { if (!inn(q)) out.push(cut(q, p)); out.push(p); } else if (inn(q)) out.push(cut(q, p)); });
+        poly = out;
+      });
+      return poly;
+    }
+    var b = DATA_BOUNDS, SB = 3000;
+    for (var sx = b[0] * KX; sx < b[2] * KX; sx += SB) for (var sy = b[1] * KY; sy < b[3] * KY; sy += SB) {
+      var an = uni(-32, 32) * Math.PI / 180, ca = Math.cos(an), sa = Math.sin(an), cx = sx + SB / 2, cy = sy + SB / 2, half = SB * 0.75;
+      for (var u = -half, bw; u < half; u += bw) {
+        bw = uni(700, 1200);
+        for (var v = -half, bh; v < half; v += bh) {
+          bh = uni(700, 1200);
+          var alongU = rnd() < 0.5, n = 2 + Math.floor(rnd() * 3), ed = [0];
+          for (var k = 1; k < n; k++) ed.push(uni(0.15, 0.85));
+          ed.sort(function (p, q) { return p - q; }); ed.push(1);
+          for (k = 0; k < n; k++) {
+            var r = alongU ? [[u, v + bh * ed[k]], [u + bw, v + bh * ed[k]], [u + bw, v + bh * ed[k + 1]], [u, v + bh * ed[k + 1]]]
+                           : [[u + bw * ed[k], v], [u + bw * ed[k + 1], v], [u + bw * ed[k + 1], v + bh], [u + bw * ed[k], v + bh]];
+            var pts = clip(r.map(function (p) { return [cx + p[0] * ca - p[1] * sa, cy + p[0] * sa + p[1] * ca]; }), sx, sy, sx + SB, sy + SB);
+            if (pts.length < 3) continue;
+            var ring = pts.map(ll); ring.push(ring[0]);
+            feats.push({ type: 'Feature', properties: { t: 'f', c: Math.floor(rnd() * 6) }, geometry: { type: 'Polygon', coordinates: [ring] } });
+          }
+        }
+      }
+    }
+    if (LOOK === 'b') {                            // low-poly trees: trunk and a crown of two octagonal tiers on a jittered 80 m grid
+      var TB = [16.40, 48.78, 16.72, 49.00], STEP = 80;
+      var oct = function (x, y, rad) { var o = []; for (var j = 0; j <= 8; j++) { var t = (j % 8) * Math.PI / 4 + Math.PI / 8; o.push(ll([x + rad * Math.cos(t), y + rad * Math.sin(t)])); } return [o]; };
+      var inPoly = function (x, y, rings) { var c = false; rings.forEach(function (r) { for (var i = 0; i < r.length - 1; i++) { var a = r[i], q = r[i + 1]; if ((a[1] > y) !== (q[1] > y) && x < a[0] + (q[0] - a[0]) * (y - a[1]) / (q[1] - a[1])) c = !c; } }); return c; };
+      data.features.forEach(function (f) {
+        if (f.properties.k !== 'forest') return;
+        var g = f.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+        polys.forEach(function (p) {
+          var xs = p[0].map(function (q) { return q[0]; }), ys = p[0].map(function (q) { return q[1]; });
+          var mnx = Math.min.apply(null, xs), mxx = Math.max.apply(null, xs), mny = Math.min.apply(null, ys), mxy = Math.max.apply(null, ys);
+          if (mxx < TB[0] || mnx > TB[2] || mxy < TB[1] || mny > TB[3]) return;
+          for (var gx = Math.floor(mnx * KX / STEP); gx < Math.ceil(mxx * KX / STEP); gx++) for (var gy = Math.floor(mny * KY / STEP); gy < Math.ceil(mxy * KY / STEP); gy++) {
+            var x = (gx + 0.5 + uni(-0.35, 0.35)) * STEP, y = (gy + 0.5 + uni(-0.35, 0.35)) * STEP, lon = x / KX, lat = y / KY;
+            if (lon < TB[0] || lon > TB[2] || lat < TB[1] || lat > TB[3] || !inPoly(lon, lat, p)) continue;
+            var sc = uni(0.8, 1.25);
+            feats.push({ type: 'Feature', properties: { t: 't', b: 0, h: Math.round(7 * sc), c: 3 }, geometry: { type: 'Polygon', coordinates: oct(x, y, 5 * sc) } });
+            var cc = Math.floor(rnd() * 3);
+            feats.push({ type: 'Feature', properties: { t: 't', b: Math.round(6 * sc), h: Math.round(24 * sc), c: cc }, geometry: { type: 'Polygon', coordinates: oct(x, y, 19 * sc) } });
+            feats.push({ type: 'Feature', properties: { t: 't', b: Math.round(24 * sc), h: Math.round(33 * sc), c: cc }, geometry: { type: 'Polygon', coordinates: oct(x, y, 12 * sc) } });
+          }
+        });
+      });
+    }
+    return { type: 'FeatureCollection', features: feats };
+  }
+  // Patterns for the proposals, drawn on a canvas when the map first asks for them
+  function lookPattern(id) {
+    var L = LOOKS[LOOK], cv = document.createElement('canvas'), x = cv.getContext('2d');
+    if (id === 'look-dots') { cv.width = cv.height = 18; x.fillStyle = L.wood; x.fillRect(0, 0, 18, 18); x.fillStyle = L.dots; [[4, 5], [13, 13]].forEach(function (p) { x.beginPath(); x.arc(p[0], p[1], 2.4, 0, 7); x.fill(); }); }
+    else { cv.width = cv.height = 10; x.fillStyle = L.vine; x.fillRect(0, 0, 10, 10); x.fillStyle = L.rows; x.fillRect(0, 4, 10, 2); }
+    return x.getImageData(0, 0, cv.width, cv.height);
+  }
+  function lookStyle(st, data) {
+    var L = LOOKS[LOOK], k = function (v) { return ['==', ['get', 'k'], v]; }, byId = {};
+    st.layers.forEach(function (l) { byId[l.id] = l; });
+    st.sources.look = { type: 'geojson', data: lookData(data), maxzoom: 14, tolerance: 0.6, buffer: 32 };
+    var fields = { id: 'look-fields', type: 'fill', source: 'look', filter: ['==', ['get', 't'], 'f'],
+      paint: { 'fill-color': ['match', ['get', 'c'], 0, L.fields[0], 1, L.fields[1], 2, L.fields[2], 3, L.fields[3], 4, L.fields[4], L.fields[5]], 'fill-outline-color': L.seam } };
+    st.layers.splice(1, 0, fields);
+    if (L.dots) byId.forest.paint = { 'fill-pattern': 'look-dots' }; else byId.forest.paint['fill-color'] = L.wood;
+    byId.vine.paint = { 'fill-pattern': 'look-rows' };
+    byId.town.paint['fill-color'] = L.town;
+    byId.water.paint['fill-color'] = L.water;
+    byId.river.paint['line-color'] = L.water;
+    Object.assign(byId.shade.paint, { 'hillshade-shadow-color': L.shade.s, 'hillshade-highlight-color': L.shade.h, 'hillshade-accent-color': L.shade.s, 'hillshade-exaggeration': L.shade.x });
+    var wi = st.layers.indexOf(byId.water);
+    st.layers.splice(wi + 1, 0, { id: 'look-shore', type: 'line', source: 'osm', filter: k('water'), paint: { 'line-color': L.shore, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 9, 1, 14, 7], 'line-blur': 1.5 } });
+    byId.building.paint['fill-extrusion-color'] = L.building;
+    if (LOOK === 'b') {
+      byId.building.paint['fill-extrusion-height'] = 8;
+      st.layers.push({ id: 'look-trees', type: 'fill-extrusion', source: 'look', minzoom: 11, filter: ['==', ['get', 't'], 't'],
+        paint: { 'fill-extrusion-color': ['match', ['get', 'c'], 0, L.crowns[0], 1, L.crowns[1], 2, L.crowns[2], L.trunk],
+                 'fill-extrusion-base': ['get', 'b'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 11, 0, 12, 1] } });
+    }
+    st.terrain.exaggeration = L.terrain;
+    Object.assign(st.sky, { 'sky-color': L.sky[0], 'horizon-color': L.sky[1], 'fog-color': L.sky[2] });
+    return st;
+  }
+
+  // ---------- map ----------
+  function style(data) {
+    var dem = { type: 'raster-dem', tiles: ['vdem://{z}/{x}/{y}'], tileSize: 256, minzoom: 8, maxzoom: 11, encoding: 'terrarium', bounds: [16.28, 48.74, 16.86, 49.26] };
+    var k = function (v) { return ['==', ['get', 'k'], v]; };
+    var road = function (cls) { return ['all', k('road'), ['in', ['get', 'c'], ['literal', cls]]]; };
+    var w = function (pairs) { return ['interpolate', ['exponential', 1.6], ['zoom']].concat(pairs); };
+    var layers = [
+      { id: 'bg', type: 'background', paint: { 'background-color': C.field } },
+      { id: 'forest', type: 'fill', source: 'osm', filter: k('forest'), paint: { 'fill-color': C.wood } },
+      { id: 'vine', type: 'fill', source: 'osm', filter: k('vine'), paint: { 'fill-color': C.vine } },
+      { id: 'town', type: 'fill', source: 'osm', filter: k('town'), paint: { 'fill-color': C.town } },
+      { id: 'shade', type: 'hillshade', source: 'demShade', paint: { 'hillshade-shadow-color': C.moss, 'hillshade-highlight-color': C.cream, 'hillshade-accent-color': C.moss, 'hillshade-exaggeration': 0.5 } },
+      { id: 'water', type: 'fill', source: 'osm', filter: k('water'), paint: { 'fill-color': C.water } },
+      { id: 'river', type: 'line', source: 'osm', filter: k('river'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.water, 'line-width': w([9, ['match', ['get', 'c'], 'major', 1.4, .6], 15, ['match', ['get', 'c'], 'major', 7, 3]]) } },
+      { id: 'road-track', type: 'line', source: 'osm', minzoom: 13, filter: road(['track']), paint: { 'line-color': C.casing, 'line-width': w([13, .6, 16, 2]), 'line-dasharray': [2, 1.5] } },
+      { id: 'road-minor', type: 'line', source: 'osm', minzoom: 12, filter: road(['minor', 'tertiary']), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.road, 'line-width': w([10, .5, 16, 6]) } },
+      { id: 'road-case', type: 'line', source: 'osm', filter: road(['motorway', 'primary', 'secondary']), layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': C.casing, 'line-width': w([9, ['match', ['get', 'c'], 'motorway', 3.2, 'secondary', 1.4, 2.2], 16, ['match', ['get', 'c'], 'motorway', 24, 'secondary', 13, 17]]) } },
+      { id: 'road', type: 'line', source: 'osm', filter: road(['motorway', 'primary', 'secondary']), layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': C.road, 'line-width': w([9, ['match', ['get', 'c'], 'motorway', 1.8, 'secondary', .6, 1.1], 16, ['match', ['get', 'c'], 'motorway', 18, 'secondary', 9, 12]]) } },
+      // Aqualand in the colour of its pill (feedback point 5), flat, so it stays in the draped texture
+      { id: 'aqualand', type: 'fill', source: 'aqualand', paint: { 'fill-color': '#4f9ea6', 'fill-opacity': .9 } },
+      { id: 'aqualand-edge', type: 'line', source: 'aqualand', paint: { 'line-color': C.cream, 'line-width': w([11, 1, 16, 4]) } }
+    ];
+    // Edge fade: the data covers only the region, so its border melts into the background colour
+    // instead of ending in a hard cut-out
+    layers.push({ id: 'edge-fade', type: 'fill', source: 'fade', paint: { 'fill-color': C.field, 'fill-opacity': ['get', 'o'], 'fill-antialias': false } });
+    // 3D buildings last. With terrain on, MapLibre draws every unbroken run of flat layers into one texture per
+    // terrain tile (1024 px square) and starts a new texture at each layer that is not draped, like these
+    // extrusions. Between the roads and the edge fade they split the map into two textures per tile; when the
+    // camera crossed a zoom level that meant up to 22 texture renders in one frame, too much for a phone.
+    layers.push({ id: 'building', type: 'fill-extrusion', source: 'osm', minzoom: 13, filter: k('building'),
+        paint: { 'fill-extrusion-color': C.building, 'fill-extrusion-height': 7, 'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0, 14, .95] } });
+    // No route layers: routes are drawn on a canvas over the map (see drawRoutes). The style never changes
+    // while scrolling, because any style change makes MapLibre redraw every texture draped on the terrain.
+    return {
+      version: 8,
+      sources: {
+        osm: { type: 'geojson', data: data, maxzoom: 14, tolerance: 0.5, buffer: 64 },
+        dem: dem, demShade: Object.assign({}, dem),
+        // The fade bands are kilometres wide: tiles up to z9 are plenty and keep tile churn low
+        fade: { type: 'geojson', data: edgeFade(DATA_BOUNDS, 9, 12), maxzoom: 9 },
+        aqualand: { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [AQUALAND] } } }
+      },
+      terrain: { source: 'dem', exaggeration: 1.8 },
+      sky: { 'sky-color': '#e7e2d8', 'horizon-color': C.cream, 'fog-color': C.cream, 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.7, 'fog-ground-blend': 0.45 },
+      layers: layers
+    };
+  }
+  // Bands of a rounded rectangle (superellipse) inside the data bounds, opaque at the border and clear
+  // `km` inside it, plus a solid frame outside. Opacity follows smoothstep, so there is no visible step.
+  var DATA_BOUNDS = [16.28, 48.74, 16.86, 49.26];
+  function edgeFade(b, km, steps) {
+    var cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, ax = (b[2] - b[0]) / 2, ay = (b[3] - b[1]) / 2;
+    var kx = 1 / (111.32 * Math.cos(cy * Math.PI / 180)), ky = 1 / 110.54;
+    function ring(d) {
+      var a = ax - d * kx, c = ay - d * ky, pts = [], n = 5;
+      for (var i = 0; i <= 120; i++) {
+        var t = i / 120 * Math.PI * 2, ct = Math.cos(t), st = Math.sin(t);
+        pts.push([cx + a * Math.sign(ct) * Math.pow(Math.abs(ct), 2 / n), cy + c * Math.sign(st) * Math.pow(Math.abs(st), 2 / n)]);
+      }
+      return pts;   // counter-clockwise
+    }
+    var feats = [{ type: 'Feature', properties: { o: 1 }, geometry: { type: 'Polygon', coordinates: [
+      [[b[0] - 6, b[1] - 4], [b[2] + 6, b[1] - 4], [b[2] + 6, b[3] + 4], [b[0] - 6, b[3] + 4], [b[0] - 6, b[1] - 4]], ring(0).reverse()] } }];
+    for (var s = 0; s < steps; s++) {
+      var t = (s + 0.5) / steps, o = 1 - t * t * (3 - 2 * t);
+      feats.push({ type: 'Feature', properties: { o: +o.toFixed(3) }, geometry: { type: 'Polygon', coordinates: [ring(km * s / steps), ring(km * (s + 1) / steps).reverse()] } });
+    }
+    return { type: 'FeatureCollection', features: feats };
+  }
+  var map, cams = [], introCam, ready = false, benchInfo = '', loadInfo = '', warmLog = [], tStart = __pre.t0, marks_ = [];
+  function mark() { marks_.push(performance.now()); }
+  // Terrain tiles come from the downloads started at the top of the page; a tile missing there is fetched
+  maplibregl.addProtocol('vdem', function (params) {
+    var k = params.url.slice(7), p = __pre.dem[k] || Promise.resolve(null);
+    return p.then(function (buf) {
+      if (buf) return { data: buf.slice(0) };    // a copy: both terrain sources ask for the same tile
+      return fetch(assets + 'dem/' + k + '.png').then(function (r) { return r.arrayBuffer(); }).then(function (b) { return { data: b }; });
+    });
+  });
+  __pre.map.then(function (data) {
+    mark();
+    // The model brings its own houses: OSM buildings standing on the site (sheds on today's field) go
+    if (MODEL3D) data = { type: 'FeatureCollection', features: data.features.filter(function (f) {
+      if (f.properties.k !== 'building') return true;
+      var r = f.geometry.type === 'Polygon' ? f.geometry.coordinates[0] : f.geometry.coordinates[0][0], x = 0, y = 0;
+      r.forEach(function (p) { x += p[0]; y += p[1]; });
+      return !inRing(x / r.length, y / r.length, SITE_RING);
+    }) };
+    // maxTileCacheZoomLevels: MapLibre caps each tile cache at (tiles in view × this), 5 by default, which
+    // kept only 60 tiles and regenerated about 450 on every pass through the section
+    map = new maplibregl.Map({ container: 'map', style: LOOK ? lookStyle(style(data), data) : style(data), interactive: false, attributionControl: false,
+      pixelRatio: Math.min(devicePixelRatio || 1, 2), fadeDuration: 0,
+      canvasContextAttributes: { antialias: !matchMedia('(pointer: coarse)').matches || (devicePixelRatio || 1) < 2 },   // smooth edges of the 3D site maxTileCacheSize: 1200, maxTileCacheZoomLevels: 14,
+      center: HOME, zoom: 9, pitch: 40 });
+    mapEl.appendChild(routeCanvas); mapEl.appendChild(pinLayer);
+    if (LOOK) {
+      map.on('styleimagemissing', function (e) { if (/^look-/.test(e.id) && !map.hasImage(e.id)) map.addImage(e.id, lookPattern(e.id)); });
+      var tilt = document.createElement('div'); tilt.className = 'sm-tilt'; tilt.style.setProperty('--tilt', LOOKS[LOOK].tilt);
+      mapEl.insertBefore(tilt, routeCanvas);       // blurs the map only, the routes and pins stay sharp
+    }
+    addMarkers();
+    map.once('load', function () {
+      mark();
+      measure();
+      prewarm().then(function () { mark(); return pickPixelRatio(); }).then(function () {
+        mark();
+        measure();                       // again, now the terrain is in, so the fits see real heights
+        ready = true;
+        document.getElementById('loading').classList.add('is-done');
+        mapEl.classList.add('is-ready');
+        cur = null; lastU = null; schedule();
+        if (LOOK !== 'b') loadOrtho();   // not needed before the Vlasatice stop, so it does not hold up the start; the diorama keeps the village a model   // lastU: a scroll during loading must not leave the frame skipped
+        // Where the load time went: data and library download, map set-up, warm-up flight, resolution test
+        var t = [tStart].concat(marks_), sec = function (a, b) { return ((t[b] - t[a]) / 1000).toFixed(1).replace('.', ','); };
+        loadInfo = 'načteno za ' + sec(0, 4) + ' s: data ' + sec(0, 1) + ', mapa ' + sec(1, 2) + ', zahřátí ' + sec(2, 3) + ', test ' + sec(3, 4);
+        window.__warm = warmLog;
+      });
+    });
+  });
+
+  // ---------- camera ----------
+  function freeBox() {
+    // Screen area for the places a stop shows, clear of the navbar (the site's fixed navbar when the page has
+    // one) and on a phone of the card at the bottom. Below the site navbar the box leaves 56 px: a route's end
+    // pin is a pill centred on the point (about 14 px above it), and the bearing drift while a stop holds moves
+    // the point a little. On a computer the card sits in a corner and fitStop keeps the places off it.
+    var nav = document.querySelector('.navbar_component'), nh = nav ? nav.offsetHeight + 56 : 0;
+    return W / H >= 1 ? { t: Math.max(90, nh), r: 80, b: 70, l: 80 } : { t: Math.max(80, nh), r: 24, b: H - cardRect.t + 24, l: 24 };
+  }
+  // The card's rectangle on the stage, the largest it gets over the stops (filled with each stop's copy in turn)
+  var cardRect = null;
+  function measureCard() {
+    var r = { l: 1e9, t: 1e9, r: 0, b: 0 };
+    Object.keys(COPY).forEach(function (id) {
+      if (id === 'render') return;
+      fillCard(id);
+      r.l = Math.min(r.l, card.offsetLeft); r.t = Math.min(r.t, card.offsetTop);
+      r.r = Math.max(r.r, card.offsetLeft + card.offsetWidth); r.b = Math.max(r.b, card.offsetTop + card.offsetHeight);
+    });
+    if (shownStop) fillCard(shownStop);
+    cardRect = r;
+  }
+  // Camera for a stop (client feedback 2. 12. 2026, points 3 and 6). Routes get an extra margin, so start and
+  // end are not pressed into the screen corners; the destination's pill sits right of its point, so the right
+  // margin leaves room for it. On a computer the card is in the top left corner: when the framed places would
+  // fall under it, they are framed right of the card or below it, whichever shows them larger. Vlasatice
+  // itself is framed on the full screen (centred), the card only covers the edge of the village there.
+  function fitStop(pts, pitch, bearing, o) {
+    var land = W / H >= 1, box = freeBox();
+    if (o.route) {
+      var k = land ? { t: .06, r: .08, b: .06, l: .08, px: 110 } : { t: .05, r: .1, b: .05, l: .1, px: 0 };
+      box = { t: box.t + H * k.t, r: box.r + W * k.r + k.px, b: box.b + H * k.b, l: box.l + W * k.l };
+    }
+    var cam = fitCam(pts, pitch, bearing, box);
+    if (!land || !o.avoid) return cam;
+    map.jumpTo(cam);
+    var c = cardRect, pad = 28;
+    if (!pts.some(function (p) { var q = map.project(p); return q.x < c.r + pad && q.y < c.b + pad; })) return cam;
+    var right = fitCam(pts, pitch, bearing, { t: box.t, r: box.r, b: box.b, l: Math.max(box.l, c.r + pad) });
+    var below = fitCam(pts, pitch, bearing, { t: Math.max(box.t, c.b + pad), r: box.r, b: box.b, l: box.l });
+    return right.zoom >= below.zoom ? right : below;
+  }
+  // Bearing that turns a route across the screen: on a computer the destination lies right of Vlasatice and a
+  // little higher (82° from straight up), on a phone above it and a little to the right (18°). A route drawn
+  // diagonally put both ends into opposite corners (feedback point 6).
+  function routeBearing(id) {
+    var c = ROUTES[id].coords, a = c[0], b = c[c.length - 1];
+    var az = Math.atan2((b[0] - a[0]) * Math.cos(a[1] * Math.PI / 180), b[1] - a[1]) * 180 / Math.PI;
+    return ((az - (W / H >= 1 ? 82 : 18)) + 540) % 360 - 180;
+  }
+  // Camera that fits points into the free box at a given pitch and bearing (binary search on zoom, then recentre)
+  function fitCam(pts, pitch, bearing, boxOverride) {
+    var box = boxOverride || freeBox(), bw = W - box.l - box.r, bh = H - box.t - box.b;
+    var lon = 0, lat = 0; pts.forEach(function (p) { lon += p[0]; lat += p[1]; }); var center = [lon / pts.length, lat / pts.length];
+    var z = 10;
+    for (var pass = 0; pass < 4; pass++) {
+      var lo = 6, hi = 19;          // 19: the 3D site model at the end needs closer than the stops above
+      for (var i = 0; i < 22; i++) {
+        var mid = (lo + hi) / 2; map.jumpTo({ center: center, zoom: mid, pitch: pitch, bearing: bearing });
+        var bb = bbox(pts);
+        if (bb[2] - bb[0] <= bw && bb[3] - bb[1] <= bh && bb[1] > 0) lo = mid; else hi = mid;
+      }
+      z = lo; map.jumpTo({ center: center, zoom: z, pitch: pitch, bearing: bearing });
+      var b2 = bbox(pts), dx = (box.l + bw / 2) - (b2[0] + b2[2]) / 2, dy = (box.t + bh / 2) - (b2[1] + b2[3]) / 2;
+      // Recentre: the new centre is the ground point at screen offset (-dx, -dy) from the middle. map.unproject gives
+      // it exactly, but with the terrain on it marches a ray over the relief: about 50 calls at load blocked a phone
+      // for seconds (profiled 3. 12. 2026, „první načtení je crazy sekavé“). First order instead: across the screen
+      // metres per pixel at the centre, up the screen stretched by the tilt, turned by the bearing; the next pass
+      // measures the real projections again, so four passes land where unproject did.
+      var mpp = 40075016.686 * Math.cos(center[1] * Math.PI / 180) / (512 * Math.pow(2, z)), b = bearing * Math.PI / 180;
+      var sx = -dx * mpp, sy = -dy * mpp / Math.cos(pitch * Math.PI / 180);
+      var east = sx * Math.cos(b) - sy * Math.sin(b), north = -sx * Math.sin(b) - sy * Math.cos(b);
+      center = [center[0] + east / (111320 * Math.cos(center[1] * Math.PI / 180)), center[1] + north / 110540];
+    }
+    return { center: center, zoom: z, pitch: pitch, bearing: bearing };
+  }
+  // Places of the walking pills at the village stop, fixed for the layout (not per frame, so nothing flips during
+  // the flight): right or left of the point, or above or below it. Every combination is scored: a pill off the
+  // screen, over the card, over another pill, over a dot or over the Vlasatice pin costs 10, the other side than
+  // the preferred one (PINS.left) costs 1, above or below 2. At 390 px on a phone the shop, the playground and the
+  // bus stop sat in one row, so left and right alone left the bus stop pill off the screen (3. 12. 2026).
+  function footSides(cam) {
+    var ids = Object.keys(PINS).filter(function (k) { return PINS[k].cls === 'is-foot' && pins[k]; });
+    if (!ids.length || !cam) return;
+    map.jumpTo(cam);
+    var at = ids.map(function (k) {
+      var b = pins[k].querySelector('b');
+      // w: the row of dot (10), gap (8) and pill, whatever place the pill has right now
+      return { q: map.project(PINS[k].ll), w: b.offsetWidth + 18, pw: b.offsetWidth, ph: b.offsetHeight, pref: PINS[k].left ? 'l' : 'r' };
+    });
+    var fixed = [];                         // what the pills must keep clear of besides each other: dots, home, card
+    at.forEach(function (a) { fixed.push({ l: a.q.x - 6, r: a.q.x + 6, t: a.q.y - 6, b: a.q.y + 6, own: a }); });
+    if (homeMark) {
+      var hq = map.project(HOME), hs = homeMark.el.firstElementChild;
+      fixed.push({ l: hq.x - 9, r: hq.x - 9 + hs.offsetWidth, t: hq.y - hs.offsetHeight / 2, b: hq.y + hs.offsetHeight / 2 });
+    }
+    if (cardRect) fixed.push(cardRect);
+    function rect(a, side) {
+      var x = a.q.x, y = a.q.y;
+      if (side === 'r') return { l: x - 5, r: x - 5 + a.w, t: y - a.ph / 2, b: y + a.ph / 2 };
+      if (side === 'l') return { l: x + 5 - a.w, r: x + 5, t: y - a.ph / 2, b: y + a.ph / 2 };
+      var t = side === 'u' ? y - 9 - a.ph : y + 9;
+      return { l: x - a.pw / 2, r: x + a.pw / 2, t: t, b: t + a.ph };
+    }
+    function hit(a, b) { return a.l < b.r + 4 && a.r > b.l - 4 && a.t < b.b + 2 && a.b > b.t - 2; }
+    var SIDES = ['r', 'l', 'u', 'd'], n = ids.length, best = null, bestCost = Infinity;
+    for (var m = 0; m < Math.pow(4, n); m++) {
+      var pick = [], rs = [], cost = 0;
+      for (var i = 0, v = m; i < n; i++, v = Math.floor(v / 4)) { pick.push(SIDES[v % 4]); rs.push(rect(at[i], pick[i])); }
+      for (i = 0; i < n && cost < bestCost; i++) {
+        var r = rs[i];
+        if (pick[i] !== at[i].pref) cost += pick[i] === 'u' || pick[i] === 'd' ? 2 : 1;
+        if (r.l < 6 || r.r > W - 6 || r.t < 6 || r.b > H - 6) cost += 10;
+        fixed.forEach(function (f) { if (f.own !== at[i] && hit(r, f)) cost += 10; });
+        for (var j = i + 1; j < n; j++) if (hit(r, rs[j])) cost += 10;
+      }
+      if (cost < bestCost) { bestCost = cost; best = pick; }
+    }
+    ids.forEach(function (k, i) { PINS[k].side = best[i]; });
+  }
+  function bbox(pts) {
+    var b = [Infinity, Infinity, -Infinity, -Infinity];
+    pts.forEach(function (p) { var q = map.project(p); b[0] = Math.min(b[0], q.x); b[1] = Math.min(b[1], q.y); b[2] = Math.max(b[2], q.x); b[3] = Math.max(b[3], q.y); });
+    return b;
+  }
+  function measure() {
+    W = stage.clientWidth; H = stage.clientHeight;
+    section.style.height = ((total * UNIT_VH + 1) * 100) + 'svh';
+    var saved = map.getCenter(), sz = map.getZoom(), sp = map.getPitch(), sb = map.getBearing();
+    measureCard();
+    cams = STOPS.map(function (s) {
+      if (s.dive) return null;
+      if (s.route) return fitStop(routePts(s.route), s.pitch, routeBearing(s.route), { route: true, avoid: true });
+      if (s.id === 'site') return siteCam(s.pitch);
+      if (s.id !== 'vlasatice') return fitStop(s.fit, s.pitch, s.bearing, { avoid: true });
+      // Vlasatice: the site and the walking destinations around it (feedback point 9), with the route margins and
+      // clear of the card. The whole village (s.fit, centred on HOME for feedback point 3) made the walking routes
+      // and their pills too small, on a phone they ran into each other (3. 12. 2026).
+      var walk = SITE_RING.slice();
+      Object.keys(PINS).forEach(function (k) { if (PINS[k].cls === 'is-foot') walk.push(PINS[k].ll); });
+      // On a phone the places spread west to east crowded into the narrow width; looking north-west puts the line
+      // from the site to the kindergarten up the screen, the site in front and the destinations ahead of it.
+      return fitStop(walk, s.pitch, W / H >= 1 ? s.bearing : -53, { avoid: true, route: true });
+    });
+    footSides(cams[STOPS.findIndex(function (s) { return s.id === 'vlasatice'; })]);
+    var v = cams[STOPS.length - 2];
+    cams[STOPS.length - 1] = { center: v.center, zoom: v.zoom + 1.1, pitch: STOPS[STOPS.length - 1].pitch, bearing: STOPS[STOPS.length - 1].bearing };
+    // Intro: higher and flatter above the region and centred on screen (no card yet), the camera comes down through the clouds
+    var ic = fitCam(STOPS[0].fit, 18, STOPS[0].bearing - 12, { t: 60, r: 24, b: 60, l: 24 });
+    introCam = { center: ic.center, zoom: ic.zoom - 0.35, pitch: 18, bearing: ic.bearing };
+    map.jumpTo({ center: saved, zoom: sz, pitch: sp, bearing: sb });
+    placeRender();
+    sizeRoutes();
+  }
+  // Camera of the 3D stop: the site from the north-west like the studio's render; on a phone turned a quarter, so the
+  // long site runs up the narrow screen. The terrain for so close a view is not loaded yet while this is measured,
+  // so a fit's recentring is off by the site's height (477 m as drawn): the zoom comes from the fit, corrected by eye
+  // (3. 12. 2026), the centre is the middle of the site, on a computer moved so the site sits right of the card.
+  function siteCam(pitch) {
+    var land = W / H >= 1, sc = fitCam(SITE_RING, pitch, land ? 145 : 60, freeBox());
+    var c = [SITE_RING.reduce(function (a, p) { return a + p[0]; }, 0) / 4, SITE_RING.reduce(function (a, p) { return a + p[1]; }, 0) / 4];
+    sc.zoom += land ? -0.6 : 0.2;
+    if (land) {
+      var px = (cardRect.r + W) / 2 - W / 2, mpp = 40075016.686 * Math.cos(c[1] * Math.PI / 180) / (512 * Math.pow(2, sc.zoom));
+      var d = px * mpp, toLeft = (sc.bearing - 90) * Math.PI / 180;     // the ground direction of screen left
+      c = [c[0] + d * Math.sin(toLeft) / (111320 * Math.cos(c[1] * Math.PI / 180)), c[1] + d * Math.cos(toLeft) / 110540];
+    }
+    sc.center = c;
+    return sc;
+  }
+  function sample(coords, n) { var out = []; for (var i = 0; i < n; i++) out.push(coords[Math.round(i * (coords.length - 1) / (n - 1))]); return out; }
+  // What a route stop frames: its route and the branches drawn with it (Olympia off the Brno line)
+  function routePts(id) {
+    var pts = sample(ROUTES[id].coords, 40);
+    Object.keys(ROUTES).forEach(function (b) { if (ROUTES[b].from === id) pts = pts.concat(sample(ROUTES[b].coords, 10)); });
+    return pts;
+  }
+
+  // Visit the intro, the flight down to the first stop and every stop, hidden under the loading screen: loads
+  // the tiles each stop needs and compiles the shaders. Points between the stops are left out on purpose:
+  // on a phone each step costs about 180 ms, and with the tile cache and the canvas routes the few tiles
+  // loaded during a flight no longer cost a visible frame (to be checked on the phone with #mereni).
+  function prewarm() {
+    var list = [[introCam, 1800], [lerpCam(introCam, withDrift(cams[0], -DRIFT), 0.5), 1000]];
+    cams.forEach(function (c) { list.push([withDrift(c, -DRIFT), 1800]); });
+    return list.reduce(function (p, item) {
+      return p.then(function () {
+        return new Promise(function (res) {
+          // Drawn at once (redraw) instead of on the next frame; when every tile is already there the step
+          // ends right away, otherwise it waits until the map is idle (all tiles loaded and drawn)
+          var done = false, t0 = performance.now();
+          var fin = function (e) { if (!done) { done = true; warmLog.push(Math.round(performance.now() - t0) + (e ? '' : '!')); res(); } };
+          map.jumpTo(item[0]); map.redraw();
+          if (map.areTilesLoaded()) return fin(true);
+          map.once('idle', fin); setTimeout(fin, item[1]);
+        });
+      });
+    }, Promise.resolve()).then(function () { map.jumpTo(introCam); });
+  }
+
+  // Resolution is chosen once, still under the loading screen, and never changed while the map is in view:
+  // changing it resizes the canvas, which clears it for a frame (the blink) and shifts the sharpness.
+  // First the frame-rate ceiling is measured with empty frames (no map work). If even those come at 30 fps
+  // (iOS Low Power Mode, or Safari's limit for cross-origin iframes the user has not tapped yet, which is how
+  // the artifact preview runs), a lower resolution cannot help, so the sharp one stays and the tests are skipped.
+  // Otherwise a short flight between two route stops is timed at each candidate; the first that holds 60 fps wins.
+  function pickPixelRatio() {
+    var top = Math.min(devicePixelRatio || 1, 2), floor = W / H < 1 ? 1.25 : 1;
+    var cand = [top, 1.5, floor].filter(function (v, i, a) { return v <= top && v >= floor && a.indexOf(v) === i; });
+    var a = withDrift(cams[1], DRIFT), b = withDrift(cams[2], -DRIFT);
+    // Median frame interval over n frames; `work` runs in each frame. Null when no frames come (hidden tab).
+    function frames(n, work) {
+      return new Promise(function (res) {
+        var k = 0, prev = 0, dts = [], gone = false;
+        var stop = setTimeout(function () { gone = true; res(null); }, 4000);
+        requestAnimationFrame(function step(t) {
+          if (gone) return;
+          if (prev) dts.push(t - prev); prev = t;
+          if (work) work(k / n);
+          if (++k <= n) return requestAnimationFrame(step);
+          clearTimeout(stop);
+          var s = dts.slice(3).sort(function (x, y) { return x - y; });
+          res(s[s.length >> 1]);
+        });
+      });
+    }
+    function fly(t) { map.jumpTo(lerpCam(a, b, inOut(t))); map.redraw(); }
+    var fmt = function (v) { return String(v).replace('.', ',') + '×'; }, log = [], cap = '';
+    return frames(9, null).then(function (base) {
+      if (base) cap = 'strop ' + Math.round(1000 / base) + ' fps';
+      if (base && base > 25) { map.setPixelRatio(top); log.push(fmt(top) + ' bez testu'); return; }
+      return cand.reduce(function (p, pr) {
+        return p.then(function (done) {
+          if (done) return true;
+          map.setPixelRatio(pr);
+          return frames(16, fly).then(function (ms) {
+            log.push(fmt(pr) + ' ' + (ms === null ? '?' : Math.round(ms) + ' ms'));
+            return ms === null || ms <= 20;
+          });
+        });
+      }, Promise.resolve(false));
+    }).then(function () {
+      benchInfo = (cap ? cap + ', ' : '') + log.join(', ');
+      map.jumpTo(introCam); map.redraw();
+    });
+  }
+
+  function withDrift(cam, d) { return { center: cam.center, zoom: cam.zoom, pitch: cam.pitch, bearing: cam.bearing + d }; }
+  function mx(lon) { return (lon + 180) / 360; }
+  function my(lat) { var s = Math.sin(lat * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); }
+  function lonOf(x) { return x * 360 - 180; }
+  function latOf(y) { return 360 / Math.PI * Math.atan(Math.exp((1 - 2 * y) * Math.PI)) - 90; }
+  // Zoom-aware interpolation: the centre moves in step with the scale, so zooming out and back in does not drift
+  function lerpCam(a, b, t) {
+    var z = a.zoom + (b.zoom - a.zoom) * t;
+    var ia = Math.pow(2, -a.zoom), ib = Math.pow(2, -b.zoom), is = Math.pow(2, -z);
+    var w = Math.abs(ia - ib) < 1e-12 ? t : (ia - is) / (ia - ib);
+    var x = mx(a.center[0]) + (mx(b.center[0]) - mx(a.center[0])) * w, y = my(a.center[1]) + (my(b.center[1]) - my(a.center[1])) * w;
+    var db = ((b.bearing - a.bearing + 540) % 360) - 180;
+    return { center: [lonOf(x), latOf(y)], zoom: z, pitch: a.pitch + (b.pitch - a.pitch) * t, bearing: a.bearing + db * t };
+  }
+  function inOut(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }   // cubic in-out, as in the first prototype
+  function power1InOut(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function sineInOut(t) { return (1 - Math.cos(Math.PI * t)) / 2; }
+
+  // ---------- markers ----------
+  // Own elements instead of maplibregl.Marker: with terrain on, every Marker checks whether a hill hides it by
+  // reading the depth buffer back from the GPU (gl.readPixels), about 1,400 times a second for these 11. Each
+  // read stalls the GPU, which is what dropped frames to 33 ms. These are placed with map.project right after
+  // the map is drawn, in the same frame, so they never lag a frame behind the map either.
+  var pinLayer = document.createElement('div'), marks = [], labels = [], pins = {}, pinMark = {}, homeMark = null;
+  function marker(lnglat, html, cls) {
+    var el = document.createElement('div'); el.className = 'mk ' + cls; el.innerHTML = html;
+    pinLayer.appendChild(el);
+    var m = { el: el, ll: lnglat, x: 0, y: 0 }; marks.push(m);
+    return m;
+  }
+  // Drawn icons of the places, style proposals only: Pálava's two hills, Mikulov castle, waves, Brno's Špilberk
+  var ICONS = {
+    'Pálava': '<path d="M1 14 6 5l3 4 3-6 7 11z"/>',
+    'Mikulov': '<path d="M3 14V7h3v2h2V5h4v4h2V7h3v7zM10 5V2"/>',
+    'Novomlýnské nádrže': '<path d="M1 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0M1 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+    'Brno': '<path d="M2 14V8l4-3 4 3 4-3 4 3v6zM6 5V2M14 5V2"/>'
+  };
+  var WAVES = '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 6c2-2 4-2 6 0s4 2 6 0 4-2 6 0M1 11c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>';
+  function addMarkers() {
+    [['Brno', 16.6084, 49.1947, 'is-city', 0, 10.6, 'spielberk'], ['Mikulov', 16.6378, 48.8056, '', 0, 10.8], ['Pálava', 16.662, 48.842, 'is-city', 0, 12],
+     ['Novomlýnské nádrže', 16.588, 48.912, 'is-water', 0, 12.6], ['Pohořelice', 16.5244, 48.9812, '', 0, 11.2, 'pohorelice'],
+     ['Pasohlávky', 16.548, 48.896, '', 10.4, 13], ['Přibice', 16.574, 48.955, '', 10.4, 13]].forEach(function (l) {
+      var icon = LOOK && ICONS[l[0]] ? '<svg viewBox="0 0 20 16" aria-hidden="true">' + ICONS[l[0]] + '</svg>' : '';
+      labels.push({ el: marker([l[1], l[2]], '<span>' + icon + l[0] + '</span>', 'lbl is-off ' + l[3]).el, z0: l[4], z1: l[5], pin: l[6] });
+    });
+    Object.keys(PINS).forEach(function (id) {
+      var p = PINS[id];
+      p.at = Math.min(shareAt(p.route, p.ll), 0.98);
+      var icon = p.cls === 'is-feature' ? WAVES : p.icon ? '<svg viewBox="0 0 20 18" aria-hidden="true">' + FOOT_ICONS[p.icon] + '</svg>' : '';
+      pinMark[id] = marker(p.ll, '<span><i></i><b>' + icon + '<span class="pn">' + p.name + '</span> <strong>' + p.min + '&nbsp;min</strong></b></span>', 'pin is-off ' + (p.cls || ''));
+      pins[id] = pinMark[id].el;
+    });
+    homeMark = marker(HOME, '<span><i></i><b>Vlasatice</b></span>', 'pin is-home');
+  }
+  // Own projection with the map's current matrix (MapLibre 5.6 internals, the version is pinned): the same
+  // screen position as map.project, plus the clip-space w, the distance in front of the camera. map.project
+  // divides by w without checking it, so a point behind the camera (w < 0) comes back mirrored somewhere on
+  // screen. That bent the routes when the camera dropped low near Vlasatice with the reservoirs behind it.
+  // Lines are therefore clipped just in front of the camera, and w also gives the exact perspective scale.
+  var PM = null, WS = 0, CTC = 1, NEAR = 1, DEF_ELEV = 320;
+  function camMatrix() { var tr = map.transform; PM = tr._pixelMatrix3D; WS = tr.worldSize; CTC = tr.cameraToCenterDistance; NEAR = CTC * 0.05; }
+  // Terrain height at a point (exaggerated, as the map draws it). Cached once the DEM tile is in; a tile not
+  // loaded yet reads 0, so a flat regional value stands in until it is.
+  function elevOf(obj, i, ll) {
+    var e = obj[i];
+    if (!e && map.terrain) { e = map.terrain.getElevationForLngLatZoom(new maplibregl.LngLat(ll[0], ll[1]), 11); if (e) obj[i] = e; }
+    return e || DEF_ELEV;
+  }
+  function hom(lon, lat, z) {
+    var X = mx(lon) * WS, Y = my(lat) * WS, M = PM;
+    return [M[0] * X + M[4] * Y + M[8] * z + M[12], M[1] * X + M[5] * Y + M[9] * z + M[13], M[3] * X + M[7] * Y + M[11] * z + M[15]];
+  }
+  function scr(h) { return { x: h[0] / h[2], y: h[1] / h[2], k: CTC / h[2] }; }   // k: size relative to the screen centre
+
+  var markElev = {};
+  function placeMarks() {
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i], h = hom(m.ll[0], m.ll[1], elevOf(markElev, i, m.ll));
+      var vis = h[2] > NEAR;
+      if (m.vis !== vis) { m.vis = vis; m.el.style.visibility = vis ? '' : 'hidden'; }
+      if (!vis) { m.x = -1e4; m.y = -1e4; continue; }
+      m.x = h[0] / h[2]; m.y = h[1] / h[2];
+      m.el.style.transform = 'translate3d(' + m.x.toFixed(1) + 'px,' + m.y.toFixed(1) + 'px,0) translate(-50%,-50%)';
+    }
+  }
+
+  // ---------- routes ----------
+  // Drawn on a 2D canvas over the map, projected point by point (with terrain height) every frame. As map
+  // layers, every step of the drawing was a style change, and each one made MapLibre redraw all the
+  // textures it drapes over the terrain. The canvas also keeps the route sharp at any map resolution.
+  var routeCanvas = document.createElement('canvas'), rctx = routeCanvas.getContext('2d');
+  routeCanvas.className = 'sm-routes';
+  var RT = {};
+  Object.keys(ROUTES).forEach(function (id) {
+    var c = ROUTES[id].coords, d = [0], ky = 110540, kx = 111320 * Math.cos(49 * Math.PI / 180);
+    for (var i = 1; i < c.length; i++) d.push(d[i - 1] + Math.hypot((c[i][0] - c[i - 1][0]) * kx, (c[i][1] - c[i - 1][1]) * ky));
+    RT[id] = { c: c, d: d, len: d[d.length - 1], e: {} };
+  });
+  // Share of a route's length at its point nearest to a place (where a pin sits along it, where a branch leaves it)
+  function shareAt(id, ll) {
+    var r = RT[id], best = 0, bd = Infinity, kx = Math.cos(49 * Math.PI / 180);
+    r.c.forEach(function (q, i) { var dd = Math.hypot((q[0] - ll[0]) * kx, q[1] - ll[1]); if (dd < bd) { bd = dd; best = i; } });
+    return r.d[best] / r.len;
+  }
+  Object.keys(ROUTES).forEach(function (id) { if (ROUTES[id].from) RT[id].start = shareAt(ROUTES[id].from, ROUTES[id].coords[0]); });
+  function sizeRoutes() {
+    var r = Math.min(devicePixelRatio || 1, 2);
+    routeCanvas.width = Math.round(W * r); routeCanvas.height = Math.round(H * r);
+    routeCanvas.style.width = W + 'px'; routeCanvas.style.height = H + 'px';
+    rctx.setTransform(r, 0, 0, r, 0, 0); rctx.lineCap = 'round'; rctx.lineJoin = 'round';
+  }
+  // Screen polylines of a route from its start up to share p of its length (the last point interpolated),
+  // clipped at the near plane: a stretch behind the camera is cut out, the line ends at the cut and
+  // resumes where the route comes back into view
+  function routeLines(r, p) {
+    var lim = p * r.len, lines = [], cur = null, prev = null;
+    for (var i = 0; i < r.c.length; i++) {
+      var ll = r.c[i], z = elevOf(r.e, i, ll), last = false;
+      if (i > 0 && r.d[i] > lim) {
+        var a = r.c[i - 1], za = elevOf(r.e, i - 1, a), t = (lim - r.d[i - 1]) / (r.d[i] - r.d[i - 1]);
+        ll = [a[0] + (ll[0] - a[0]) * t, a[1] + (ll[1] - a[1]) * t]; z = za + (z - za) * t; last = true;
+      }
+      var h = hom(ll[0], ll[1], z), on = h[2] > NEAR;
+      if (!prev) { if (on) { cur = [scr(h)]; lines.push(cur); } }
+      else {
+        var was = prev[2] > NEAR;
+        if (was !== on) {   // crossing the near plane: cut in clip space, where the interpolation is linear
+          var s = (prev[2] - NEAR) / (prev[2] - h[2]);
+          var x = scr([prev[0] + (h[0] - prev[0]) * s, prev[1] + (h[1] - prev[1]) * s, NEAR]);
+          if (was) { cur.push(x); cur = null; } else { cur = [x]; lines.push(cur); }
+        }
+        if (on) cur.push(scr(h));
+      }
+      prev = h;
+      if (last) break;
+    }
+    return lines.filter(function (l) { return l.length > 1; });
+  }
+  // Perspective: a draped line gets thinner with distance, by the factor k = w at the centre / w at the point.
+  // Strokes are split into runs of equal width (a few per route), each run one stroke, so joins stay clean.
+  function band(q) { return Math.round(Math.min(Math.max(q.k, 0.45), 1.5) * 10) / 10; }
+  function strokeRuns(pts, w, color, single) {
+    rctx.strokeStyle = color;
+    if (single) {   // translucent line: one path, one width, so overlapping run ends cannot show as darker dots
+      rctx.lineWidth = w * band(pts[pts.length >> 1]); rctx.beginPath(); rctx.moveTo(pts[0].x, pts[0].y);
+      for (var j = 1; j < pts.length; j++) rctx.lineTo(pts[j].x, pts[j].y);
+      rctx.stroke(); return;
+    }
+    for (var s = 0; s < pts.length - 1;) {
+      var b = band(pts[s]), e = s + 1;
+      while (e < pts.length - 1 && band(pts[e]) === b) e++;
+      rctx.lineWidth = w * b; rctx.beginPath(); rctx.moveTo(pts[s].x, pts[s].y);
+      for (var q = s + 1; q <= e; q++) rctx.lineTo(pts[q].x, pts[q].y);
+      rctx.stroke(); s = e;
+    }
+  }
+  var routesBlank = true;
+  function drawRoutes(st, cam) {
+    var any = Object.keys(st).some(function (id) { return st[id].state !== 'hidden' && st[id].p > 0; });
+    if (!any && routesBlank) return;
+    rctx.clearRect(0, 0, W, H); routesBlank = !any;
+    if (!any) return;
+    var zt = (Math.min(Math.max(cam.zoom, 9), 14) - 9) / 5, lw = 3.5 + 2.5 * zt, cw = 7 + 5 * zt;   // widths of the old map layers
+    // Earlier routes first, faded; the current one on top, cream casing under a forest line
+    Object.keys(st).forEach(function (id) {
+      if (st[id].state === 'done' && !ROUTES[id].foot) routeLines(RT[id], 1).forEach(function (l) { strokeRuns(l, lw * 0.85, 'rgba(78,102,80,.4)', true); });
+    });
+    Object.keys(st).forEach(function (id) {
+      if (st[id].state !== 'active' || st[id].p <= 0) return;
+      var lines = routeLines(RT[id], st[id].p);
+      if (ROUTES[id].foot) {          // on foot: a thinner dotted line on a light casing
+        lines.forEach(function (l) { strokeRuns(l, cw * 0.55, C.cream); });
+        rctx.setLineDash([0.1, lw * 1.1]); lines.forEach(function (l) { strokeRuns(l, lw * 0.75, C.forest); }); rctx.setLineDash([]);
+        return;
+      }
+      lines.forEach(function (l) { strokeRuns(l, cw, C.cream); });
+      lines.forEach(function (l) { strokeRuns(l, lw, C.forest); });
+    });
+  }
+
+  // ---------- render with clickable houses (areas from the Nabídka site plan) ----------
+  // Areas of vlasatice-mapa-plochy.json (as on the Nabídka map). The one reaching lower in the photo stands
+  // nearer the camera, so it is drawn later and takes the pointer where two overlap
+  function lowest(points) { return Math.max.apply(null, points.split(' ').map(function (q) { return +q.split(',')[1]; })); }
+  var poly = PLAN.units.slice().sort(function (a, b) { return lowest(a.points) - lowest(b.points); }).map(function (u) {
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    p.setAttribute('points', u.points); p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', u.label);
+    function pick() {
+      poly.forEach(function (o) { o.el.classList.toggle('is-active', o.el === p); });
+      document.getElementById('cardTitle').innerHTML = /^[A-Z]\d$/.test(u.label) ? 'Dům <em>' + u.label + '</em>' : u.label;
+      document.getElementById('cardMeta').innerHTML = '<p class="card-text">Ukázková data z&nbsp;Nabídky.</p>';
+      var a = document.getElementById('cardLink'); a.hidden = false;
+      a.href = 'https://vlasatice.webflow.io/' + (/^dum-/.test(u.slug) ? 'jednotky/' + u.slug : 'byty');
+    }
+    p.addEventListener('click', pick);
+    p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    plan.appendChild(p); return { el: p, u: u };
+  });
+  // The studio's final aerial render, the view from the park (16:10, the same photo and areas as the Nabídka
+  // map), covering the stage. Feedback point 10: the last shot is the complex with the park in front of it, so
+  // on a computer nearly the whole photo shows; on a phone its full height, centred on the houses.
+  function placeRender() {
+    var ar = 2560 / 1600, phone = W / H < 1, bw = Math.max(W, H * ar) * (phone ? 1 : 1.03), bh = bw / ar;
+    var fx = 0.47, fy = 0.6;
+    var left = Math.min(0, Math.max(W - bw, W / 2 - bw * fx)), top = Math.min(0, Math.max(H - bh, H / 2 - bh * fy));
+    renderBox.style.cssText = 'width:' + bw + 'px;height:' + bh + 'px;left:' + left + 'px;top:' + top + 'px';
+  }
+
+  // ---------- 3D model of the site (prototype, #3d) ----------
+  function inRing(x, y, ring) {
+    var c = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var a = ring[i], b = ring[j];
+      if ((a[1] > y) !== (b[1] > y) && x < a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1])) c = !c;
+    }
+    return c;
+  }
+  // The full model, the same files the walk-through viewer loads (areal3d/model, about 14 MB), so the viewer then
+  // opens from the browser's cache. A light cut of the site looked like a cardboard model next to the viewer
+  // (Nicolas, 3. 12. 2026), so the map draws this one with the viewer's light and shadows. It is fetched once the
+  // visitor reaches the Brno stop (the start of the map does not wait for it) and appears when ready. Artifacts serve
+  // no .glb, so it is glTF JSON, the geometry as base64 text and WebP textures, put together into a GLB here; the
+  // single-file build hands both over in window.__areal3d (textures inside the JSON as data URIs).
+  var site3dState = 0;                  // 0 not asked for, 1 loading, 2 on the map
+  function loadSite3d() {
+    if (site3dState) return; site3dState = 1;
+    var base = new URL('areal3d/model/', document.baseURI).href, T = 'https://cdn.jsdelivr.net/npm/three@0.160.0/';
+    var file = function (k, n) { return window.__areal3d ? Promise.resolve(window.__areal3d[k]) : fetch(base + n).then(function (r) { return r.text(); }); };
+    Promise.all([import(T + '+esm'), import(T + 'examples/jsm/loaders/GLTFLoader.js/+esm'),
+                 file('json', 'vlasatice-3d.json'), file('b64', 'vlasatice-3d-geometrie.txt')]).then(function (res) {
+      // The 10 MB of base64 are turned into bytes in slices between frames, so scrolling goes on meanwhile (in one go
+      // it was a long stall on a phone, 3. 12. 2026); a plain loop is several times faster than Uint8Array.from
+      var THREE = res[0], str = atob(res[3].trim()), n = str.length, bin = new Uint8Array(n), at = 0;
+      (function slice() {
+        var end = Math.min(at + 1500000, n);
+        for (; at < end; at++) bin[at] = str.charCodeAt(at);
+        if (at < n) { setTimeout(slice, 0); return; }
+        var js = new TextEncoder().encode(res[2]), jl = Math.ceil(js.length / 4) * 4, bl = Math.ceil(bin.length / 4) * 4;
+        var glb = new Uint8Array(28 + jl + bl), dv = new DataView(glb.buffer);
+        dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, glb.length, true);
+        dv.setUint32(12, jl, true); dv.setUint32(16, 0x4E4F534A, true); glb.fill(0x20, 20, 20 + jl); glb.set(js, 20);
+        dv.setUint32(20 + jl, bl, true); dv.setUint32(24 + jl, 0x004E4942, true); glb.set(bin, 28 + jl);
+        setTimeout(function () {
+          new res[1].GLTFLoader().parse(glb.buffer, base, function (gltf) { setTimeout(function () { addSite3d(THREE, gltf.scene); }, 0); }, function (e) { console.error('3D model', e); });
+        }, 0);
+      })();
+    }).catch(function (e) { console.error('3D model', e); });
+  }
+  // A MapLibre custom layer draws the model with three.js into the map's own WebGL context, so terrain and model
+  // share the depth buffer. Matrix: model metres -> origin at SITE.at, turned by SITE.rot about the vertical,
+  // y up to the map's z up, metres to Mercator units, onto the terrain height at SITE.ll (exaggerated, as drawn).
+  // The map draws the village, the roads and the terrain itself: the model's own surroundings are hidden and the
+  // rest is clipped to the site (SITE.box) on the graphics card. Light as in the viewer: warm low sun from the
+  // south-west with shadows, soft sky fill, ACES tone mapping.
+  var SURROUNDINGS = /^(CCC_kov copy|Barva 23 - světle šedá|000_silnice okoli|Barva 26 - černá|000_okolni budovy_REZ.*|000_OKOLNI BUDOVY.*)$/;
+  function addSite3d(THREE, root) {
+    var b = SITE.box, V = THREE.Vector3;
+    var clip = [new THREE.Plane(new V(1, 0, 0), -b[0]), new THREE.Plane(new V(-1, 0, 0), b[1]), new THREE.Plane(new V(0, 0, 1), -b[2]), new THREE.Plane(new V(0, 0, -1), b[3])];
+    root.traverse(function (o) {
+      if (!o.isMesh) return;
+      if (SURROUNDINGS.test(o.material.name)) { o.visible = false; return; }
+      o.material.side = THREE.DoubleSide; o.material.clippingPlanes = clip; o.material.clipShadows = true;
+      o.castShadow = !o.material.transparent; o.receiveShadow = true;
+    });
+    var phone = matchMedia('(pointer: coarse)').matches;
+    var mc = maplibregl.MercatorCoordinate.fromLngLat(SITE.ll, 0), s = mc.meterInMercatorCoordinateUnits(), elev = 0;
+    var local = new THREE.Matrix4().makeRotationX(Math.PI / 2)
+      .multiply(new THREE.Matrix4().makeRotationY(SITE.rot * Math.PI / 180))
+      .multiply(new THREE.Matrix4().makeTranslation(-SITE.at[0], 0, -SITE.at[1]));
+    var place = new THREE.Matrix4(), scale = new THREE.Vector3(s, -s, s), proj = new THREE.Matrix4();
+    map.addLayer({
+      id: 'site-3d', type: 'custom', renderingMode: '3d',
+      onAdd: function (m, gl) {
+        var scene = this.scene = new THREE.Scene(), c = new V(56, 2, 108);
+        this.camera = new THREE.Camera();
+        scene.add(new THREE.HemisphereLight('#f6f1e6', '#7e8a6c', 1.25));
+        var sun = new THREE.DirectionalLight('#ffe9cc', 2.4);
+        sun.position.set(c.x - 120, 110, c.z + 90); sun.target.position.copy(c);
+        sun.castShadow = true; sun.shadow.mapSize.set(phone ? 1024 : 2048, phone ? 1024 : 2048);
+        Object.assign(sun.shadow.camera, { left: -130, right: 130, top: 90, bottom: -90, near: 10, far: 400 });
+        sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
+        scene.add(sun, sun.target, root);
+        var r = this.renderer = new THREE.WebGLRenderer({ canvas: m.getCanvas(), context: gl });
+        r.autoClear = false; r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+        r.localClippingEnabled = true; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+        r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = true;   // sun and houses never move: shadows drawn once
+        // Shader programs compiled off the main thread where the browser can (KHR_parallel_shader_compile); compiling
+        // them at the first frame stalled the scroll at the Brno stop on a phone. The site shows once they are done.
+        var self = this;
+        (r.compileAsync ? r.compileAsync(scene, this.camera) : Promise.resolve()).catch(function () {}).then(function () {
+          self.ready = true; site3dState = 2;
+          window.__site3d = { root: root, THREE: THREE, map: map };   // for tests
+          cur = null; lastU = null; schedule();
+        });
+      },
+      render: function (gl, args) {
+        // Far away the site is a few pixels: not drawn at all then, which keeps the routes smooth on a phone
+        if (!this.ready || map.getZoom() < 13.5) return;
+        // The model's ground is flat, the drawn terrain (exaggerated 2.6x) is not: set at one point, the lawns and the
+        // paving sank under it where it rises. So it stands on the highest point of a 8 x 6 grid over the site, 0.5 m up.
+        if (!elev && map.terrain) {
+          var hs = [];
+          for (var gx = 0; gx < 8; gx++) for (var gz = 0; gz < 6; gz++) {
+            var p = siteLL(SITE.box[0] + (SITE.box[1] - SITE.box[0]) * gx / 7, SITE.box[2] + (SITE.box[3] - SITE.box[2]) * gz / 5);
+            hs.push(map.terrain.getElevationForLngLatZoom(new maplibregl.LngLat(p[0], p[1]), 11) || 0);
+          }
+          if (hs.every(function (h) { return h; })) siteElev = elev = Math.max.apply(null, hs) + 0.5;
+        }
+        place.makeTranslation(mc.x, mc.y, elev * s).scale(scale).multiply(local);
+        this.camera.projectionMatrix = proj.fromArray(args.defaultProjectionData.mainMatrix).multiply(place);
+        this.renderer.resetState();
+        this.renderer.setViewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);   // back from the shadow pass to the map's whole canvas
+        this.renderer.render(this.scene, this.camera);
+      }
+    });
+  }
+
+  // ---------- walk through the site: the 3D viewer over the map (Nicolas, 3. 12. 2026) ----------
+  // The button on the 3D stop opens the walkable viewer of the full model (src/vlasatice/model-3d, about 14 MB, loaded
+  // only now) in a frame over the whole page. It starts from the map's own camera turned into model metres, waits
+  // hidden until it has drawn that view, then fades in, so the hand-over does not jump. "Zpět na mapu" (or Esc)
+  // fades it out again at the same place in the map. The single-file build gives the viewer as window.__viewerHtml.
+  var VIEWER = 'areal3d/index.html', siteElev = 0, frame3 = null, b3 = document.getElementById('card3d'), b3label = b3.textContent;
+  function modelXZ(lon, lat) {        // longitude and latitude to model metres (the inverse of siteLL)
+    var a = SITE.rot * Math.PI / 180, e = (lon - SITE.ll[0]) * 111320 * Math.cos(SITE.ll[1] * Math.PI / 180), n = (lat - SITE.ll[1]) * 110540;
+    var dx = e * Math.cos(a) + n * Math.sin(a), dn = -e * Math.sin(a) + n * Math.cos(a);
+    return [SITE.at[0] + dx, SITE.at[1] - dn];
+  }
+  function mapCamera() {              // eye and look-at point in model metres, heights above the site, and the lens
+    // MapLibre 5.6 transform (the version is pinned): camera position and height in metres, as the map draws them
+    var tr = map.transform, ll = tr.getCameraLngLat(), eye = modelXZ(ll.lng, ll.lat), c = map.getCenter(), at = modelXZ(c.lng, c.lat);
+    return [eye[0], tr.getCameraAltitude() - siteElev, eye[1], at[0], tr.elevation - siteElev, at[1], tr.fov];
+  }
+  function lockPage(on) { document.documentElement.style.overflow = on ? 'hidden' : ''; }
+  function closeViewer() {
+    if (!frame3) return;
+    var f = frame3; frame3 = null; f.classList.remove('is-on'); lockPage(false); walkLabel(b3label); b3.disabled = walkCta.disabled = false;
+    setTimeout(function () { f.remove(); }, 650);            // the frame and its WebGL context go once faded out
+  }
+  // Two ways in: the button in the card, and a large one right on the site with a pulsing ring (Nicolas, 3. 12. 2026:
+  // the card button alone was easy to miss). Both show the loading, the viewer then opens over the page.
+  var walkCta = document.getElementById('walkCta'), walkCtaText = walkCta.querySelector('span');
+  var WALK_AT = siteLL(56, 111);         // the middle of the site, where the large button floats
+  function walkLabel(t) { b3.textContent = t; walkCtaText.textContent = t; }
+  function openViewer() {
+    if (frame3) return;
+    frame3 = document.createElement('iframe');
+    frame3.className = 'sm-3d'; frame3.title = 'Areál ve 3D'; frame3.setAttribute('allow', 'fullscreen');
+    frame3.name = 'embed&cam=' + mapCamera().map(function (v) { return v.toFixed(3); }).join(',');
+    b3.disabled = walkCta.disabled = true; walkLabel('Načítám 3D…');
+    document.body.appendChild(frame3);
+    if (window.__viewerHtml) frame3.srcdoc = window.__viewerHtml; else frame3.src = new URL(VIEWER, document.baseURI).href + '#' + frame3.name;
+  }
+  b3.addEventListener('click', openViewer);
+  walkCta.addEventListener('click', openViewer);
+  addEventListener('message', function (e) {
+    var d = e.data && e.data.vlasatice3d;
+    if (!d || !frame3 || e.source !== frame3.contentWindow) return;
+    if (d === 'progress') walkLabel('Načítám 3D… ' + Math.round(e.data.p * 100) + ' %');   // non-breaking space before %
+    else if (d === 'ready') { frame3.classList.add('is-on'); lockPage(true); frame3.focus(); }
+    else if (d === 'close') closeViewer();
+    else if (d === 'error') { closeViewer(); walkLabel('3D se nepodařilo načíst'); }
+  });
+
+  // ---------- card ----------
+  var shownStop = null;
+  function showCard(id) {
+    if (id === shownStop) return; shownStop = id;
+    if (!id) { card.classList.add('is-off'); return; }
+    fillCard(id);
+    poly.forEach(function (o) { o.el.classList.remove('is-active'); });
+    card.classList.remove('is-off');
+  }
+  function fillCard(id) {
+    card.classList.toggle('is-plan', id === 'render');
+    var c = COPY[id];
+    document.getElementById('cardEyebrow').textContent = c.eyebrow;
+    document.getElementById('cardTitle').innerHTML = c.title;
+    document.getElementById('cardMeta').innerHTML = c.min
+      ? '<strong>' + c.min + '&nbsp;min</strong><span>' + c.km + '&nbsp;km</span><span>' + c.via + '</span>' + (c.also ? '<span class="card-sub">' + c.also + '</span>' : '')
+      : '<p class="card-text">' + c.text + '</p>';
+    var list = (c.photos || []).map(function (k) { return PHOTO[k]; }), ph = document.getElementById('cardPhoto'), cr = document.getElementById('cardCredit');
+    ph.hidden = cr.hidden = !list.length;
+    ph.innerHTML = list.map(function (p) {
+      return '<figure><img src="' + (/^data:/.test(p.src) ? '' : assets) + p.src + '" alt="' + p.alt + '" width="720" height="405" decoding="async">' + (list.length > 1 ? '<figcaption>' + p.name + '</figcaption>' : '') + '</figure>';
+    }).join('');
+    cr.innerHTML = list.length ? 'Foto: ' + list.map(function (p) { return '<a href="' + p.url + '" target="_blank" rel="noopener">' + p.by + '</a>, ' + p.lic; }).join(' · ') : '';
+    document.getElementById('cardLink').hidden = true;
+    document.getElementById('cardSkip').hidden = id === 'render';
+    document.getElementById('card3d').hidden = id !== 'site';
+  }
+
+  // ---------- orthophoto (ČÚZK, CC BY 4.0) at the Vlasatice stop ----------
+  // Two images, a sharp one of the village and a wider soft one, both with feathered round edges baked in.
+  // They are not map layers: a fading map layer would change the style every frame and make MapLibre redraw
+  // all its terrain textures. Each image is an <img> laid on the ground plane with a CSS matrix3d built from
+  // the map's own projection, so the browser draws it as a perspective quad and fades it for free.
+  var orthoLayer = [], orthoWarm = 0;
+  function loadOrtho() {
+    ['outer', 'inner'].forEach(function (name) {
+      var o = ORTHO[name], img = new Image();
+      img.className = 'sm-ortho'; img.alt = ''; img.decoding = 'async';
+      img.width = o.px; img.height = o.px;
+      var it = { img: img, o: o, ready: false, x0: mx(o.nw[0]), y0: my(o.nw[1]), x1: mx(o.se[0]), y1: my(o.se[1]), vis: false, clip: '' };
+      img.onload = function () {
+        (img.decode ? img.decode() : Promise.resolve()).then(function () {
+          it.ready = true;
+          if (orthoLayer.every(function (o) { return o.ready; })) { orthoWarm = 3; warmFrames(); }
+        });
+      };
+      img.src = assets + 'ortho-' + name + '.webp';
+      mapEl.insertBefore(img, routeCanvas);
+      orthoLayer.push(it);
+    });
+  }
+  var orthoElev = {};
+  function placeOrtho(op, warm) {
+    if (!orthoLayer.length) return;
+    var z = elevOf(orthoElev, 0, HOME), M = PM;
+    if (warm && op < 0.01) op = 0.01;
+    orthoLayer.forEach(function (it) {
+      var show = op > 0.001 && it.ready;
+      if (show) {
+        var n = it.o.px, ax = (it.x1 - it.x0) * WS / n, ay = (it.y1 - it.y0) * WS / n, X0 = it.x0 * WS, Y0 = it.y0 * WS;
+        // Image pixel (u, v) -> world (X0 + ax u, Y0 + ay v, z) -> screen through the pixel matrix (rows x, y, w)
+        var a1 = M[0] * ax, a2 = M[4] * ay, a4 = M[0] * X0 + M[4] * Y0 + M[8] * z + M[12];
+        var b1 = M[1] * ax, b2 = M[5] * ay, b4 = M[1] * X0 + M[5] * Y0 + M[9] * z + M[13];
+        var d1 = M[3] * ax, d2 = M[7] * ay, d4 = M[3] * X0 + M[7] * Y0 + M[11] * z + M[15];
+        // The part behind (or right at) the camera is cut away in image space first: w(u, v) = d1 u + d2 v + d4
+        var poly = clipSquare(n, d1, d2, d4 - NEAR);
+        if (!poly) show = false;
+        else {
+          var clip = poly === true ? '' : 'polygon(' + poly.map(function (q) { return q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px'; }).join(',') + ')';
+          if (clip !== it.clip) { it.clip = clip; it.img.style.clipPath = it.img.style.webkitClipPath = clip; }
+          it.img.style.transform = 'matrix3d(' + [a1, b1, 0, d1, a2, b2, 0, d2, 0, 0, 1, 0, a4, b4, 0, d4].join(',') + ')';
+          it.img.style.opacity = op.toFixed(3);
+        }
+      }
+      if (show !== it.vis) { it.vis = show; it.img.style.visibility = show ? 'visible' : 'hidden'; }
+    });
+  }
+  function warmFrames() {
+    requestAnimationFrame(function () {
+      var more = orthoWarm > 0;          // one more normal frame after the last warm one hides the images again
+      frame(cur === null ? goal() : cur, true);
+      if (more) warmFrames();
+    });
+  }
+  // The square [0, n]² cut to the half-plane d1 u + d2 v + c >= 0: true when all of it is in, null when none is
+  function clipSquare(n, d1, d2, c) {
+    var pts = [[0, 0], [n, 0], [n, n], [0, n]], val = function (q) { return d1 * q[0] + d2 * q[1] + c; };
+    var inside = pts.map(function (q) { return val(q) >= 0; });
+    if (inside.every(Boolean)) return true;
+    if (!inside.some(Boolean)) return null;
+    var out = [];
+    for (var i = 0; i < 4; i++) {
+      var p = pts[i], q = pts[(i + 1) % 4], vp = val(p), vq = val(q);
+      if (vp >= 0) out.push(p);
+      if ((vp >= 0) !== (vq >= 0)) { var t = vp / (vp - vq); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); }
+    }
+    return out;
+  }
+
+  // ---------- skip ----------
+  // Straight to the house picker: the site plan stop with the clouds already parted
+  var titleSkip = document.getElementById('titleSkip');
+  function skipToHouses() {
+    var top = section.getBoundingClientRect().top + scrollY;
+    window.scrollTo({ top: top + (starts.render + LEN.render * 0.55) * UNIT_VH * H, behavior: 'instant' });
+  }
+  titleSkip.addEventListener('click', skipToHouses);
+  document.getElementById('cardSkip').addEventListener('click', skipToHouses);
+
+  // ---------- preview switch: gradual or original zoom into Vlasatice (feedback point 1) ----------
+  // Keeps the place on the timeline: the same stop and the same point of its hold or flight
+  var compare = document.getElementById('compare');
+  function setPressed() { [].forEach.call(compare.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', String((x.dataset.v === 'gradual') === gradual)); }); }
+  if (compare) {
+    setPressed();
+    compare.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || (b.dataset.v === 'gradual') === gradual) return;
+      var u = cur === null ? goal() : cur, i = -1;
+      for (var k = 0; k < STOPS.length; k++) if (u >= starts[STOPS[k].id]) i = k;
+      var id = i >= 0 ? STOPS[i].id : null, f = id ? Math.min((u - starts[id]) / LEN[id], 1) : 0, h0 = id ? HOLDS[id] : 0;
+      gradual = !gradual; timeline(); setPressed();
+      var nu = u;
+      if (id) { var h1 = HOLDS[id], nf = f < h0 ? f / h0 * h1 : h1 + (f - h0) / (1 - h0) * (1 - h1); nu = starts[id] + nf * LEN[id]; }
+      section.style.height = ((total * UNIT_VH + 1) * 100) + 'svh';
+      cur = nu;
+      window.scrollTo({ top: section.getBoundingClientRect().top + scrollY + nu * UNIT_VH * H, behavior: 'instant' });
+      frame(cur, true);
+    });
+  }
+
+  // ---------- frame ----------
+  var lastU = null;
+  function frame(u, force) {
+    if (u === lastU && !force) return;
+    lastU = u;
+
+    var tt = power1InOut(Math.min(u / (INTRO * 0.5), 1));
+    title.style.opacity = String(1 - tt);
+    title.style.transform = 'translate3d(0,' + (-60 * tt) + '%,0)';
+    titleSkip.style.visibility = tt > 0.8 ? 'hidden' : '';
+
+    // Where on the timeline: intro, or stop i with local progress f
+    var i = -1, f = 0;
+    for (var k = 0; k < STOPS.length; k++) if (u >= starts[STOPS[k].id]) i = k;
+    if (i >= 0) f = Math.min((u - starts[STOPS[i].id]) / LEN[STOPS[i].id], 1);
+    var id = i >= 0 ? STOPS[i].id : null;
+
+    // Clouds, all scrubbed by scroll (Primland numbers). Intro: they part over the map. End: the camera
+    // dives into them until a veil covers everything, then they part again over the site plan render.
+    var open = 1, veil = 0;
+    if (i < 0) open = power1InOut(Math.min(u / (INTRO * 0.8), 1));
+    else if (i === STOPS.length - 2 && f > HOLDS[id]) { var tc = (f - HOLDS[id]) / (1 - HOLDS[id]); open = 1 - power1InOut(tc); veil = smooth((tc - 0.4) / 0.6); }   // the stop before the render (the 3D site, or the village without it)
+    else if (id === 'render') { var to = Math.min(f / 0.45, 1); open = power1InOut(to); veil = 1 - smooth(to / 0.6); }
+    setClouds(reduce ? 1 : open, reduce ? (id === 'render' ? 0 : veil) : veil);
+    if (!ready) return;
+    if (MODEL3D && !site3dState && i >= LOAD3D_AT) loadSite3d();     // from the Brno stop on, see loadSite3d
+    var cam;
+    if (i < 0) cam = reduce ? withDrift(cams[0], -DRIFT) : lerpCam(introCam, withDrift(cams[0], -DRIFT), inOut(Math.min(u / INTRO, 1)));
+    else {
+      var a0 = withDrift(cams[i], -DRIFT), a1 = withDrift(cams[i], DRIFT);
+      var last_ = i === STOPS.length - 1;
+      var hold = HOLDS[id];
+      if (f < hold || last_) cam = reduce ? cams[i] : lerpCam(a0, a1, Math.min(f / hold, 1));
+      else cam = reduce ? cams[i + 1] : lerpCam(a1, withDrift(cams[i + 1], -DRIFT), flightEase(id, (f - hold) / (1 - hold)));
+    }
+    // Under the render the map is never seen: stop drawing it there
+    var mapOn = id !== 'render';
+    mapEl.style.visibility = mapOn ? '' : 'hidden';
+    if (!mapOn) walkCta.classList.remove('is-on');
+    attrib.style.visibility = mapOn ? '' : 'hidden';     // map credits only while the map shows (the render is the studio's)
+
+    var cardId = u < INTRO * 0.6 ? null : (id || 'region');
+    if (veil > 0.3 && id !== 'render') cardId = null;          // card leaves as the clouds close
+    if (id === 'render' && f < 0.28) cardId = null;            // and comes back once they have parted
+    showCard(cardId);
+    if (compare) compare.style.visibility = id === 'render' ? 'hidden' : '';
+    bar.style.transform = 'scaleX(' + (i >= 0 ? f : 0).toFixed(3) + ')';
+
+    // Routes: the current one draws from Vlasatice to its end during its stop; earlier ones fade back,
+    // so a new route never looks as if it started halfway along a road an older route already covers
+    var st = {};
+    Object.keys(ROUTES).forEach(function (rid) {
+      var sid = ROUTES[rid].stop || ROUTES[rid].from || rid, si = STOPS.findIndex(function (s) { return s.route === sid || s.id === sid; });
+      // drawn over the hold, from 7 % to 85 % of it; a branch draws once the main line has passed its start,
+      // so both reach their ends together
+      var p = i < si ? 0 : i > si ? 1 : reduce ? 1 : Math.min(Math.max((f / HOLDS[sid] - 0.0727) / 0.7818, 0), 1);
+      if (ROUTES[rid].from) p = Math.min(Math.max((p - RT[rid].start) / (1 - RT[rid].start), 0), 1);
+      st[rid] = { p: p, state: i < si ? 'hidden' : i === si ? 'active' : 'done' };
+    });
+    Object.keys(PINS).forEach(function (id) {
+      var r = st[PINS[id].route];
+      pins[id].classList.toggle('is-off', r.p < PINS[id].at || (!!ROUTES[PINS[id].route].foot && r.state === 'done'));
+      pins[id].classList.toggle('is-done', r.state === 'done');
+    });
+
+    // Map, routes and pins in the same frame: the map is drawn now (redraw) rather than on MapLibre's own
+    // next frame, then the overlays are placed against exactly that camera
+    if (mapOn) {
+      map.jumpTo(cam); map.redraw(); camMatrix();
+      placeMarks(); drawRoutes(st, cam);
+      // The large "Projít se areálem" button floats over the middle of the site, 34 m above the ground (clear of the
+      // roofs, not over a row of houses), while the 3D
+      // stop holds and the model is in (not over the clouds after it, not while the viewer is open)
+      var wOn = id === 'site' && f < HOLDS.site + 0.12 && site3dState === 2 && !frame3;
+      if (wOn) {
+        var wh = hom(WALK_AT[0], WALK_AT[1], siteElev + 34);
+        if (wh[2] > NEAR) walkCta.style.transform = 'translate3d(' + (wh[0] / wh[2]).toFixed(1) + 'px,' + (wh[1] / wh[2]).toFixed(1) + 'px,0) translate(-50%,-50%)';
+        else wOn = false;
+      }
+      walkCta.classList.toggle('is-on', wOn);
+      // Orthophoto: fades in over the second half of the flight from Aqualand, stays for the Vlasatice stop
+      var hq = HOLDS.aqualand, orthoOp = id === 'vlasatice' ? 1 : id === 'aqualand' && f > hq ? (reduce ? 0 : smooth(((f - hq) / (1 - hq) - 0.45) / 0.5)) : 0;
+      if (LOOK === 'b') orthoOp = 0;                 // diorama: the village stays a model
+      // Right after loading (orthoWarm frames) the images are drawn once at an invisible opacity: the browser
+      // uploads them to the GPU the first time they are drawn, a long frame that costs nothing while the
+      // visitor is still at the intro, but would stall the flight into Vlasatice
+      if (orthoWarm > 0) {
+        // Placed as the Vlasatice stop will show them (the camera is moved for the matrix only, not drawn),
+        // so the browser prepares them at the size they will really have
+        orthoWarm--;
+        map.jumpTo(withDrift(cams[STOPS.findIndex(function (s) { return s.id === 'vlasatice'; })], -DRIFT)); camMatrix();
+        placeOrtho(0, true);
+        map.jumpTo(cam); camMatrix();
+      } else placeOrtho(orthoOp, false);
+      Object.keys(pins).forEach(function (rid) {
+        var p = PINS[rid];
+        pins[rid].classList.toggle('is-left', p.cls === 'is-foot' ? p.side === 'l' : !!p.left || pinMark[rid].x > W - 170);
+        if (p.cls === 'is-foot') { pins[rid].classList.toggle('is-up', p.side === 'u'); pins[rid].classList.toggle('is-down', p.side === 'd'); }
+      });
+    }
+
+    // Labels by zoom; a label gives way to its pin once that route is drawn
+    var z = cam.zoom;
+    labels.forEach(function (l) {
+      var on = u > INTRO * 0.5 && z >= l.z0 && z < l.z1 && !(l.pin && !pins[l.pin].classList.contains('is-off'));
+      l.el.classList.toggle('is-off', !on);
+    });
+
+    // Render: in place under the clouds for the whole last stop, clickable once they have parted
+    render.style.visibility = id === 'render' ? 'visible' : 'hidden';
+    var inRender = id === 'render' && open > 0.9;
+    render.classList.toggle('is-in', inRender);
+    poly.forEach(function (o) { o.el.classList.toggle('is-hint', inRender); });
+  }
+
+  // Clouds: open 0 = closed (the intro's first frame), 1 = parted and hidden. Writes only on change; the
+  // layers drop out of compositing while they are fully parted, so the middle stops pay nothing for them.
+  var cloudsEl = document.getElementById('clouds'), veilEl = document.getElementById('veil'), mapEl = document.getElementById('map'), cloudState = '';
+  function smooth(t) { t = Math.min(Math.max(t, 0), 1); return t * t * (3 - 2 * t); }
+  function setClouds(c, v) {
+    var key = c.toFixed(4) + ':' + v.toFixed(4);
+    if (key === cloudState) return; cloudState = key;
+    var hidden = c >= 1 && v <= 0;
+    cloudsEl.style.visibility = hidden ? 'hidden' : '';
+    if (hidden) return;
+    clouds[0].style.transform = 'translate3d(' + (12 + 13 * c) + '%,' + (-12 - 13 * c) + '%,0) scale(' + (1 + c) + ')';
+    clouds[1].style.transform = 'translate3d(' + (-12 - 13 * c) + '%,25%,0) scale(' + (1 + c) + ',' + -(1 + c) + ')';
+    clouds[0].style.opacity = clouds[1].style.opacity = String(1 - c);
+    veilEl.style.opacity = String(v);
+  }
+
+  // The timeline follows the scroll position with a short lag (time constant TAU, independent of frame rate).
+  // The page itself scrolls natively; only the camera eases towards it, which evens out the uneven steps a
+  // finger or a wheel delivers, so the flight keeps a steady pace instead of moving in jolts.
+  // The lag is capped at MAX_LAG timeline units (0.12 × 0.85 screen heights): a fast flick follows the scroll
+  // almost directly, so when the stage unpins at either end the map has (nearly) arrived with it instead of
+  // still flying for half a second inside a stage that has already stopped.
+  var TAU = 110, MAX_LAG = 0.12, cur = null, tickOn = false, lastT = 0;
+  function goal() { var r = section.getBoundingClientRect(); return Math.max(0, -r.top) / (UNIT_VH * H); }
+  function tick(t) {
+    tickOn = false;
+    var g = goal(), dt = lastT ? Math.min(t - lastT, 100) : 16.7; lastT = t;
+    if (cur === null || reduce || !ready) cur = g;
+    else {
+      cur += (g - cur) * (1 - Math.exp(-dt / TAU));
+      cur = Math.min(Math.max(cur, g - MAX_LAG), g + MAX_LAG);
+      if (Math.abs(g - cur) < 0.0005) cur = g;
+    }
+    frame(cur);
+    if (cur !== g) { tickOn = true; requestAnimationFrame(tick); } else lastT = 0;
+  }
+  function schedule() { if (tickOn) return; tickOn = true; requestAnimationFrame(tick); }
+  addEventListener('scroll', schedule, { passive: true });
+
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (map) { map.resize(); measure(); frame(cur === null ? goal() : cur, true); } }, 150); });
+  W = stage.clientWidth; H = stage.clientHeight;
+  section.style.height = ((total * UNIT_VH + 1) * 100) + 'svh';
+
+  // ---------- payload and measuring ----------
+  setTimeout(function () {
+    var el = document.getElementById('payload');
+    if (!el) return;
+    var res = performance.getEntriesByType('resource').filter(function (e) { return /assets\/|maplibre/.test(e.name); });
+    var b = res.reduce(function (a, e) { return a + (e.transferSize || e.encodedBodySize || 0); }, 0);
+    var dem = res.filter(function (e) { return /\/dem\//.test(e.name); }).length;
+    el.innerHTML = 'Zatím staženo ' + (b / 1048576).toFixed(2).replace('.', ',') + '&nbsp;MB: knihovna MapLibre, data mapy, ' + dem + ' dlaždic terénu, ortofoto, mraky a&nbsp;situace.';
+  }, 9000);
+  if (location.hash === '#mereni') {
+    var hud = document.createElement('div'); hud.className = 'hud'; document.body.appendChild(hud);
+    var frames = 0, worst = 0, dropped = 0, prevT = 0, t0 = 0, counting = false;
+    (function loop(t) {
+      if (ready && !counting) { counting = true; dropped = 0; }   // count from the moment the map is shown
+      if (prevT) { var dt = t - prevT; worst = Math.max(worst, dt); if (dt > 25) dropped += Math.round(dt / 16.7) - 1; }
+      prevT = t; frames++;
+      if (!t0) t0 = t;
+      if (t - t0 >= 1000) { hud.textContent = Math.round(frames * 1000 / (t - t0)) + ' fps  nejhorší ' + Math.round(worst) + ' ms\nvypadlé snímky od načtení ' + dropped + '\nzoom ' + (map ? map.getZoom().toFixed(2) : '?') + '  rozlišení ' + (map ? map.getPixelRatio().toFixed(2).replace('.', ',') : '?') + '×' + (ready ? '\ntest rozlišení ' + benchInfo + '\n' + loadInfo : '  načítám'); frames = 0; worst = 0; t0 = t; }
+      requestAnimationFrame(loop);
+    })();
+  }
+})();
+</script>
+
+</body></html>

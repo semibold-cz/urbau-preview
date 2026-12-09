@@ -1,0 +1,338 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light}[hidden]{display:none!important}</style></head><body><title>Vlasatice ve 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300&family=Zalando+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one full-screen 3D stage in the Vlasatice site's look (a single light palette on purpose, like the
+     website); the title card top left, the mode switch and places at the bottom, a joystick for walking on touch */
+  :root {
+    --cream: #f8f5f1; --linen: #f4eee3; --sage: #d1d4bf; --forest: #2e392f; --moss: #4d574a; --green: #4e6650;
+    --font-body: "Zalando Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-accent: "Fraunces", Georgia, "Times New Roman", serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { background: var(--linen); color: var(--forest); font: 400 15px/1.45 var(--font-body); overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  #c { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+  em { font-family: var(--font-accent); font-style: italic; font-weight: 300; }
+  .card { position: absolute; top: max(16px, env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); max-width: min(340px, calc(100% - 32px));
+    background: var(--cream); border-radius: 8px; padding: 14px 16px 16px; display: grid; gap: 6px; box-shadow: 0 1px 3px rgba(46, 57, 47, .12); }
+  .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--moss); }
+  .card h1 { margin: 0; font-weight: 400; font-size: 24px; line-height: 1.1; }
+  .card p { margin: 0; color: var(--moss); font-size: 14px; }
+  .note { font-size: 12.5px !important; }
+  /* Opened from the Lokalita map (#embed): the way back, in the look of the site's secondary button */
+  .back { justify-self: start; margin-top: 6px; border: 1px solid var(--forest); background: none; color: var(--forest); font: inherit; font-size: 14px;
+    padding: 8px 16px; border-radius: 999px; cursor: pointer; min-height: 40px; }
+  @media (hover: hover) and (pointer: fine) { .back:hover { background: var(--forest); color: var(--cream); } }
+  /* From the map the title card shrinks to a small bar, the way back first and filled (Nicolas, 3. 12. 2026: the
+     card was too big on a phone); on a phone only the way back */
+  .is-embed .card { display: flex; align-items: center; gap: 12px; padding: 5px 16px 5px 5px; border-radius: 999px; }
+  .is-embed .card .eyebrow, .is-embed .card p { display: none; }
+  .is-embed .card h1 { order: 2; font-size: 18px; }
+  .is-embed .back { order: 1; margin: 0; background: var(--forest); color: var(--cream); }
+  @media (hover: hover) and (pointer: fine) { .is-embed .back:hover { background: var(--green); border-color: var(--green); } }
+  @media (max-width: 600px) { .is-embed .card { padding: 4px; } .is-embed .card h1 { display: none; } }
+  .bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: grid; gap: 8px; justify-items: center;
+    width: max-content; max-width: calc(100% - 32px); }
+  .seg, .places { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; background: var(--cream); border-radius: 999px; box-shadow: 0 1px 3px rgba(46, 57, 47, .16); }
+  .seg button, .places button { border: 0; background: none; font: inherit; color: var(--forest); padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 40px; }
+  .seg button[aria-pressed="true"] { background: var(--forest); color: var(--cream); }
+  .places button { font-size: 14px; }
+  @media (hover: hover) and (pointer: fine) { .places button:hover, .seg button[aria-pressed="false"]:hover { background: var(--linen); } }
+  button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .hint { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: max(16px, env(safe-area-inset-top, 0px)); margin: 0; max-width: 260px;
+    background: rgba(248, 245, 241, .92); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--moss); }
+  .loading { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; text-align: center; background: var(--linen); transition: opacity .5s ease-out; }
+  .loading.is-done { opacity: 0; pointer-events: none; }
+  .loading .meter { width: 220px; height: 4px; background: var(--sage); border-radius: 2px; overflow: hidden; }
+  .loading .meter i { display: block; height: 100%; width: 0; background: var(--green); transition: width .2s; }
+  /* Walking on touch: a joystick bottom left, looking around by dragging anywhere else */
+  .joy { position: absolute; left: max(24px, env(safe-area-inset-left, 0px)); bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 120px); width: 116px; height: 116px; border-radius: 50%;
+    background: rgba(248, 245, 241, .55); box-shadow: inset 0 0 0 1px rgba(46, 57, 47, .25); touch-action: none; }
+  .joy i { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: var(--forest); opacity: .85; }
+  .s { display: none; }
+  @media (max-width: 600px) {
+    .card { padding: 12px 14px 14px; } .card h1 { font-size: 20px; } .card .note { display: none; }
+    /* Phones: the hint under the title, the places in one row with short names, the joystick above the switch */
+    .hint { top: calc(max(16px, env(safe-area-inset-top, 0px)) + 124px); left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); max-width: none; }
+    .places { flex-wrap: nowrap; } .places button { padding: 8px 11px; }
+    .l { display: none; } .s { display: inline; }
+    .joy { bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 76px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .loading, .loading .meter i { transition: none; } }
+</style>
+
+<div id="stage">
+  <canvas id="c" tabindex="0" aria-label="3D model Bydlení Vlasatice"></canvas>
+  <div class="card">
+    <div class="eyebrow">Bydlení Vlasatice · prototyp</div>
+    <h1>Areál <em>ve&nbsp;3D</em></h1>
+    <p>Prohlédněte si domy zvenku nebo se projděte mezi nimi.</p>
+    <p class="note">Model z&nbsp;redesignu fasád (21.&nbsp;7.&nbsp;2026), barvy podle vizualizace, řada D7, E5, D8 upravená na tři domy podle výkresu.</p>
+    <button type="button" class="back" id="back" hidden>Zpět na mapu</button>
+  </div>
+  <p class="hint" id="hint"></p>
+  <div class="bar">
+    <div class="places" id="places" role="group" aria-label="Místa">
+      <button type="button" data-p="celek">Celek</button>
+      <button type="button" data-p="park">Od parku</button>
+      <button type="button" data-p="rada"><span class="l">Řadové domy</span><span class="s">Řadové</span></button>
+      <button type="button" data-p="byty"><span class="l">Bytové domy</span><span class="s">Byty</span></button>
+    </div>
+    <div class="seg" role="group" aria-label="Způsob prohlídky">
+      <button type="button" id="mOrbit" aria-pressed="true">Prohlídka zvenku</button>
+      <button type="button" id="mWalk" aria-pressed="false">Procházka</button>
+    </div>
+  </div>
+  <div class="joy" id="joy" hidden><i></i></div>
+  <div class="loading" id="loading"><div>Načítám model areálu…</div><div class="meter"><i id="meter"></i></div><div class="eyebrow" id="pct">0&nbsp;%</div></div>
+</div>
+
+<script>
+// Opened from the Lokalita scroll map (in a frame): "embed&cam=x,y,z,tx,ty,tz,fov" in the hash, or in the frame's
+// name when the map is the single-file build (a srcdoc frame has no hash). The viewer then starts from the map's
+// camera (model metres), tells the map how loading goes and when the first frame is drawn, and has a way back.
+const PARAMS = new URLSearchParams(location.hash.slice(1) || window.name || '');
+const EMBED = PARAMS.has('embed') && window.parent !== window;
+document.documentElement.classList.toggle('is-embed', EMBED);
+function tell(type, extra) { if (EMBED) window.parent.postMessage(Object.assign({ vlasatice3d: type }, extra || {}), '*'); }
+// Any failure is shown on the loading screen instead of a page that waits forever
+function showError(msg) { const l = document.getElementById('loading'); l.classList.remove('is-done'); l.firstElementChild.textContent = 'Model se nepodařilo načíst: ' + msg; tell('error', { msg: String(msg) }); }
+addEventListener('error', e => showError(e.message || 'chyba skriptu'));
+addEventListener('unhandledrejection', e => showError(String(e.reason && e.reason.message || e.reason)));
+</script>
+<script type="module">
+// three.js as jsDelivr's ES module builds (one shared copy, no import map needed)
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js/+esm';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
+
+// The architect's SketchUp model (study 2024), exported to glTF, merged by material (36 meshes instead of
+// 11,948), simplified, hidden parts removed (128k triangles instead of 875k), textures at most 1024 px in
+// WebP, geometry quantised. Artifacts serve neither .glb nor .bin and may block WebAssembly and data: or
+// blob: fetches, so the model comes as plain files: the glTF JSON, its geometry as base64 text and the
+// textures, put together into a GLB in memory here (see loadModel).
+// Metres, Y up, north is -Z. The houses lie between x -10..123 and z 83..133 (apartment blocks at the west end).
+const CENTER = new THREE.Vector3(56, 2, 108);
+const EYE = 1.7;
+const touch = matchMedia('(pointer: coarse)').matches;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, touch ? 1.5 : 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+// Sky: a soft gradient from the haze at the horizon to a pale blue, and fog in the haze colour
+// Opened from the Lokalita map, sky, ground and neighbouring houses take the map's diorama colours (style B), so the
+// hand-over changes as little as possible
+const DIORAMA = EMBED ? { sky: ['#efd9bd', '#f7e8d2', '#f4e6d2'], ground: '#e8d6bb', houses: '#e09f7b' } : null;
+const SKY = new THREE.Color(DIORAMA ? DIORAMA.sky[2] : '#ece8de');
+{
+  const cv = document.createElement('canvas'); cv.width = 2; cv.height = 256;
+  const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256), sky = DIORAMA ? DIORAMA.sky : ['#c9d6dc', '#e3e4dc', '#ece8de'];
+  gr.addColorStop(0, sky[0]); gr.addColorStop(0.55, sky[1]); gr.addColorStop(1, sky[2]);
+  g.fillStyle = gr; g.fillRect(0, 0, 2, 256);
+  const bg = new THREE.CanvasTexture(cv); bg.colorSpace = THREE.SRGBColorSpace; scene.background = bg;
+}
+scene.fog = new THREE.Fog(SKY, 240, 700);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.3, 2000);
+
+// Late-afternoon light like the studio's renders: warm low sun from the south-west, soft sky fill
+scene.add(new THREE.HemisphereLight('#f6f1e6', '#7e8a6c', 1.25));
+const sun = new THREE.DirectionalLight('#ffe9cc', 2.4);
+sun.position.set(CENTER.x - 120, 110, CENTER.z + 90);
+sun.target.position.copy(CENTER);
+sun.castShadow = true;
+sun.shadow.mapSize.set(touch ? 1024 : 2048, touch ? 1024 : 2048);
+Object.assign(sun.shadow.camera, { left: -130, right: 130, top: 90, bottom: -90, near: 10, far: 400 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
+scene.add(sun, sun.target);
+// Ground under everything, so the edge of the model never shows the void
+const ground = new THREE.Mesh(new THREE.CircleGeometry(1400, 48), new THREE.MeshLambertMaterial({ color: DIORAMA ? DIORAMA.ground : '#c9ccb4' }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.08; ground.receiveShadow = true;
+scene.add(ground);
+
+// ---------- loading with progress ----------
+const meter = document.getElementById('meter'), pct = document.getElementById('pct');
+async function fetchText(url, size) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(url + ' ' + res.status);
+  const reader = res.body.getReader(), dec = new TextDecoder(); let got = 0, text = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    got += value.length; text += dec.decode(value, { stream: true });
+    if (size) { const p = Math.min(got / size, 1); meter.style.width = (p * 100).toFixed(0) + '%'; pct.textContent = Math.round(p * 100) + '\u00a0%'; tell('progress', { p }); }
+  }
+  return text + dec.decode();
+}
+async function loadModel() {
+  // the map's single-file build hands the model over: window.__model, or the map page's own copy in __areal3d
+  // (glTF JSON with the textures as data URIs, geometry as base64 text)
+  let shared = null;
+  try { shared = window.parent !== window ? window.parent.__areal3d : null; } catch (e) { /* another site's frame */ }
+  const given = window.__model || shared;
+  const [json, b64] = given ? [given.json, given.b64]
+    : await Promise.all([fetchText('model/vlasatice-3d.json'), fetchText('model/vlasatice-3d-geometrie.txt', 10572236)]);
+  const bin = Uint8Array.from(atob(b64.trim()), c => c.charCodeAt(0));
+  // GLB: 12-byte header, the JSON chunk padded with spaces, the BIN chunk padded with zeros
+  const js = new TextEncoder().encode(json), jl = Math.ceil(js.length / 4) * 4, bl = Math.ceil(bin.length / 4) * 4;
+  const glb = new Uint8Array(12 + 8 + jl + 8 + bl), dv = new DataView(glb.buffer);
+  dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, glb.length, true);
+  dv.setUint32(12, jl, true); dv.setUint32(16, 0x4E4F534A, true); glb.fill(0x20, 20, 20 + jl); glb.set(js, 20);
+  dv.setUint32(20 + jl, bl, true); dv.setUint32(24 + jl, 0x004E4942, true); glb.set(bin, 28 + jl);
+  return new Promise((ok, fail) => new GLTFLoader().parse(glb.buffer, 'model/', ok, fail));
+}
+const gltf = await loadModel();
+// The surroundings as a light model (the export has them grey): the terrain sage, neighbouring buildings cream
+// (000_OKOLNI BUDOVY in the 2024 study, CCC_kov copy in the summer 2026 model)
+const RECOLOR = { 'Barva 23 - světle šedá': '#d9dbc4', '000_OKOLNI BUDOVY (z převedeného objektu)': '#ebe5da', 'CCC_kov copy': '#ebe5da' };
+if (DIORAMA) Object.assign(RECOLOR, { 'Barva 23 - světle šedá': DIORAMA.ground, 'CCC_kov copy': DIORAMA.houses });
+gltf.scene.traverse(o => {
+  if (!o.isMesh) return;
+  if (RECOLOR[o.material.name]) o.material.color.set(RECOLOR[o.material.name]);
+  // The export's terrain lies at the very height of the lawns and paving, so the two flickered and the terrain won in
+  // patches ("textura je pod zemí", 3. 12. 2026): the terrain is pushed back in depth, the site's ground always wins
+  if (o.material.name === 'Barva 23 - světle šedá') Object.assign(o.material, { polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 });
+  const glass = o.material.transparent;
+  o.castShadow = !glass; o.receiveShadow = true;
+  o.material.side = THREE.DoubleSide;
+  if (o.material.map) o.material.map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+});
+scene.add(gltf.scene);
+
+// ---------- places ----------
+// Camera position and look-at target of each place (orbit), and a standpoint for walking
+const PLACES = {
+  celek: { pos: [CENTER.x + 120, 95, CENTER.z + 150], at: [CENTER.x, 0, CENTER.z] },
+  park:  { pos: [-60, 30, 45], at: [35, 2, 112] },
+  rada:  { pos: [CENTER.x + 70, 24, CENTER.z + 75], at: [CENTER.x + 20, 3, CENTER.z] },
+  byty:  { pos: [-55, 20, 150], at: [2, 6, 105] }
+};
+const WALK_START = { pos: [20, EYE, 108], yaw: -Math.PI / 2 };   // the lane between the rows, facing east
+
+// ---------- orbit ----------
+const orbit = new OrbitControls(camera, canvas);
+orbit.enableDamping = true; orbit.dampingFactor = 0.08;
+orbit.minDistance = 18; orbit.maxDistance = 420; orbit.maxPolarAngle = Math.PI * 0.47;
+orbit.target.copy(CENTER);
+let fly = null;          // camera flight between places
+function flyTo(name) {
+  const p = PLACES[name];
+  const to = { pos: new THREE.Vector3(...p.pos), at: new THREE.Vector3(...p.at) };
+  if (mode === 'walk') setMode('orbit');
+  if (reduce) { camera.position.copy(to.pos); orbit.target.copy(to.at); return; }
+  fly = { t: 0, from: { pos: camera.position.clone(), at: orbit.target.clone() }, to };
+}
+document.getElementById('places').addEventListener('click', e => { const b = e.target.closest('button'); if (b) flyTo(b.dataset.p); });
+camera.position.set(...PLACES.celek.pos); orbit.target.set(...PLACES.celek.at);
+// From the map: the same camera as the map's last frame (position, look-at point, vertical field of view)
+const START = (PARAMS.get('cam') || '').split(',').map(Number);
+const FROM_MAP = START.length === 7 && START.every(Number.isFinite);
+if (FROM_MAP) { camera.position.set(START[0], START[1], START[2]); orbit.target.set(START[3], START[4], START[5]); }
+
+// ---------- walk ----------
+let mode = 'orbit', yaw = 0, pitch = 0;
+const keys = new Set(), joy = document.getElementById('joy'), knob = joy.querySelector('i'), hint = document.getElementById('hint');
+const move = { x: 0, y: 0 };
+function setMode(m, keepCamera) {
+  mode = m;
+  document.getElementById('mOrbit').setAttribute('aria-pressed', String(m === 'orbit'));
+  document.getElementById('mWalk').setAttribute('aria-pressed', String(m === 'walk'));
+  orbit.enabled = m === 'orbit';
+  joy.hidden = !(m === 'walk' && touch);
+  document.getElementById('places').hidden = m === 'walk' && touch;   // on a phone the walk needs the room
+  hint.textContent = m === 'walk'
+    ? (touch ? 'Joystickem vlevo dole jděte, tažením prstu po obraze se rozhlížejte.' : 'Šipkami nebo W\u00a0A\u00a0S\u00a0D jděte, tažením myši se rozhlížejte. Shift zrychlí.')
+    : (touch ? 'Jedním prstem otáčejte, dvěma přibližujte.' : 'Tažením otáčejte, kolečkem přibližujte, pravým tlačítkem posouvejte.');
+  if (m === 'walk') {
+    fly = null;
+    camera.position.set(...WALK_START.pos); yaw = WALK_START.yaw; pitch = 0;
+  } else if (!keepCamera) {
+    camera.position.set(...PLACES.celek.pos); orbit.target.set(...PLACES.celek.at);
+  }
+}
+const back = document.getElementById('back');
+back.hidden = !EMBED;
+back.addEventListener('click', () => tell('close'));
+addEventListener('keydown', e => { if (EMBED && e.key === 'Escape') tell('close'); });
+document.getElementById('mOrbit').addEventListener('click', () => setMode('orbit'));
+document.getElementById('mWalk').addEventListener('click', () => setMode('walk'));
+addEventListener('keydown', e => { if (mode === 'walk') { keys.add(e.code); if (/^Arrow/.test(e.code)) e.preventDefault(); } });
+addEventListener('keyup', e => keys.delete(e.code));
+// Looking around: drag on the picture (mouse or a finger that is not on the joystick)
+let look = null;
+canvas.addEventListener('pointerdown', e => { if (mode !== 'walk') return; look = { id: e.pointerId, x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => {
+  if (!look || e.pointerId !== look.id) return;
+  const k = touch ? 0.006 : 0.004;
+  yaw -= (e.clientX - look.x) * k; pitch = Math.max(-1.2, Math.min(1.2, pitch - (e.clientY - look.y) * k));
+  look.x = e.clientX; look.y = e.clientY;
+});
+canvas.addEventListener('pointerup', e => { if (look && e.pointerId === look.id) look = null; });
+let joyId = null;
+function joyAt(e) {
+  const r = joy.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = r.width / 2;
+  let dx = e.clientX - cx, dy = e.clientY - cy; const d = Math.hypot(dx, dy); if (d > R) { dx *= R / d; dy *= R / d; }
+  knob.style.transform = `translate(${dx}px, ${dy}px)`; move.x = dx / R; move.y = -dy / R;
+}
+joy.addEventListener('pointerdown', e => { joyId = e.pointerId; joy.setPointerCapture(e.pointerId); joyAt(e); });
+joy.addEventListener('pointermove', e => { if (e.pointerId === joyId) joyAt(e); });
+const joyEnd = e => { if (e.pointerId !== joyId) return; joyId = null; move.x = move.y = 0; knob.style.transform = ''; };
+joy.addEventListener('pointerup', joyEnd); joy.addEventListener('pointercancel', joyEnd);
+// The walk stays inside the area around the houses (no collisions in this prototype)
+const LIMIT = { x0: -200, x1: 240, z0: -60, z1: 290 };
+
+// ---------- loop ----------
+const card = document.querySelector('.card');
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  // on a phone the hint sits under the title card, which is taller with the way back to the map
+  hint.style.top = w <= 600 ? (card.offsetTop + card.offsetHeight + 8) + 'px' : '';
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = FROM_MAP ? START[6] : w / h < 0.8 ? 60 : 45; camera.updateProjectionMatrix();   // the map's lens, so the hand-over does not jump
+}
+addEventListener('resize', resize); resize();
+setMode('orbit', FROM_MAP);
+const clock = new THREE.Clock();
+let drawn = false;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (mode === 'orbit') {
+    if (fly) {
+      fly.t = Math.min(fly.t + dt / 1.6, 1);
+      const s = fly.t < .5 ? 4 * fly.t ** 3 : 1 - Math.pow(-2 * fly.t + 2, 3) / 2;
+      camera.position.lerpVectors(fly.from.pos, fly.to.pos, s); orbit.target.lerpVectors(fly.from.at, fly.to.at, s);
+      if (fly.t >= 1) fly = null;
+    }
+    orbit.update();
+  } else {
+    const run = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.2 : 1;
+    let fx = move.y, sx = move.x;
+    if (keys.has('KeyW') || keys.has('ArrowUp')) fx += 1;
+    if (keys.has('KeyS') || keys.has('ArrowDown')) fx -= 1;
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) sx -= 1;
+    if (keys.has('KeyD') || keys.has('ArrowRight')) sx += 1;
+    const v = 4.2 * run * dt;
+    camera.position.x = Math.max(LIMIT.x0, Math.min(LIMIT.x1, camera.position.x + (-Math.sin(yaw) * fx + Math.cos(yaw) * sx) * v));
+    camera.position.z = Math.max(LIMIT.z0, Math.min(LIMIT.z1, camera.position.z + (-Math.cos(yaw) * fx - Math.sin(yaw) * sx) * v));
+    camera.position.y = EYE;
+    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+  }
+  renderer.render(scene, camera);
+  if (!drawn) { drawn = true; requestAnimationFrame(() => tell('ready')); }   // the map fades the viewer in once it has a picture
+});
+document.getElementById('loading').classList.add('is-done');
+window.__v = { camera, orbit, setMode, flyTo, PLACES, CENTER, scene, THREE, setYaw: (y, p) => { yaw = y; pitch = p || 0; } };   // for tests
+</script>
+</body></html>
