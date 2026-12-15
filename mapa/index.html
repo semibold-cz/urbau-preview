@@ -920,6 +920,9 @@ html, body { overscroll-behavior-y: none; }
   .pin.is-home i { width: 18px; height: 18px; background: var(--green); }
   .pin.is-done b { background: var(--cream); color: var(--forest); box-shadow: 0 1px 2px rgba(46, 57, 47, .15); }
   .pin.is-left > span { flex-direction: row-reverse; }
+  .pin > span > b, .pin > span > .pp { transform: translateX(var(--dx, 0px)); }
+  .pin > span { width: max-content; }   /* a pill left of its point was measured (and laid out) at the zero width of the pin */
+  @media (max-aspect-ratio: 1/1) { .pin.is-foot b, .pin.is-foot.is-open b { font-size: 12px; padding: 4px 9px 4px 7px; gap: 4px; } .pin.is-foot.is-open strong { font-size: 12px; } .pin.is-foot .pm { font-size: 11px; } .pin.is-foot b .pi { display: none; } }
   /* Aqualand stands out (client feedback point 5): the water colour of its area on the map, a larger pill with waves */
   .pin.is-feature i { width: 16px; height: 16px; background: #2f7d86; }
   .pin.is-feature b { display: flex; align-items: center; gap: 6px; background: #2f7d86; font-size: 15px; padding: 7px 14px; }
@@ -928,14 +931,81 @@ html, body { overscroll-behavior-y: none; }
      and the minutes without the icon: the icons alone did not say which place is which (Nicolas, 3. 12. 2026). */
   .pin.is-foot i { width: 10px; height: 10px; box-shadow: 0 0 0 2px var(--cream); }
   .pin.is-foot > span { left: -5px; }
-  .pin.is-foot.is-left > span { right: -5px; }
+  .pin.is-foot.is-left > span { left: auto; right: -5px; }   /* the foot rule above set left, which pulled a left pill back to the right of its point */
   .pin.is-foot.is-up > span, .pin.is-foot.is-down > span { left: 0; gap: 4px; }
   .pin.is-foot.is-up > span { flex-direction: column-reverse; transform: translate(-50%, calc(-100% + 5px)); }
   .pin.is-foot.is-down > span { flex-direction: column; transform: translate(-50%, -5px); }
   .pin.is-foot b { display: flex; align-items: center; gap: 5px; background: var(--cream); color: var(--forest); font-size: 12px; padding: 4px 10px 4px 8px; box-shadow: 0 1px 3px rgba(46, 57, 47, .22); }
   .pin.is-foot b svg { width: 16px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  @media (max-aspect-ratio: 1/1) { .pin.is-foot b svg { display: none; } .pin.is-foot b { padding: 4px 10px; } }
+  @media (max-aspect-ratio: 1/1) { .pin.is-foot b { padding: 4px 9px 4px 7px; font-size: 12px; } }
   .pin.is-feature.is-done b { background: var(--cream); color: #2f7d86; }
+  /* Call of 9. 12. 2026: the facts of a place on its pin instead of the card. Name and minutes with a car (a walker
+     in the village); while its stop holds the pin opens to the distance and a note, with a round photo beside it. */
+  .pin b { display: flex; align-items: center; gap: 6px; }
+  .pin b .pi { width: 18px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .pin b .pi circle { fill: none; }
+  .pin b .pi.pc { width: 22px; height: 13px; fill: currentColor; stroke: none; }
+  .pin b .pi.pc circle { fill: currentColor; }
+  .pin .pt { display: flex; align-items: baseline; gap: 0 5px; flex-wrap: wrap; }
+  .pin .pd { display: none; font-style: normal; flex-basis: 100%; font-size: 12px; opacity: .85; }
+  .pin .pd span + span::before { content: "·"; margin: 0 5px; }
+  .pin.is-open b { border-radius: 14px; padding: 7px 14px 8px; font-size: 15px; }
+  .pin.is-open .pd { display: block; }
+  .pin.is-open strong { font-size: 16px; }
+  .pin .pp, .lbl .pp { display: none; width: 58px; height: 58px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--cream), 0 4px 14px rgba(46, 57, 47, .28); flex: none; }
+  .pin.is-open .pp { display: block; }
+  .pin.is-feature.is-open b { font-size: 15px; }
+  /* In the village: larger pins than before, minutes and metres, no line to them */
+  .pin.is-foot b { font-size: 13px; padding: 5px 11px 5px 8px; }
+  .pin.is-foot i { width: 12px; height: 12px; }
+  .pin.is-foot .pm { font-style: normal; color: var(--moss); }
+  .pin.is-foot b .pi { width: 16px; height: 15px; }
+  /* One row, the same rounded pill as the village places (Nicolas 15. 12. 2026: „jiné karty, dej to flex“):
+     walker, name, minutes, metres */
+  .pin.is-foot b, .pin.is-foot.is-open b { border-radius: 999px; padding: 5px 12px 5px 9px; font-size: 13px; box-shadow: 0 1px 6px rgba(46, 57, 47, .18); }
+  .pin.is-foot .pt { flex-wrap: nowrap; white-space: nowrap; }
+  .pin.is-foot.is-open strong { font-size: 13px; }
+  .pin.is-foot .pm { font-size: 12px; }
+  .pin.is-foot .pm::before { content: "·"; margin-right: 5px; }
+  /* Five places in a small village do not fit in one row each on a narrow screen: the metres go under the name */
+  @media (max-aspect-ratio: 1/1) {
+    .pin.is-foot b, .pin.is-foot.is-open b { border-radius: 10px; padding: 4px 9px; font-size: 12px; }
+    .pin.is-foot .pt { display: grid; grid-template-columns: auto auto; column-gap: 4px; line-height: 1.25; }
+    .pin.is-foot.is-open strong { font-size: 12px; }
+    .pin.is-foot .pm { grid-column: 1 / -1; font-size: 11px; }
+    .pin.is-foot .pm::before { content: none; }
+  }
+  /* Places to find your way by (Brno, Mikulov, Pálava, the reservoirs): plates like the Vlasatice pin, smaller */
+  .lbl.is-plate span { display: flex; align-items: center; gap: 0; background: var(--green); color: var(--cream); border-radius: 999px; padding: 5px 12px 5px 10px;
+    font-size: 14px; font-weight: 500; text-shadow: none; box-shadow: 0 2px 8px rgba(46, 57, 47, .22); }
+  .lbl.is-plate.is-water span { background: #2f6f73; font-family: inherit; font-style: normal; font-weight: 500; font-size: 14px; color: var(--cream); }
+  .lbl.is-plate.is-park span { background: #5f7f4f; }
+  .lbl.is-plate.is-poi span { background: rgba(248, 245, 241, .94); color: #2e392f; font-size: 13px; padding: 4px 10px 4px 8px; box-shadow: 0 1px 6px rgba(46, 57, 47, .18); }
+  .lbl.is-plate.is-poi.is-water span { background: rgba(248, 245, 241, .94); color: #2f6f73; font-size: 13px; }
+  .lbl.is-l span { transform: translateX(calc(-50% - 6px)); }
+  .lbl.is-r span { transform: translateX(calc(50% + 6px)); }
+  .lbl.is-plate span small { font-size: 11px; opacity: .75; margin-left: 6px; font-weight: 400; }
+  .lbl.is-plate span svg { stroke: currentColor; }
+  .lbl.is-open span { padding-left: 4px; gap: 8px; font-size: 16px; }
+  .lbl.is-open .pp { display: block; width: 52px; height: 52px; margin-right: 2px; }
+  @media (max-aspect-ratio: 1/1) {
+    .pin .pp, .lbl .pp { width: 46px; height: 46px; }
+    .pin.is-open b { font-size: 14px; }
+    /* On a phone the village places are round icon badges: with their names they covered the walking pins */
+    .lbl.is-plate.is-poi span { font-size: 0; padding: 6px; }
+    .lbl.is-plate.is-poi span svg { margin: 0; }
+    .lbl.is-plate.is-poi span small { display: none; }
+  }
+  /* Skip to the house picker: one control in the top right corner for the whole map, like a modal's close */
+  .sm-skip { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(var(--sm-nav, 0px) + 20px); display: flex; align-items: center; gap: 8px;
+    border: 0; border-radius: 999px; padding: 9px 12px 9px 16px; background: var(--cream); color: var(--forest); font: inherit; font-size: 14px; cursor: pointer;
+    box-shadow: 0 2px 10px rgba(46, 57, 47, .2); opacity: 0; pointer-events: none; transition: opacity .3s ease-out; }
+  .sm-skip.is-on { opacity: 1; pointer-events: auto; }
+  .sm-skip svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  @media (hover: hover) and (pointer: fine) { .sm-skip:hover { background: var(--forest); color: var(--cream); } }
+  .sm-skip:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  @media (max-aspect-ratio: 1/1) { .sm-skip span { display: none; } .sm-skip { padding: 10px; } }
+  .sm-attrib .ph a { color: inherit; pointer-events: auto; }
   .is-off > span { opacity: 0; }
 
   .sm-clouds { position: absolute; inset: 0; pointer-events: none; }
@@ -1116,8 +1186,8 @@ html, body { overscroll-behavior-y: none; }
       <p class="card-credit" id="cardCredit" hidden></p>
     </div>
     <button type="button" class="sm-walk" id="walkCta" aria-label="Projít se areálem ve 3D"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="4" r="2"/><path d="M9.5 22l2.2-7.2 3.3 3.2V22M7 12.5l3.4-4.2 4.1 1.1 2.8 3.3M11.7 14.8l-1-6.4"/></svg><span>Projít se areálem</span></button>
-    <div class="sm-compare" id="compare" role="group" aria-label="Přiblížení k Vlasaticím"><span>Přiblížení</span><button type="button" data-v="gradual" aria-pressed="true">Pozvolné</button><button type="button" data-v="fast" aria-pressed="false">Původní</button></div>
-    <div class="sm-attrib"><span class="l">© OpenStreetMap contributors · terén Mapzen Terrain Tiles, Copernicus EU-DEM · ortofoto © ČÚZK</span><span class="s">© OpenStreetMap contributors · Mapzen, EU-DEM · ČÚZK</span></div>
+    <button type="button" class="sm-skip" id="mapSkip"><span>Přeskočit na výběr domu</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5l7.5 5.5L4 15.5zM15.5 4.5v11"/></svg></button>
+    <div class="sm-attrib"><span class="ph" id="photoCredit"></span><span class="l">© OpenStreetMap contributors · terén Mapzen Terrain Tiles, Copernicus EU-DEM · ortofoto © ČÚZK</span><span class="s">© OpenStreetMap contributors · Mapzen, EU-DEM · ČÚZK</span></div>
   </div>
 </section>
 <section class="section_lokalita-amenities"><div class="padding-global"><div class="container-large"><div class="lokalita-amenities_component"><div class="lokalita-amenities_aside"><div class="section-header_title is-relative is-sticky"><div class="eyebrow_text">Občanská vybavenost</div><h2>Co najdete<span class="heading-accent no-padding">v<!-- --> <!-- -->okolí</span></h2></div><img src="assets/site/6ac749a19ba839aebfeb84f9_vlasatice-ornament-grid-light.svg" loading="lazy" alt="" class="lokalita-amenities_ornament"/></div><div class="lokalita-amenities_grid"><div class="lokalita-amenities_column"><h3 class="lokalita-amenities_title">Vzdělávání</h3><div class="lokalita-amenities_list"><div class="lokalita-amenities_row"><div>MŠ Vlasatice</div><div class="lokalita-amenities_time">5<!-- --> <!-- -->min pěšky</div></div><div class="lokalita-amenities_row"><div>ZŠ Pohořelice</div><div class="lokalita-amenities_time">10<!-- --> <!-- -->min autem</div></div><div class="lokalita-amenities_row"><div>Gymnázium Pohořelice</div><div class="lokalita-amenities_time">10<!-- --> <!-- -->min autem</div></div></div></div><div class="lokalita-amenities_column"><h3 class="lokalita-amenities_title">Nákupy a<!-- --> <!-- -->služby</h3><div class="lokalita-amenities_list"><div class="lokalita-amenities_row"><div>Potraviny Vlasatice</div><div class="lokalita-amenities_time">3<!-- --> <!-- -->min pěšky</div></div><div class="lokalita-amenities_row"><div>Supermarkety Pohořelice</div><div class="lokalita-amenities_time">8<!-- --> <!-- -->min autem</div></div><div class="lokalita-amenities_row"><div>Obchodní centra Brno</div><div class="lokalita-amenities_time">24<!-- --> <!-- -->min autem</div></div></div></div><div class="lokalita-amenities_column"><h3 class="lokalita-amenities_title">Sport a<!-- --> <!-- -->příroda</h3><div class="lokalita-amenities_list"><div class="lokalita-amenities_row"><div>Nové Mlýny, vodní sporty</div><div class="lokalita-amenities_time">15<!-- --> <!-- -->min autem</div></div><div class="lokalita-amenities_row"><div>Pálava, turistika a<!-- --> <!-- -->kolo</div><div class="lokalita-amenities_time">20<!-- --> <!-- -->min autem</div></div><div class="lokalita-amenities_row"><div>Cyklostezky jižní Moravy</div><div class="lokalita-amenities_time">10<!-- --> <!-- -->min</div></div></div></div><div class="lokalita-amenities_column"><h3 class="lokalita-amenities_title">Doprava</h3><div class="lokalita-amenities_list"><div class="lokalita-amenities_row"><div>Autobus do Brna</div><div class="lokalita-amenities_time">zastávka 200<!-- --> <!-- -->m</div></div><div class="lokalita-amenities_row"><div>Vlak Pohořelice</div><div class="lokalita-amenities_time">10<!-- --> <!-- -->min autem</div></div><div class="lokalita-amenities_row"><div>Letiště Brno</div><div class="lokalita-amenities_time">20<!-- --> <!-- -->min autem</div></div></div></div></div></div></div></div></section>
@@ -1149,7 +1219,7 @@ window.__pre = (function () {
 <script>
 (function () {
   'use strict';
-  var ROUTES = {"pohorelice": {"min": 11, "km": 10.1, "coords": [[16.4886, 48.9336], [16.4886, 48.93207], [16.48876, 48.93176], [16.48952, 48.93106], [16.49137, 48.93194], [16.49166, 48.93206], [16.49204, 48.93211], [16.51577, 48.93211], [16.52277, 48.93144], [16.52438, 48.93139], [16.52657, 48.93141], [16.52768, 48.93152], [16.52982, 48.93192], [16.53112, 48.93235], [16.53181, 48.93184], [16.53341, 48.93106], [16.53377, 48.93097], [16.5342, 48.93104], [16.53388, 48.93139], [16.5334, 48.93216], [16.53313, 48.93301], [16.53309, 48.93378], [16.53354, 48.93608], [16.53357, 48.93753], [16.53325, 48.93917], [16.53257, 48.94076], [16.53212, 48.9415], [16.53089, 48.94299], [16.52988, 48.94389], [16.5264, 48.94658], [16.52515, 48.94781], [16.5243, 48.94891], [16.52355, 48.95025], [16.52302, 48.95167], [16.52072, 48.95936], [16.52053, 48.96033], [16.52049, 48.96178], [16.51962, 48.96152], [16.51943, 48.96191], [16.51953, 48.96279], [16.51945, 48.96343], [16.51752, 48.96984], [16.51707, 48.97058], [16.51693, 48.97103], [16.51693, 48.97181], [16.51517, 48.97768], [16.5152, 48.97818], [16.5155, 48.97854], [16.51839, 48.98055], [16.51879, 48.98074], [16.51948, 48.98083], [16.52119, 48.98083], [16.52266, 48.98093], [16.52325, 48.98103], [16.52415, 48.98136], [16.5244, 48.9812]]}, "aqualand": {"min": 9, "km": 8.3, "coords": [[16.4886, 48.9336], [16.4886, 48.93207], [16.48876, 48.93176], [16.48952, 48.93106], [16.49137, 48.93194], [16.49166, 48.93206], [16.49204, 48.93211], [16.51577, 48.93211], [16.52277, 48.93144], [16.52438, 48.93139], [16.52657, 48.93141], [16.52768, 48.93152], [16.52982, 48.93192], [16.53112, 48.93235], [16.53181, 48.93184], [16.53341, 48.93106], [16.53377, 48.93097], [16.5342, 48.93104], [16.53489, 48.93041], [16.53578, 48.92987], [16.55842, 48.91855], [16.56423, 48.91558], [16.56572, 48.91472], [16.56632, 48.91429], [16.56753, 48.91322], [16.57105, 48.9089], [16.57211, 48.90782], [16.57268, 48.90736], [16.57378, 48.90664], [16.57556, 48.90584], [16.57597, 48.90552], [16.57538, 48.90455], [16.57506, 48.90444], [16.57488, 48.90406], [16.57349, 48.90312], [16.57303, 48.90289]]}, "brno": {"min": 26, "km": 34.4, "coords": [[16.4886, 48.9336], [16.4886, 48.93207], [16.48876, 48.93176], [16.48952, 48.93106], [16.49137, 48.93194], [16.49166, 48.93206], [16.49204, 48.93211], [16.51577, 48.93211], [16.52277, 48.93144], [16.52438, 48.93139], [16.52657, 48.93141], [16.52768, 48.93152], [16.52982, 48.93192], [16.53112, 48.93235], [16.53181, 48.93184], [16.53341, 48.93106], [16.53377, 48.93097], [16.5342, 48.93104], [16.53388, 48.93139], [16.5334, 48.93216], [16.53313, 48.93301], [16.53309, 48.93378], [16.53345, 48.93553], [16.53359, 48.9368], [16.5335, 48.93808], [16.53303, 48.93978], [16.53257, 48.94076], [16.53212, 48.9415], [16.53089, 48.94299], [16.52988, 48.94389], [16.52694, 48.94613], [16.52574, 48.94719], [16.52465, 48.94842], [16.524, 48.9494], [16.52355, 48.95025], [16.52302, 48.95167], [16.52083, 48.95896], [16.52059, 48.96], [16.52042, 48.96187], [16.52074, 48.96394], [16.52136, 48.9657], [16.52243, 48.96747], [16.52373, 48.96896], [16.52531, 48.9703], [16.52658, 48.97118], [16.53241, 48.97472], [16.53544, 48.97683], [16.53806, 48.97901], [16.54057, 48.98157], [16.54288, 48.98445], [16.54522, 48.98799], [16.54695, 48.99127], [16.54765, 48.99291], [16.54853, 48.99546], [16.54922, 48.99872], [16.54946, 49.00065], [16.54959, 49.00262], [16.54964, 49.00441], [16.54957, 49.00753], [16.54923, 49.01182], [16.5488, 49.01474], [16.54811, 49.01844], [16.54444, 49.03337], [16.54375, 49.03706], [16.54337, 49.04043], [16.5433, 49.04343], [16.54348, 49.0465], [16.54385, 49.04917], [16.5447, 49.05283], [16.54556, 49.05546], [16.54697, 49.05885], [16.548, 49.06075], [16.54952, 49.06305], [16.55087, 49.06475], [16.55223, 49.06631], [16.55782, 49.07248], [16.56018, 49.07503], [16.56287, 49.07759], [16.56461, 49.07897], [16.56615, 49.08007], [16.56886, 49.0817], [16.57151, 49.08305], [16.57433, 49.08425], [16.57659, 49.08507], [16.58153, 49.0866], [16.58589, 49.0881], [16.58723, 49.08864], [16.58932, 49.08961], [16.59203, 49.0911], [16.59382, 49.09229], [16.59494, 49.09312], [16.59668, 49.09462], [16.59783, 49.09575], [16.59895, 49.09704], [16.60034, 49.09884], [16.60173, 49.10079], [16.60289, 49.1027], [16.60415, 49.10567], [16.60458, 49.10715], [16.60489, 49.10868], [16.6051, 49.11052], [16.60507, 49.11311], [16.60394, 49.12629], [16.60387, 49.12888], [16.6039, 49.13371], [16.60372, 49.13632], [16.60347, 49.13821], [16.59952, 49.16132], [16.59908, 49.16462], [16.59891, 49.16721], [16.599, 49.1686], [16.59928, 49.1695], [16.59951, 49.16998], [16.60019, 49.17092], [16.60127, 49.17214], [16.60175, 49.1728], [16.60218, 49.17373], [16.60377, 49.17786], [16.60391, 49.17858], [16.60376, 49.17998], [16.60382, 49.18131], [16.604, 49.18164], [16.60431, 49.18169], [16.6041, 49.18176], [16.6041, 49.18203]]}, "olympia": {"min": 24, "km": 31.0, "coords": [[16.60451, 49.11918], [16.60461, 49.12029], [16.60525, 49.12135], [16.60542, 49.12186], [16.60542, 49.12219], [16.60514, 49.12336], [16.60624, 49.12378], [16.60821, 49.12445], [16.60977, 49.1247], [16.61137, 49.12475], [16.61755, 49.12444], [16.6184, 49.12446], [16.61982, 49.12475], [16.62095, 49.12523], [16.62155, 49.12565], [16.62216, 49.1263], [16.6238, 49.12937], [16.62432, 49.13], [16.6249, 49.1305], [16.62558, 49.13091], [16.62672, 49.13147], [16.63185, 49.13379], [16.63171, 49.13417], [16.63175, 49.13451], [16.63186, 49.13471], [16.63201, 49.13481], [16.63235, 49.13487], [16.6337, 49.13488], [16.63398, 49.13502], [16.63424, 49.1356], [16.6354, 49.13646], [16.63558, 49.13687], [16.63547, 49.13755], [16.6352, 49.13812], [16.6339, 49.13815], [16.63387, 49.13819]], "from": "brno"}, "pesky-skola": {"min": 5, "km": 0.4, "coords": [[16.48642, 48.93117], [16.48538, 48.93124], [16.48541, 48.93118], [16.48407, 48.93101], [16.4838, 48.93154], [16.48348, 48.93189], [16.48336, 48.93258], [16.48316, 48.93259], [16.48318, 48.93276]], "stop": "vlasatice", "foot": true}, "pesky-skolka": {"min": 12, "km": 0.87, "coords": [[16.48642, 48.93117], [16.48538, 48.93124], [16.48541, 48.93118], [16.48407, 48.93101], [16.48403, 48.93095], [16.48187, 48.93162], [16.48192, 48.93194], [16.48169, 48.93244], [16.48177, 48.93344], [16.48167, 48.93389], [16.48031, 48.93402], [16.47916, 48.93509]], "stop": "vlasatice", "foot": true}, "pesky-obchod": {"min": 3, "km": 0.22, "coords": [[16.48642, 48.93117], [16.48538, 48.93124], [16.48486, 48.93252]], "stop": "vlasatice", "foot": true}, "pesky-autobus": {"min": 3, "km": 0.22, "coords": [[16.48642, 48.93117], [16.48538, 48.93124], [16.48541, 48.93118], [16.48407, 48.93101], [16.48403, 48.93095], [16.48373, 48.93104]], "stop": "vlasatice", "foot": true}, "pesky-hriste": {"min": 4, "km": 0.26, "coords": [[16.48642, 48.93117], [16.48607, 48.9312], [16.48618, 48.93195], [16.48606, 48.93332]], "stop": "vlasatice", "foot": true}}, PLAN = {"viewBox": "0 0 3072 1920", "units": [{"slug": "dum-c1", "label": "C1", "points": "910,953 841,1050 840,1119 840,1145 713,1177 794,1230 852,1268 999,1215 998,1101 1055,1023 1033,1001"}, {"slug": "dum-c2", "label": "C2", "points": "910,953 808,910 740,1000 739,1021 647,1036 647,1056 554,1075 713,1177 840,1145 841,1050"}, {"slug": "dum-c3", "label": "C3", "points": "788,934 724,877 639,841 575,920 578,1000 460,1021 554,1075 647,1056 647,1036 739,1021 740,1000"}, {"slug": "dum-c4", "label": "C4", "points": "639,841 564,810 502,885 503,909 426,921 426,934 368,944 372,961 412,987 405,990 457,1020 578,998 575,920"}, {"slug": "dum-d1", "label": "D1", "points": "435,920 410,896 404,890 401,801 368,742 256,754 232,790 232,797 101,808 103,837 124,853 153,870 267,945"}, {"slug": "dum-d2", "label": "D2", "points": "578,720 477,731 508,787 511,879 543,902 660,880 661,826 616,804 614,777"}, {"slug": "dum-d3", "label": "D3", "points": "846,850 802,836 804,836 803,760 764,699 668,710 643,736 636,744 637,783 615,787 616,804 661,826 660,880"}, {"slug": "dum-d4", "label": "D4", "points": "939,680 853,690 884,743 886,825 910,838 956,828 1007,823 980,801 978,732"}, {"slug": "dum-d5", "label": "D5", "points": "1015,765 955,748 882,804 883,896 855,903 821,909 869,925 943,912 942,825"}, {"slug": "dum-d6", "label": "D6", "points": "1286,856 1226,825 1147,802 1074,867 1071,957 991,975 1058,1002 1106,1027 1216,987 1220,913"}, {"slug": "dum-d7", "label": "D7", "points": "1299,845 1220,913 1216,978 1327,1016 1329,952 1413,877"}, {"slug": "dum-d8", "label": "D8", "points": "1456,1078 1478,1102 1492,1118 1551,1182 1550,1227 1575,1243 1622,1255 1689,1259 1759,1240 1871,1199 1875,1085 1777,1054 1780,1017 1779,1004 1701,959 1547,916 1461,995"}, {"slug": "dum-e1", "label": "E1", "points": "368,742 401,801 404,890 435,920 503,909 543,902 511,879 508,787 477,731"}, {"slug": "dum-e2", "label": "E2", "points": "764,699 804,760 805,836 846,850 910,838 897,829 886,825 889,824 884,743 853,690"}, {"slug": "dum-e3", "label": "E3", "points": "1080,784 1015,765 942,825 943,912 871,926 924,948 1012,932 1013,843"}, {"slug": "dum-e4", "label": "E4", "points": "1147,802 1080,784 1014,843 1012,932 924,948 991,975 1071,957 1074,867"}, {"slug": "dum-e5", "label": "E5", "points": "1413,877 1329,952 1327,1016 1355,1026 1434,1054 1456,1078 1461,995 1547,916"}, {"slug": "bytovy-dum-a", "label": "Bytový dům A", "points": "1115,940 998,1101 1000,1289 1302,1465 1546,1399 1551,1179 1434,1056 1432,1054"}, {"slug": "bytovy-dum-b", "label": "Bytový dům B", "points": "2566,1064 2454,915 2242,970 2216,992 2192,959 1943,1023 1824,1125 1819,1299 2055,1410 2293,1326 2346,1338 2551,1269"}]}, ORTHO = {"inner": {"nw": [16.472091, 48.944629], "se": [16.504909, 48.923069], "px": 2560, "mPerPx": 0.78}, "outer": {"nw": [16.440639, 48.965281], "se": [16.536361, 48.902399], "px": 2048, "mPerPx": 3.42}};
+  var ROUTES = {"pohorelice": {"min": 11, "km": 10.1, "coords": [[16.4886, 48.9336], [16.4886, 48.93207], [16.48876, 48.93176], [16.48952, 48.93106], [16.49137, 48.93194], [16.49166, 48.93206], [16.49204, 48.93211], [16.51577, 48.93211], [16.52277, 48.93144], [16.52438, 48.93139], [16.52657, 48.93141], [16.52768, 48.93152], [16.52982, 48.93192], [16.53112, 48.93235], [16.53181, 48.93184], [16.53341, 48.93106], [16.53377, 48.93097], [16.5342, 48.93104], [16.53388, 48.93139], [16.5334, 48.93216], [16.53313, 48.93301], [16.53309, 48.93378], [16.53354, 48.93608], [16.53357, 48.93753], [16.53325, 48.93917], [16.53257, 48.94076], [16.53212, 48.9415], [16.53089, 48.94299], [16.52988, 48.94389], [16.5264, 48.94658], [16.52515, 48.94781], [16.5243, 48.94891], [16.52355, 48.95025], [16.52302, 48.95167], [16.52072, 48.95936], [16.52053, 48.96033], [16.52049, 48.96178], [16.51962, 48.96152], [16.51943, 48.96191], [16.51953, 48.96279], [16.51945, 48.96343], [16.51752, 48.96984], [16.51707, 48.97058], [16.51693, 48.97103], [16.51693, 48.97181], [16.51517, 48.97768], [16.5152, 48.97818], [16.5155, 48.97854], [16.51839, 48.98055], [16.51879, 48.98074], [16.51948, 48.98083], [16.52119, 48.98083], [16.52266, 48.98093], [16.52325, 48.98103], [16.52415, 48.98136], [16.5244, 48.9812]], "stop": "pohorelice"}, "aqualand": {"min": 9, "km": 8.3, "coords": [[16.4886, 48.9336], [16.4886, 48.93207], [16.48876, 48.93176], [16.48952, 48.93106], [16.49137, 48.93194], [16.49166, 48.93206], [16.49204, 48.93211], [16.51577, 48.93211], [16.52277, 48.93144], [16.52438, 48.93139], [16.52657, 48.93141], [16.52768, 48.93152], [16.52982, 48.93192], [16.53112, 48.93235], [16.53181, 48.93184], [16.53341, 48.93106], [16.53377, 48.93097], [16.5342, 48.93104], [16.53489, 48.93041], [16.53578, 48.92987], [16.55842, 48.91855], [16.56423, 48.91558], [16.56572, 48.91472], [16.56632, 48.91429], [16.56753, 48.91322], [16.57105, 48.9089], [16.57211, 48.90782], [16.57268, 48.90736], [16.57378, 48.90664], [16.57556, 48.90584], [16.57597, 48.90552], [16.57538, 48.90455], [16.57506, 48.90444], [16.57488, 48.90406], [16.57349, 48.90312], [16.57303, 48.90289]]}, "brno": {"min": 26, "km": 34.4, "coords": [[16.4886, 48.9336], [16.4886, 48.93207], [16.48876, 48.93176], [16.48952, 48.93106], [16.49137, 48.93194], [16.49166, 48.93206], [16.49204, 48.93211], [16.51577, 48.93211], [16.52277, 48.93144], [16.52438, 48.93139], [16.52657, 48.93141], [16.52768, 48.93152], [16.52982, 48.93192], [16.53112, 48.93235], [16.53181, 48.93184], [16.53341, 48.93106], [16.53377, 48.93097], [16.5342, 48.93104], [16.53388, 48.93139], [16.5334, 48.93216], [16.53313, 48.93301], [16.53309, 48.93378], [16.53345, 48.93553], [16.53359, 48.9368], [16.5335, 48.93808], [16.53303, 48.93978], [16.53257, 48.94076], [16.53212, 48.9415], [16.53089, 48.94299], [16.52988, 48.94389], [16.52694, 48.94613], [16.52574, 48.94719], [16.52465, 48.94842], [16.524, 48.9494], [16.52355, 48.95025], [16.52302, 48.95167], [16.52083, 48.95896], [16.52059, 48.96], [16.52042, 48.96187], [16.52074, 48.96394], [16.52136, 48.9657], [16.52243, 48.96747], [16.52373, 48.96896], [16.52531, 48.9703], [16.52658, 48.97118], [16.53241, 48.97472], [16.53544, 48.97683], [16.53806, 48.97901], [16.54057, 48.98157], [16.54288, 48.98445], [16.54522, 48.98799], [16.54695, 48.99127], [16.54765, 48.99291], [16.54853, 48.99546], [16.54922, 48.99872], [16.54946, 49.00065], [16.54959, 49.00262], [16.54964, 49.00441], [16.54957, 49.00753], [16.54923, 49.01182], [16.5488, 49.01474], [16.54811, 49.01844], [16.54444, 49.03337], [16.54375, 49.03706], [16.54337, 49.04043], [16.5433, 49.04343], [16.54348, 49.0465], [16.54385, 49.04917], [16.5447, 49.05283], [16.54556, 49.05546], [16.54697, 49.05885], [16.548, 49.06075], [16.54952, 49.06305], [16.55087, 49.06475], [16.55223, 49.06631], [16.55782, 49.07248], [16.56018, 49.07503], [16.56287, 49.07759], [16.56461, 49.07897], [16.56615, 49.08007], [16.56886, 49.0817], [16.57151, 49.08305], [16.57433, 49.08425], [16.57659, 49.08507], [16.58153, 49.0866], [16.58589, 49.0881], [16.58723, 49.08864], [16.58932, 49.08961], [16.59203, 49.0911], [16.59382, 49.09229], [16.59494, 49.09312], [16.59668, 49.09462], [16.59783, 49.09575], [16.59895, 49.09704], [16.60034, 49.09884], [16.60173, 49.10079], [16.60289, 49.1027], [16.60415, 49.10567], [16.60458, 49.10715], [16.60489, 49.10868], [16.6051, 49.11052], [16.60507, 49.11311], [16.60394, 49.12629], [16.60387, 49.12888], [16.6039, 49.13371], [16.60372, 49.13632], [16.60347, 49.13821], [16.59952, 49.16132], [16.59908, 49.16462], [16.59891, 49.16721], [16.599, 49.1686], [16.59928, 49.1695], [16.59951, 49.16998], [16.60019, 49.17092], [16.60127, 49.17214], [16.60175, 49.1728], [16.60218, 49.17373], [16.60377, 49.17786], [16.60391, 49.17858], [16.60376, 49.17998], [16.60382, 49.18131], [16.604, 49.18164], [16.60431, 49.18169], [16.6041, 49.18176], [16.6041, 49.18203]], "stop": "region"}, "olympia": {"min": 24, "km": 31.0, "coords": [[16.60451, 49.11918], [16.60461, 49.12029], [16.60525, 49.12135], [16.60542, 49.12186], [16.60542, 49.12219], [16.60514, 49.12336], [16.60624, 49.12378], [16.60821, 49.12445], [16.60977, 49.1247], [16.61137, 49.12475], [16.61755, 49.12444], [16.6184, 49.12446], [16.61982, 49.12475], [16.62095, 49.12523], [16.62155, 49.12565], [16.62216, 49.1263], [16.6238, 49.12937], [16.62432, 49.13], [16.6249, 49.1305], [16.62558, 49.13091], [16.62672, 49.13147], [16.63185, 49.13379], [16.63171, 49.13417], [16.63175, 49.13451], [16.63186, 49.13471], [16.63201, 49.13481], [16.63235, 49.13487], [16.6337, 49.13488], [16.63398, 49.13502], [16.63424, 49.1356], [16.6354, 49.13646], [16.63558, 49.13687], [16.63547, 49.13755], [16.6352, 49.13812], [16.6339, 49.13815], [16.63387, 49.13819]], "from": "brno", "stop": "region"}, "pesky-skola": {"min": 5, "km": 0.4, "coords": [[16.48642, 48.93117], [16.48538, 48.93124], [16.48541, 48.93118], [16.48407, 48.93101], [16.4838, 48.93154], [16.48348, 48.93189], [16.48336, 48.93258], [16.48316, 48.93259], [16.48318, 48.93276]], "stop": "vlasatice", "foot": true}, "pesky-skolka": {"min": 12, "km": 0.87, "coords": [[16.48642, 48.93117], [16.48538, 48.93124], [16.48541, 48.93118], [16.48407, 48.93101], [16.48403, 48.93095], [16.48187, 48.93162], [16.48192, 48.93194], [16.48169, 48.93244], [16.48177, 48.93344], [16.48167, 48.93389], [16.48031, 48.93402], [16.47916, 48.93509]], "stop": "vlasatice", "foot": true}, "pesky-obchod": {"min": 3, "km": 0.22, "coords": [[16.48642, 48.93117], [16.48538, 48.93124], [16.48486, 48.93252]], "stop": "vlasatice", "foot": true}, "pesky-autobus": {"min": 3, "km": 0.22, "coords": [[16.48642, 48.93117], [16.48538, 48.93124], [16.48541, 48.93118], [16.48407, 48.93101], [16.48403, 48.93095], [16.48373, 48.93104]], "stop": "vlasatice", "foot": true}, "pesky-hriste": {"min": 4, "km": 0.26, "coords": [[16.48642, 48.93117], [16.48607, 48.9312], [16.48618, 48.93195], [16.48606, 48.93332]], "stop": "vlasatice", "foot": true}, "mikulov": {"min": 22, "km": 21.8, "coords": [[16.4886, 48.9336], [16.48866, 48.93191], [16.48952, 48.93106], [16.49204, 48.93211], [16.51577, 48.93211], [16.52277, 48.93144], [16.52554, 48.9314], [16.52768, 48.93152], [16.52982, 48.93192], [16.53112, 48.93235], [16.53341, 48.93106], [16.5342, 48.93104], [16.53578, 48.92987], [16.56501, 48.91516], [16.56753, 48.91322], [16.57155, 48.90836], [16.57378, 48.90664], [16.57606, 48.90564], [16.58198, 48.90423], [16.58413, 48.90307], [16.58541, 48.90141], [16.58967, 48.89172], [16.59091, 48.88961], [16.59271, 48.88791], [16.6009, 48.88221], [16.60265, 48.88046], [16.6036, 48.87883], [16.60827, 48.86135], [16.61289, 48.82988], [16.61341, 48.82785], [16.61451, 48.82585], [16.61742, 48.82191], [16.619, 48.82024], [16.62382, 48.81664], [16.62462, 48.81546], [16.62485, 48.81437], [16.62611, 48.8146], [16.62657, 48.81451], [16.63455, 48.80971], [16.63478, 48.80914], [16.63466, 48.80797], [16.63361, 48.8059], [16.63408, 48.80508], [16.63602, 48.80415], [16.6375, 48.80529], [16.64013, 48.80481], [16.64122, 48.80624], [16.64107, 48.80701], [16.64089, 48.80713], [16.64014, 48.80668], [16.63837, 48.80531], [16.63805, 48.80539]], "stop": "region"}}, PLAN = {"viewBox": "0 0 3072 1920", "units": [{"slug": "dum-c1", "label": "C1", "points": "910,953 841,1050 840,1119 840,1145 713,1177 794,1230 852,1268 999,1215 998,1101 1055,1023 1033,1001"}, {"slug": "dum-c2", "label": "C2", "points": "910,953 808,910 740,1000 739,1021 647,1036 647,1056 554,1075 713,1177 840,1145 841,1050"}, {"slug": "dum-c3", "label": "C3", "points": "788,934 724,877 639,841 575,920 578,1000 460,1021 554,1075 647,1056 647,1036 739,1021 740,1000"}, {"slug": "dum-c4", "label": "C4", "points": "639,841 564,810 502,885 503,909 426,921 426,934 368,944 372,961 412,987 405,990 457,1020 578,998 575,920"}, {"slug": "dum-d1", "label": "D1", "points": "435,920 410,896 404,890 401,801 368,742 256,754 232,790 232,797 101,808 103,837 124,853 153,870 267,945"}, {"slug": "dum-d2", "label": "D2", "points": "578,720 477,731 508,787 511,879 543,902 660,880 661,826 616,804 614,777"}, {"slug": "dum-d3", "label": "D3", "points": "846,850 802,836 804,836 803,760 764,699 668,710 643,736 636,744 637,783 615,787 616,804 661,826 660,880"}, {"slug": "dum-d4", "label": "D4", "points": "939,680 853,690 884,743 886,825 910,838 956,828 1007,823 980,801 978,732"}, {"slug": "dum-d5", "label": "D5", "points": "1015,765 955,748 882,804 883,896 855,903 821,909 869,925 943,912 942,825"}, {"slug": "dum-d6", "label": "D6", "points": "1286,856 1226,825 1147,802 1074,867 1071,957 991,975 1058,1002 1106,1027 1216,987 1220,913"}, {"slug": "dum-d7", "label": "D7", "points": "1299,845 1220,913 1216,978 1327,1016 1329,952 1413,877"}, {"slug": "dum-d8", "label": "D8", "points": "1456,1078 1478,1102 1492,1118 1551,1182 1550,1227 1575,1243 1622,1255 1689,1259 1759,1240 1871,1199 1875,1085 1777,1054 1780,1017 1779,1004 1701,959 1547,916 1461,995"}, {"slug": "dum-e1", "label": "E1", "points": "368,742 401,801 404,890 435,920 503,909 543,902 511,879 508,787 477,731"}, {"slug": "dum-e2", "label": "E2", "points": "764,699 804,760 805,836 846,850 910,838 897,829 886,825 889,824 884,743 853,690"}, {"slug": "dum-e3", "label": "E3", "points": "1080,784 1015,765 942,825 943,912 871,926 924,948 1012,932 1013,843"}, {"slug": "dum-e4", "label": "E4", "points": "1147,802 1080,784 1014,843 1012,932 924,948 991,975 1071,957 1074,867"}, {"slug": "dum-e5", "label": "E5", "points": "1413,877 1329,952 1327,1016 1355,1026 1434,1054 1456,1078 1461,995 1547,916"}, {"slug": "bytovy-dum-a", "label": "Bytový dům A", "points": "1115,940 998,1101 1000,1289 1302,1465 1546,1399 1551,1179 1434,1056 1432,1054"}, {"slug": "bytovy-dum-b", "label": "Bytový dům B", "points": "2566,1064 2454,915 2242,970 2216,992 2192,959 1943,1023 1824,1125 1819,1299 2055,1410 2293,1326 2346,1338 2551,1269"}]}, ORTHO = {"inner": {"nw": [16.472091, 48.944629], "se": [16.504909, 48.923069], "px": 2560, "mPerPx": 0.78}, "outer": {"nw": [16.440639, 48.965281], "se": [16.536361, 48.902399], "px": 2048, "mPerPx": 3.42}};
   var HOME = [16.4886, 48.9336];
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1178,11 +1248,16 @@ window.__pre = (function () {
   // Destination pins. A pin appears when its route has been drawn up to it; Modřice sits partway along the
   // Brno line (where its time is measured to), the others at the ends of their routes.
   var PINS = {
-    pohorelice: { ll: [16.5244, 48.9812], name: 'Pohořelice', min: 11, route: 'pohorelice' },
-    modrice:    { ll: [16.60403, 49.10536], name: 'Modřice', min: 17, route: 'brno', left: true },   // pill left of the dot, Olympia is close on its right
-    olympia:    { ll: [16.63387, 49.13819], name: 'Olympia', min: 24, route: 'olympia' },
-    spielberk:  { ll: [16.6041, 49.18203], name: 'Spielberk', min: 26, route: 'brno' },
-    aqualand:   { ll: [16.5736, 48.9024], name: 'Aqualand', min: 9, route: 'aqualand', cls: 'is-feature' },
+  // Call of 9. 12. 2026: the card is gone, its facts are on the pins. A pin shows name and minutes with a car (or a
+  // walker in the village); while its stop holds it opens to the distance, a note and, for single places, a round
+  // photo (credited in the map's corner, as the licences ask). Mikulov: OSRM car route (15. 12. 2026), its time
+  // scaled by 30 / 31.9 like the Brno ones, an estimate until the client confirms it.
+    pohorelice: { ll: [16.5244, 48.9812],  left: true, name: 'Pohořelice', min: 11, km: '8,6', note: 'obchody, škola', photo: 'pohorelice', route: 'pohorelice' },
+    modrice:    { ll: [16.60403, 49.10536], name: 'Brno', min: 17, km: '25,7', note: 'k&nbsp;hranici Modřic', route: 'brno', left: true },   // pill left of the dot, Olympia is close on its right
+    olympia:    { ll: [16.63387, 49.13819], name: 'Olympia', min: 24, km: '31', note: 'nákupy', route: 'olympia', open: '-' },
+    spielberk:  { ll: [16.6041, 49.18203], name: 'Spielberk', min: 26, km: '34,4', note: 'kanceláře', route: 'brno', open: '-' },
+    mikulov:    { ll: [16.6378, 48.8056], name: 'Mikulov', min: 22, km: '21,8', note: 'víno, gastro, zámek', route: 'mikulov', open: 'mikulov' },
+    aqualand:   { ll: [16.5736, 48.9024], name: 'Aqualand', min: 9, km: '8,3', note: 'u&nbsp;nádrží', photo: 'aqualand', route: 'aqualand', cls: 'is-feature' },
     // Walking from the site (client feedback point 9, „v rámci obce zobrazovat pěší cíle“; Nicolas, 3. 12. 2026: only
     // what matters to buyers, school, kindergarten and the like). Places from OpenStreetMap (ZŠ Vlasatice č. p. 3,
     // MŠ č. p. 436), routes on foot from the OSRM foot profile (routing.openstreetmap.de), minutes at 4.5 km/h.
@@ -1192,6 +1267,17 @@ window.__pre = (function () {
     autobus:    { ll: [16.48376, 48.93109], name: 'Autobus', min: 3, route: 'pesky-autobus', cls: 'is-foot', icon: 'autobus', left: true },
     hriste:     { ll: [16.48575, 48.93331], name: 'Hřiště', min: 4, route: 'pesky-hriste', cls: 'is-foot', icon: 'hriste' }
   };
+  // Walking distance in metres along the OSRM foot route (call of 9. 12. 2026: minutes and metres, a pram is slower
+  // than the navigation's minutes), rounded to 10 m
+  Object.keys(PINS).forEach(function (k) { var p = PINS[k]; if (p.cls === 'is-foot') p.m = Math.round(ROUTES[p.route].km * 100) * 10; });
+  // Car and walker (call of 9. 12. 2026: a car on the places reached by car, a walker in the village, so the
+  // difference in distance reads at a glance; the walker replaces the category icons)
+  // Car: a filled side view with the windows cut out and the wheels standing apart (Nicolas 15. 12.: the outline car read poorly)
+  var CAR = '<svg class="pi pc" viewBox="0 0 24 14" aria-hidden="true"><path fill-rule="evenodd" d="M3.1 10.6H2a1 1 0 0 1-1-1V8.1c0-.8.5-1.4 1.3-1.6l2.9-.7 3-3.4A2.2 2.2 0 0 1 9.9 1.6h5.2c.7 0 1.3.3 1.7.8l2.7 3.4 2.3.5c.9.2 1.6 1 1.6 1.9v1.4a1 1 0 0 1-1 1h-1.3a2.6 2.6 0 0 0-5.1 0H8.2a2.6 2.6 0 0 0-5.1 0zM8 5.6l2.1-2.4h2.6v2.4zM14.2 3.2h.9c.2 0 .4.1.5.3l1.7 2.1h-3.1z"/><circle cx="5.65" cy="10.9" r="1.9"/><circle cx="18.15" cy="10.9" r="1.9"/></svg>';
+  var WALKER = '<svg class="pi" viewBox="0 0 20 18" aria-hidden="true"><circle cx="11.2" cy="2.6" r="1.6"/><path d="M8 17l1.8-5.6 2.7 2.6V17M6 10l2.8-3.4 3.4.9 2.2 2.7M9.8 11.4L9 6.8"/></svg>';
+  // The public park in front of the houses (call of 9. 12. 2026: „chci, aby lidi věděli, že bydlí u parku“): the green
+  // wedge between the two streets west of the site: the park polygon from OpenStreetMap (via Overture Maps, 2026-11-18)
+  var PARK = [[16.48515, 48.9318], [16.48537, 48.93124], [16.48541, 48.93117], [16.4856, 48.93067], [16.48562, 48.93064], [16.48565, 48.93059], [16.48571, 48.93048], [16.48584, 48.93038], [16.48602, 48.93031], [16.48603, 48.93048], [16.48607, 48.9312], [16.48615, 48.93159], [16.48615, 48.93172], [16.48574, 48.9318], [16.48543, 48.93181]];
   // Line icons of the walking destinations (20 x 18)
   var FOOT_ICONS = {
     skola: '<path d="M3 16V8l7-5 7 5v8M8 16v-4h4v4M10 8.5v.5"/>',
@@ -1223,34 +1309,47 @@ window.__pre = (function () {
 
   // Stops in the client's order. Each stop frames what it must show (route stops: the whole route,
   // start to finish) at its own pitch and bearing, so the camera swings and zooms out and in between them.
+  // Call of 9. 12. 2026 and Mr Sadlon's note of 11. 12.: one arc from the general to the particular, always looking
+  // north from the south, never zooming out again and never turning against the scroll. The overview shows Brno,
+  // Mikulov, Pálava, the reservoirs and Vlasatice at once and draws the routes to Brno and Mikulov while the camera
+  // nearly stands; then the camera flies low over Mikulov and Pálava, along the reservoirs past Aqualand, arrives
+  // at Vlasatice with Pohořelice ahead and lands on the village. Bearings stay between -25 and -4 degrees and only
+  // ever turn one way (anticlockwise), during the holds as well (DRIFT is negative).
   var STOPS = [
-    { id: 'region',     pitch: 52, bearing: -10, fit: [[16.6084, 49.1947], [16.6378, 48.8056], HOME, [16.67, 48.86]] },
-    { id: 'pohorelice', pitch: 60, route: 'pohorelice' },      // route stops: bearing from routeBearing()
-    { id: 'brno',       pitch: 52, route: 'brno' },
-    { id: 'aqualand',   pitch: 60, route: 'aqualand' },
-    { id: 'vlasatice',  pitch: 62, bearing: 8,   fit: [[16.4775, 48.9285], [16.498, 48.9392]] }
-  ].concat(MODEL3D ? [{ id: 'site', pitch: 58 }] : [], [
+    { id: 'region',     pitch: 42, bearing: -4,  fit: [[16.6084, 49.1947], [16.6378, 48.8056], HOME, [16.672, 48.86], [16.43, 48.93]] },
+    { id: 'mikulov',    pitch: 60, bearing: -10, fit: [[16.62, 48.795], [16.66, 48.795], [16.66, 48.815], [16.62, 48.815], [16.652, 48.862]],
+      fitPhone: [[16.62, 48.797], [16.655, 48.797], [16.655, 48.812], [16.62, 48.812], [16.645, 48.83]] },   // the town close enough to read as one (15. 12.)
+    { id: 'aqualand',   pitch: 52, bearing: -16, fit: [HOME, [16.478, 48.941], [16.5736, 48.9024], [16.548, 48.896], [16.60, 48.905]], route: 'aqualand' },   // Vlasatice and the whole drive in view (15. 12.)
+    { id: 'pohorelice', pitch: 52, bearing: -20, fit: [HOME, [16.5244, 48.9812], [16.50, 48.925]], route: 'pohorelice' },
+    { id: 'vlasatice',  pitch: 62, bearing: -25, fit: [[16.4775, 48.9285], [16.498, 48.9392]] }
+  ].concat(MODEL3D ? [{ id: 'site', pitch: 60 }] : [], [
     { id: 'render',     pitch: 66, bearing: 12,  dive: true }      // dives on from the stop before it (zoom + 1.1)
   ]);
+  var APPROACH = 'pohorelice';     // the stop whose flight zooms down into the village (gradual, feedback point 1)
   // Timeline in units of 0.85 screen height. Every stop holds (route draws) and then flies to the next one.
   // Zoom into Vlasatice (client feedback 2. 12. 2026, point 1: „přiblížení je v jedné chvíli dost prudké“): the
   // flight from Aqualand down to the village covers about 16x of zoom. Originally it took 0.57 screen heights
   // with a cubic ease; the gradual version gives it 1.34 screen heights (the hold stays as long) and a sine
   // ease, whose top speed is half the cubic one. The preview switch (#compare) flips between the two.
-  var INTRO = 1.3, UNIT_VH = 0.85, DRIFT = 4;     // DRIFT: bearing drift in degrees while a stop holds
-  var LOAD3D_AT = STOPS.findIndex(function (s) { return s.id === 'brno'; });   // the stop from which the site model loads
-  var BASE_LEN = { region: 1.1, pohorelice: 1.5, brno: 1.6, aqualand: 1.5, vlasatice: 1.6, site: 1.4, render: 1.6 }, BASE_HOLD = 0.55;
+  var INTRO = 1.3, UNIT_VH = 0.85, DRIFT = -2;    // DRIFT: bearing drift in degrees while a stop holds
+  var LOAD3D_AT = STOPS.findIndex(function (s) { return s.id === 'aqualand'; });   // the stop from which the site model loads
+  var BASE_LEN = { region: 2.4, mikulov: 1.8, aqualand: 3.2, pohorelice: 3.2, vlasatice: 1.6, site: 2.0, render: 1.6 }, BASE_HOLD = 0.55;
   var gradual = !/puvodni/.test(location.hash);
   var LEN, HOLDS, starts, total;     // HOLDS: share of each stop spent in place
   function timeline() {
     LEN = Object.assign({}, BASE_LEN); HOLDS = {};
     STOPS.forEach(function (s) { HOLDS[s.id] = BASE_HOLD; });
-    if (gradual) { LEN.aqualand = 2.4; HOLDS.aqualand = BASE_LEN.aqualand * BASE_HOLD / LEN.aqualand; }
+    // The overview holds longest (the client: let the visitor linger there), while its four routes draw
+    HOLDS.region = 0.7;
+    // Aqualand and Pohořelice linger while their drive from Vlasatice draws (Nicolas 15. 12.: „jen pár frames“)
+    HOLDS.aqualand = 0.68;
+    HOLDS.site = 0.7;                 // all the places, then down onto the model, then a moment there with the button
+    if (gradual) { LEN[APPROACH] = 4.6; HOLDS[APPROACH] = BASE_LEN[APPROACH] * 0.68 / LEN[APPROACH]; }
     starts = {}; total = INTRO;
     STOPS.forEach(function (s) { starts[s.id] = total; total += LEN[s.id]; });
   }
   timeline();
-  function flightEase(id, t) { return gradual && id === 'aqualand' ? sineInOut(t) : inOut(t); }
+  function flightEase(id, t) { return (gradual && id === APPROACH) || id === 'mikulov' || id === 'aqualand' ? sineInOut(t) : inOut(t); }
   window.__sm = function () { return { starts: starts, LEN: LEN, HOLDS: HOLDS, INTRO: INTRO, UNIT_VH: UNIT_VH }; };   // for tests
 
   var section = document.getElementById('sm'), stage = document.getElementById('stage');
@@ -1318,6 +1417,23 @@ window.__pre = (function () {
         }
       }
     }
+    // The park: a green lawn and its own trees, a third of the forest's size (the client: „ty stromy jsou gigantický“),
+    // on a denser 11 m grid, so the park reads as planted public greenery from the approach on
+    var parkRing = PARK.concat([PARK[0]]);
+    feats.push({ type: 'Feature', properties: { t: 'p' }, geometry: { type: 'Polygon', coordinates: [parkRing] } });
+    if (LOOK === 'b') {
+      var pxs = PARK.map(function (q) { return q[0]; }), pys = PARK.map(function (q) { return q[1]; }), PSTEP = 7;
+      var poct = function (x, y, rad) { var o = []; for (var j = 0; j <= 8; j++) { var t = (j % 8) * Math.PI / 4 + Math.PI / 8; o.push([x / KX + rad * Math.cos(t) / KX, y / KY + rad * Math.sin(t) / KY]); } return [o]; };
+      for (var pgx = Math.floor(Math.min.apply(null, pxs) * KX / PSTEP); pgx < Math.ceil(Math.max.apply(null, pxs) * KX / PSTEP); pgx++)
+        for (var pgy = Math.floor(Math.min.apply(null, pys) * KY / PSTEP); pgy < Math.ceil(Math.max.apply(null, pys) * KY / PSTEP); pgy++) {
+          var px_ = (pgx + 0.5 + uni(-0.3, 0.3)) * PSTEP, py_ = (pgy + 0.5 + uni(-0.3, 0.3)) * PSTEP;
+          if (!inRing(px_ / KX, py_ / KY, PARK)) continue;
+          var ps = uni(0.8, 1.15), pc_ = Math.floor(rnd() * 3);
+          feats.push({ type: 'Feature', properties: { t: 't', b: 0, h: 1.3 * ps, c: 3 }, geometry: { type: 'Polygon', coordinates: poct(px_, py_, 0.3 * ps) } });
+          feats.push({ type: 'Feature', properties: { t: 't', b: 1.2 * ps, h: 3.2 * ps, c: pc_ }, geometry: { type: 'Polygon', coordinates: poct(px_, py_, 1.0 * ps) } });
+          feats.push({ type: 'Feature', properties: { t: 't', b: 3.2 * ps, h: 4.2 * ps, c: pc_ }, geometry: { type: 'Polygon', coordinates: poct(px_, py_, 0.6 * ps) } });
+        }
+    }
     if (LOOK === 'b') {                            // low-poly trees: trunk and a crown of two octagonal tiers on a jittered 80 m grid
       var TB = [16.40, 48.78, 16.72, 49.00], STEP = 80;
       var oct = function (x, y, rad) { var o = []; for (var j = 0; j <= 8; j++) { var t = (j % 8) * Math.PI / 4 + Math.PI / 8; o.push(ll([x + rad * Math.cos(t), y + rad * Math.sin(t)])); } return [o]; };
@@ -1357,6 +1473,7 @@ window.__pre = (function () {
     var fields = { id: 'look-fields', type: 'fill', source: 'look', filter: ['==', ['get', 't'], 'f'],
       paint: { 'fill-color': ['match', ['get', 'c'], 0, L.fields[0], 1, L.fields[1], 2, L.fields[2], 3, L.fields[3], 4, L.fields[4], L.fields[5]], 'fill-outline-color': L.seam } };
     st.layers.splice(1, 0, fields);
+    st.layers.splice(st.layers.indexOf(byId.town) + 1, 0, { id: 'look-park', type: 'fill', source: 'look', filter: ['==', ['get', 't'], 'p'], paint: { 'fill-color': '#9fb57f', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0, 13.5, 1] } });
     if (L.dots) byId.forest.paint = { 'fill-pattern': 'look-dots' }; else byId.forest.paint['fill-color'] = L.wood;
     byId.vine.paint = { 'fill-pattern': 'look-rows' };
     byId.town.paint['fill-color'] = L.town;
@@ -1366,6 +1483,7 @@ window.__pre = (function () {
     var wi = st.layers.indexOf(byId.water);
     st.layers.splice(wi + 1, 0, { id: 'look-shore', type: 'line', source: 'osm', filter: k('water'), paint: { 'line-color': L.shore, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 9, 1, 14, 7], 'line-blur': 1.5 } });
     byId.building.paint['fill-extrusion-color'] = L.building;
+    if (byId['building-m']) byId['building-m'].paint['fill-extrusion-color'] = L.building;
     if (LOOK === 'b') {
       byId.building.paint['fill-extrusion-height'] = 8;
       st.layers.push({ id: 'look-trees', type: 'fill-extrusion', source: 'look', minzoom: 11, filter: ['==', ['get', 't'], 't'],
@@ -1410,6 +1528,10 @@ window.__pre = (function () {
     // camera crossed a zoom level that meant up to 22 texture renders in one frame, too much for a phone.
     layers.push({ id: 'building', type: 'fill-extrusion', source: 'osm', minzoom: 13, filter: k('building'),
         paint: { 'fill-extrusion-color': C.building, 'fill-extrusion-height': 7, 'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0, 14, .95] } });
+    // Mikulov's houses (Overture Maps buildings, OSM and others, 2026-11-18) from further out: the camera flies over the
+    // town at about zoom 12, where it should read as a town (Nicolas 15. 12. 2026), not as a pale patch
+    layers.push({ id: 'building-m', type: 'fill-extrusion', source: 'osm', minzoom: 10.5, filter: k('bldm'),
+        paint: { 'fill-extrusion-color': C.building, 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 10.5, 0, 11.5, .95] } });
     // No route layers: routes are drawn on a canvas over the map (see drawRoutes). The style never changes
     // while scrolling, because any style change makes MapLibre redraw every texture draped on the terrain.
     return {
@@ -1500,20 +1622,21 @@ window.__pre = (function () {
   });
 
   // ---------- camera ----------
-  function freeBox() {
+  function freeBox(withCard) {
     // Screen area for the places a stop shows, clear of the navbar (the site's fixed navbar when the page has
     // one) and on a phone of the card at the bottom. Below the site navbar the box leaves 56 px: a route's end
     // pin is a pill centred on the point (about 14 px above it), and the bearing drift while a stop holds moves
     // the point a little. On a computer the card sits in a corner and fitStop keeps the places off it.
     var nav = document.querySelector('.navbar_component'), nh = nav ? nav.offsetHeight + 56 : 0;
-    return W / H >= 1 ? { t: Math.max(90, nh), r: 80, b: 70, l: 80 } : { t: Math.max(80, nh), r: 24, b: H - cardRect.t + 24, l: 24 };
+    // The map stops have no card any more (call of 9. 12. 2026: the facts sit on the pins); only the 3D stop keeps one
+    // The skip button sits top right and open pins show a photo and copy: the box keeps clear of both
+    return W / H >= 1 ? { t: Math.max(160, nh), r: 300, b: 170, l: 100 } : { t: Math.max(130, nh), r: 40, b: withCard && cardRect ? H - cardRect.t + 24 : 110, l: 40 };
   }
   // The card's rectangle on the stage, the largest it gets over the stops (filled with each stop's copy in turn)
   var cardRect = null;
   function measureCard() {
     var r = { l: 1e9, t: 1e9, r: 0, b: 0 };
-    Object.keys(COPY).forEach(function (id) {
-      if (id === 'render') return;
+    (MODEL3D ? ['site'] : []).forEach(function (id) {
       fillCard(id);
       r.l = Math.min(r.l, card.offsetLeft); r.t = Math.min(r.t, card.offsetTop);
       r.r = Math.max(r.r, card.offsetLeft + card.offsetWidth); r.b = Math.max(r.b, card.offsetTop + card.offsetHeight);
@@ -1587,21 +1710,29 @@ window.__pre = (function () {
     var at = ids.map(function (k) {
       var b = pins[k].querySelector('b');
       // w: the row of dot (10), gap (8) and pill, whatever place the pill has right now
-      return { q: map.project(PINS[k].ll), w: b.offsetWidth + 18, pw: b.offsetWidth, ph: b.offsetHeight, pref: PINS[k].left ? 'l' : 'r' };
+      return { q: projMark(PINS[k].ll), w: b.offsetWidth + 18, pw: b.offsetWidth, ph: b.offsetHeight, pref: PINS[k].left ? 'l' : 'r' };
     });
     var fixed = [];                         // what the pills must keep clear of besides each other: dots, home, card
     at.forEach(function (a) { fixed.push({ l: a.q.x - 6, r: a.q.x + 6, t: a.q.y - 6, b: a.q.y + 6, own: a }); });
     if (homeMark) {
-      var hq = map.project(HOME), hs = homeMark.el.firstElementChild;
+      var hq = projMark(HOME), hs = homeMark.el.firstElementChild;
       fixed.push({ l: hq.x - 9, r: hq.x - 9 + hs.offsetWidth, t: hq.y - hs.offsetHeight / 2, b: hq.y + hs.offsetHeight / 2 });
     }
-    if (cardRect) fixed.push(cardRect);
+    // As placeMarks draws it: a pill past the edge slides back onto the screen (then it may cover its own dot)
+    // The village plates (park, castle, church, town hall…) shown at this stop: a pill may cover one, at a lower cost
+    labels.forEach(function (l) {
+      if (!(cam.zoom >= l.z0 && cam.zoom < l.z1) || l.el.className.indexOf('is-plate') < 0) return;
+      var sp = l.el.firstChild, w = sp.offsetWidth || (W < 500 ? 32 : 110), h = sp.offsetHeight || 28, q = projMark(l.m.ll);
+      var x0 = l.m.lbl === 'l' ? q.x - w - 6 : l.m.lbl === 'r' ? q.x + 6 : q.x - w / 2;
+      fixed.push({ l: x0, r: x0 + w, t: q.y - h / 2, b: q.y + h / 2, soft: true });
+    });
     function rect(a, side) {
-      var x = a.q.x, y = a.q.y;
-      if (side === 'r') return { l: x - 5, r: x - 5 + a.w, t: y - a.ph / 2, b: y + a.ph / 2 };
-      if (side === 'l') return { l: x + 5 - a.w, r: x + 5, t: y - a.ph / 2, b: y + a.ph / 2 };
-      var t = side === 'u' ? y - 9 - a.ph : y + 9;
-      return { l: x - a.pw / 2, r: x + a.pw / 2, t: t, b: t + a.ph };
+      var x = a.q.x, y = a.q.y, o;
+      if (side === 'r') o = { l: x - 5, r: x - 5 + a.w, t: y - a.ph / 2, b: y + a.ph / 2 };
+      else if (side === 'l') o = { l: x + 5 - a.w, r: x + 5, t: y - a.ph / 2, b: y + a.ph / 2 };
+      else { var t = side === 'u' ? y - 9 - a.ph : y + 9; o = { l: x - a.pw / 2, r: x + a.pw / 2, t: t, b: t + a.ph }; }
+      o.d = Math.max(8 - o.l, 0) + Math.min(W - 8 - o.r, 0); o.l += o.d; o.r += o.d;
+      return o;
     }
     function hit(a, b) { return a.l < b.r + 4 && a.r > b.l - 4 && a.t < b.b + 2 && a.b > b.t - 2; }
     var SIDES = ['r', 'l', 'u', 'd'], n = ids.length, best = null, bestCost = Infinity;
@@ -1611,8 +1742,9 @@ window.__pre = (function () {
       for (i = 0; i < n && cost < bestCost; i++) {
         var r = rs[i];
         if (pick[i] !== at[i].pref) cost += pick[i] === 'u' || pick[i] === 'd' ? 2 : 1;
-        if (r.l < 6 || r.r > W - 6 || r.t < 6 || r.b > H - 6) cost += 10;
-        fixed.forEach(function (f) { if (f.own !== at[i] && hit(r, f)) cost += 10; });
+        if (r.t < 6 || r.b > H - 6) cost += 10;
+        if (r.d) cost += 3;                 // slid in from the edge: allowed, but it leaves its dot
+        fixed.forEach(function (f) { if ((f.own !== at[i] || (r.d && (pick[i] === 'l' || pick[i] === 'r'))) && hit(r, f)) cost += f.soft ? 4 : 10; });
         for (var j = i + 1; j < n; j++) if (hit(r, rs[j])) cost += 10;
       }
       if (cost < bestCost) { bestCost = cost; best = pick; }
@@ -1629,25 +1761,26 @@ window.__pre = (function () {
     section.style.height = ((total * UNIT_VH + 1) * 100) + 'svh';
     var saved = map.getCenter(), sz = map.getZoom(), sp = map.getPitch(), sb = map.getBearing();
     measureCard();
+    var walk = WALK = SITE_RING.slice();
+    Object.keys(PINS).forEach(function (k) { if (PINS[k].cls === 'is-foot') walk.push(PINS[k].ll); });
+    walk = WALK = walk.concat(PARK, [HOME]);   // the Vlasatice pin too, so every point stays in the picture
+    siteRefit = false; footRefit = false;
     cams = STOPS.map(function (s) {
       if (s.dive) return null;
-      if (s.route) return fitStop(routePts(s.route), s.pitch, routeBearing(s.route), { route: true, avoid: true });
-      if (s.id === 'site') return siteCam(s.pitch);
-      if (s.id !== 'vlasatice') return fitStop(s.fit, s.pitch, s.bearing, { avoid: true });
+      if (s.id === 'site') return siteCam(s.pitch, walk);
+      var fit = W / H < 1 && s.fitPhone || s.fit;
+      if (s.id !== 'vlasatice') return fitStop(s.route ? fit.concat(ROUTES[s.route].coords) : fit, s.pitch, s.bearing, {});
       // Vlasatice: the site and the walking destinations around it (feedback point 9), with the route margins and
       // clear of the card. The whole village (s.fit, centred on HOME for feedback point 3) made the walking routes
       // and their pills too small, on a phone they ran into each other (3. 12. 2026).
-      var walk = SITE_RING.slice();
-      Object.keys(PINS).forEach(function (k) { if (PINS[k].cls === 'is-foot') walk.push(PINS[k].ll); });
       // On a phone the places spread west to east crowded into the narrow width; looking north-west puts the line
       // from the site to the kindergarten up the screen, the site in front and the destinations ahead of it.
-      return fitStop(walk, s.pitch, W / H >= 1 ? s.bearing : -53, { avoid: true, route: true });
+      return fitStop(walk, W / H >= 1 ? s.pitch : 40, W / H >= 1 ? s.bearing : -53, { route: true });   // a phone looks down more steeply, so the places spread up the narrow screen instead of in one row
     });
     footSides(cams[STOPS.findIndex(function (s) { return s.id === 'vlasatice'; })]);
-    var v = cams[STOPS.length - 2];
-    cams[STOPS.length - 1] = { center: v.center, zoom: v.zoom + 1.1, pitch: STOPS[STOPS.length - 1].pitch, bearing: STOPS[STOPS.length - 1].bearing };
+    renderCam();
     // Intro: higher and flatter above the region and centred on screen (no card yet), the camera comes down through the clouds
-    var ic = fitCam(STOPS[0].fit, 18, STOPS[0].bearing - 12, { t: 60, r: 24, b: 60, l: 24 });
+    var ic = fitCam(STOPS[0].fit, 18, STOPS[0].bearing + 10, { t: 60, r: 24, b: 60, l: 24 });   // turns anticlockwise into the overview, like every later move
     introCam = { center: ic.center, zoom: ic.zoom - 0.35, pitch: 18, bearing: ic.bearing };
     map.jumpTo({ center: saved, zoom: sz, pitch: sp, bearing: sb });
     placeRender();
@@ -1657,17 +1790,59 @@ window.__pre = (function () {
   // long site runs up the narrow screen. The terrain for so close a view is not loaded yet while this is measured,
   // so a fit's recentring is off by the site's height (477 m as drawn): the zoom comes from the fit, corrected by eye
   // (3. 12. 2026), the centre is the middle of the site, on a computer moved so the site sits right of the card.
-  function siteCam(pitch) {
-    var land = W / H >= 1, sc = fitCam(SITE_RING, pitch, land ? 145 : 60, freeBox());
-    var c = [SITE_RING.reduce(function (a, p) { return a + p[0]; }, 0) / 4, SITE_RING.reduce(function (a, p) { return a + p[1]; }, 0) / 4];
-    sc.zoom += land ? -0.6 : 0.2;
-    if (land) {
-      var px = (cardRect.r + W) / 2 - W / 2, mpp = 40075016.686 * Math.cos(c[1] * Math.PI / 180) / (512 * Math.pow(2, sc.zoom));
-      var d = px * mpp, toLeft = (sc.bearing - 90) * Math.PI / 180;     // the ground direction of screen left
-      c = [c[0] + d * Math.sin(toLeft) / (111320 * Math.cos(c[1] * Math.PI / 180)), c[1] + d * Math.cos(toLeft) / 110540];
+  var WALK = null, siteRefit = false, footRefit = false;
+  function renderCam() {
+    modelFit();
+    var v = modelCam || cams[STOPS.length - 2];
+    cams[STOPS.length - 1] = { center: v.center, zoom: v.zoom + (modelCam ? 0.7 : 1.1), pitch: STOPS[STOPS.length - 1].pitch, bearing: v.bearing - 3 };   // keeps turning the same little way
+  }
+  // The close view of the site is fitted again once the camera is over the village: only then is the terrain there
+  // loaded in detail, and at that zoom its height moved the walking places up by about 40 px (the kindergarten was
+  // cut off at the top, 15. 12. 2026)
+  function refitSite() {
+    var si = STOPS.findIndex(function (s) { return s.id === 'site'; });
+    if (si < 0 || siteRefit) return;
+    siteRefit = true; cams[si] = siteCam(STOPS[si].pitch, WALK); renderCam();
+  }
+  function siteCam(pitch, walk) {
+    // Same angle as the village stop, a little further turned the same way, and every walking place still in the
+    // picture: the camera tilts down onto the model and frames it beside the card, it never swings round it and
+    // never cuts the kindergarten off (Nicolas 15. 12. 2026: „úhel vlevo dole, ať je furt vidět vše, pak jen
+    // přibližme 3D model“). Before, it turned 170° to the render's north-west view and for a moment showed nothing.
+    var land = W / H >= 1, vb = STOPS.filter(function (s) { return s.id === 'vlasatice'; })[0].bearing, b = (land ? vb : -53) - 3;
+    // As close as the walking places allow: the tightest box around them that still clears the navbar, the skip
+    // button and the pills, so the model comes nearer than at the village stop and nothing is cut
+    var nav = document.querySelector('.navbar_component'), t = Math.max(land ? 120 : 110, nav ? nav.offsetHeight + 70 : 0);
+    // checked against where the pins are really drawn (projMark), not map.project
+    var box = land ? { t: t, r: 140, b: 60, l: 120 } : { t: t, r: 60, b: 50, l: 60 };
+    return fitMarks(walk, land ? pitch : 46, b, box);
+  }
+  // Close up and steep, the first-order recentring of fitCam leaves the far places too high: check the real
+  // projections and step out and across until every place is inside the box
+  function fitMarks(pts, pitch, bearing, box) {
+    var cam = fitCam(pts, pitch, bearing, box);
+    for (var k = 0; k < 40; k++) {
+      map.jumpTo(cam);
+      var bb = bboxMarks(pts), bw = W - box.l - box.r, bh = H - box.t - box.b;
+      if (bb[0] >= box.l - 1 && bb[1] >= box.t - 1 && bb[2] <= W - box.r + 1 && bb[3] <= H - box.b + 1) break;
+      if (bb[2] - bb[0] > bw || bb[3] - bb[1] > bh) { cam.zoom -= 0.04; continue; }
+      var dx = (box.l + bw / 2) - (bb[0] + bb[2]) / 2, dy = (box.t + bh / 2) - (bb[1] + bb[3]) / 2, c = map.unproject([W / 2 - dx, H / 2 - dy]);
+      cam.center = [c.lng, c.lat];
     }
-    sc.center = c;
-    return sc;
+    return cam;
+  }
+  // The second half of the 3D stop: from every place in the picture the camera comes down onto the model alone,
+  // where the "Projít se areálem" button shows (Nicolas 15. 12. 2026: „na konečných frames by se na něj měl přiblížit“)
+  var modelCam = null;
+  function modelFit() {
+    var si = STOPS.findIndex(function (s) { return s.id === 'site'; });
+    if (si < 0) return;
+    var v = cams[si], land = W / H >= 1;
+    // Centred on the middle of the site and as close as fits its 150 m across into about half the screen width (a
+    // fit to the ring was off: the model stands on the terrain's height, known only once it is loaded)
+    var mid = siteLL(56, 111), mpp = 40075016 * Math.cos(mid[1] * Math.PI / 180) / 512, want = land ? W * 0.5 : W * 0.85;
+    var z = Math.log2(want * mpp / 150);
+    modelCam = { center: mid, zoom: Math.max(z, v.zoom), pitch: v.pitch, bearing: v.bearing };
   }
   function sample(coords, n) { var out = []; for (var i = 0; i < n; i++) out.push(coords[Math.round(i * (coords.length - 1) / (n - 1))]); return out; }
   // What a route stop frames: its route and the branches drawn with it (Olympia off the Brno line)
@@ -1760,6 +1935,19 @@ window.__pre = (function () {
     var db = ((b.bearing - a.bearing + 540) % 360) - 180;
     return { center: [lonOf(x), latOf(y)], zoom: z, pitch: a.pitch + (b.pitch - a.pitch) * t, bearing: a.bearing + db * t };
   }
+  // Flights between views that both show Vlasatice: the village keeps its place on screen, moving in a straight line
+  // from where it is in the one view to where it is in the next, while the zoom changes. Vlasatice never leaves the
+  // picture on the way in (Nicolas 15. 12. 2026: „musí být úhel, aby bylo furt vidět všechno celou dobu“).
+  // From the village down to the model the site itself is the fixed point, so the camera only comes closer to it
+  var ANCHORED = { aqualand: HOME, pohorelice: HOME, vlasatice: SITE.ll };
+  function lerpAnchored(a, b, t, at) {
+    var z = a.zoom + (b.zoom - a.zoom) * t, hx = mx(at[0]), hy = my(at[1]);
+    var ka = Math.pow(2, a.zoom), kb = Math.pow(2, b.zoom), kz = Math.pow(2, -z);
+    var pax = (mx(a.center[0]) - hx) * ka, pay = (my(a.center[1]) - hy) * ka, pbx = (mx(b.center[0]) - hx) * kb, pby = (my(b.center[1]) - hy) * kb;
+    var x = hx + (pax + (pbx - pax) * t) * kz, y = hy + (pay + (pby - pay) * t) * kz;
+    var db = ((b.bearing - a.bearing + 540) % 360) - 180;
+    return { center: [lonOf(x), latOf(y)], zoom: z, pitch: a.pitch + (b.pitch - a.pitch) * t, bearing: a.bearing + db * t };
+  }
   function inOut(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }   // cubic in-out, as in the first prototype
   function power1InOut(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   function sineInOut(t) { return (1 - Math.cos(Math.PI * t)) / 2; }
@@ -1781,24 +1969,46 @@ window.__pre = (function () {
     'Pálava': '<path d="M1 14 6 5l3 4 3-6 7 11z"/>',
     'Mikulov': '<path d="M3 14V7h3v2h2V5h4v4h2V7h3v7zM10 5V2"/>',
     'Novomlýnské nádrže': '<path d="M1 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0M1 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
-    'Brno': '<path d="M2 14V8l4-3 4 3 4-3 4 3v6zM6 5V2M14 5V2"/>'
+    'Brno': '<path d="M2 14V8l4-3 4 3 4-3 4 3v6zM6 5V2M14 5V2"/>',
+    'Zámek': '<path d="M2 15V6h3v2h2V4h6v4h2V6h3v9zM8 15v-3h4v3M10 4V1.5"/>',
+    'Kostel': '<path d="M10 1v4M8.5 2.5h3M6 15V8l4-3 4 3v7M3 15h14M9 15v-3h2v3"/>',
+    'Obecní úřad a pošta': '<path d="M2 15h16M3 15V7h14v8M1.5 7 10 2l8.5 5M6 9v4M10 9v4M14 9v4"/>',
+    'Fotbalové hřiště': '<path d="M10 2a6 6 0 1 0 0 12 6 6 0 1 0 0-12zM10 5.5l2.4 1.8-.9 2.8H8.5l-.9-2.8z"/>',
+    'Rybník': '<path d="M2 8c3-4 8-4 11 0-3 4-8 4-11 0zM13 8l4-3v6z"/>'
   };
   var WAVES = '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 6c2-2 4-2 6 0s4 2 6 0 4-2 6 0M1 11c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>';
+  function photoSrc(p) { return (/^data:/.test(p.src) ? '' : assets) + p.src; }
+  var PARK_C = [PARK.reduce(function (a, p) { return a + p[0]; }, 0) / PARK.length, PARK.reduce(function (a, p) { return a + p[1]; }, 0) / PARK.length];
   function addMarkers() {
-    [['Brno', 16.6084, 49.1947, 'is-city', 0, 10.6, 'spielberk'], ['Mikulov', 16.6378, 48.8056, '', 0, 10.8], ['Pálava', 16.662, 48.842, 'is-city', 0, 12],
-     ['Novomlýnské nádrže', 16.588, 48.912, 'is-water', 0, 12.6], ['Pohořelice', 16.5244, 48.9812, '', 0, 11.2, 'pohorelice'],
-     ['Pasohlávky', 16.548, 48.896, '', 10.4, 13], ['Přibice', 16.574, 48.955, '', 10.4, 13]].forEach(function (l) {
-      var icon = LOOK && ICONS[l[0]] ? '<svg viewBox="0 0 20 16" aria-hidden="true">' + ICONS[l[0]] + '</svg>' : '';
-      labels.push({ el: marker([l[1], l[2]], '<span>' + icon + l[0] + '</span>', 'lbl is-off ' + l[3]).el, z0: l[4], z1: l[5], pin: l[6] });
+    // The four places everyone in South Moravia knows, on coloured plates like Vlasatice (call of 9. 12. 2026), and
+    // Pohořelice; small villages nobody looks for (Přibice, Pasohlávky) are gone. Pálava opens with its photo while
+    // the camera flies over it. [name, lon, lat, class, from zoom, to zoom, pin that replaces it, stop with photo, photo]
+    [['Brno', 16.6084, 49.1947, 'is-plate', 0, 12, 'modrice'], ['Mikulov', 16.6378, 48.8056, 'is-plate', 0, 12.5, 'mikulov'],
+     ['Pálava', 16.652, 48.862, 'is-plate', 0, 13, null, 'mikulov', 'region'],
+     ['Novomlýnské nádrže', 16.588, 48.912, 'is-plate is-water', 0, 12.8], ['Pohořelice', 16.5244, 48.9812, '', 0, 12, 'pohorelice'],
+     ['Park', PARK_C[0], PARK_C[1], 'is-plate is-park', 13.8, 22],
+     // What the village offers, so the map is not „chudá“ (call of 9. 12. 2026): church, town hall with the post office,
+     // the football ground and the pond of a fishing village. Places from OpenStreetMap via Overture Maps (2026-11-18).
+     ['Zámek', 16.47825, 48.93378, 'is-plate is-poi', 13.8, 22],
+     ['Kostel', 16.48366, 48.93361, 'is-plate is-poi is-l', 13.8, 22], ['Obecní úřad a pošta', 16.48405, 48.93398, 'is-plate is-poi is-r', 13.8, 22],
+     ['Fotbalové hřiště', 16.49245, 48.933, 'is-plate is-poi is-l', 13.8, 22],
+     ['Rybník', 16.48977, 48.93693, 'is-plate is-water is-poi', 13.8, 22, null, null, null, 'rybářská obec, výlov']].forEach(function (l) {
+      var icon = ICONS[l[0]] ? '<svg viewBox="0 0 20 16" aria-hidden="true">' + ICONS[l[0]] + '</svg>' : '';
+      var ph = l[8] ? '<img class="pp" src="' + photoSrc(PHOTO[l[8]]) + '" alt="' + PHOTO[l[8]].alt + '" decoding="async">' : '';
+      var lm = marker([l[1], l[2]], '<span>' + ph + icon + l[0] + (l[9] ? '<small>' + l[9] + '</small>' : '') + '</span>', 'lbl is-off ' + l[3]);
+      lm.lbl = / is-l\b/.test(l[3]) ? 'l' : / is-r\b/.test(l[3]) ? 'r' : 'c';
+      labels.push({ el: lm.el, m: lm, z0: l[4], z1: l[5], pin: l[6], at: l[7], photo: l[8] });
     });
     Object.keys(PINS).forEach(function (id) {
       var p = PINS[id];
       p.at = Math.min(shareAt(p.route, p.ll), 0.98);
-      var icon = p.cls === 'is-feature' ? WAVES : p.icon ? '<svg viewBox="0 0 20 18" aria-hidden="true">' + FOOT_ICONS[p.icon] + '</svg>' : '';
-      pinMark[id] = marker(p.ll, '<span><i></i><b>' + icon + '<span class="pn">' + p.name + '</span> <strong>' + p.min + '&nbsp;min</strong></b></span>', 'pin is-off ' + (p.cls || ''));
-      pins[id] = pinMark[id].el;
+      var foot = p.cls === 'is-foot', icon = foot ? WALKER : CAR;
+      var detail = foot ? '<em class="pm">' + p.m + '&nbsp;m</em>' : p.km ? '<em class="pd"><span>' + p.km + '&nbsp;km</span><span>' + p.note + '</span></em>' : '';
+      var ph = p.photo ? '<img class="pp" src="' + photoSrc(PHOTO[p.photo]) + '" alt="' + PHOTO[p.photo].alt + '" decoding="async">' : '';
+      pinMark[id] = marker(p.ll, '<span><i></i><b>' + icon + '<span class="pt"><span class="pn">' + p.name + '</span> <strong>' + p.min + '&nbsp;min</strong>' + detail + '</span></b>' + ph + '</span>', 'pin is-off ' + (p.cls || ''));
+      pins[id] = pinMark[id].el; pinMark[id].car = true;   // every pin's pill keeps on the screen
     });
-    homeMark = marker(HOME, '<span><i></i><b>Vlasatice</b></span>', 'pin is-home');
+    homeMark = marker(HOME, '<span><i></i><b>Vlasatice</b></span>', 'pin is-home'); homeMark.car = true;
   }
   // Own projection with the map's current matrix (MapLibre 5.6 internals, the version is pinned): the same
   // screen position as map.project, plus the clip-space w, the distance in front of the camera. map.project
@@ -1814,6 +2024,19 @@ window.__pre = (function () {
     if (!e && map.terrain) { e = map.terrain.getElevationForLngLatZoom(new maplibregl.LngLat(ll[0], ll[1]), 11); if (e) obj[i] = e; }
     return e || DEF_ELEV;
   }
+  // A place on the screen exactly as its pin is drawn (terrain height at zoom 11 as in placeMarks), for the current
+  // camera. map.project put the village's places some 40 px lower than their pins at close zoom (15. 12. 2026).
+  var projElev = {};
+  function projMark(ll) {
+    camMatrix();
+    var h = hom(ll[0], ll[1], elevOf(projElev, ll[0] + ',' + ll[1], ll));
+    return { x: h[0] / h[2], y: h[1] / h[2] };
+  }
+  function bboxMarks(pts) {
+    var b = [Infinity, Infinity, -Infinity, -Infinity];
+    pts.forEach(function (p) { var q = projMark(p); b[0] = Math.min(b[0], q.x); b[1] = Math.min(b[1], q.y); b[2] = Math.max(b[2], q.x); b[3] = Math.max(b[3], q.y); });
+    return b;
+  }
   function hom(lon, lat, z) {
     var X = mx(lon) * WS, Y = my(lat) * WS, M = PM;
     return [M[0] * X + M[4] * Y + M[8] * z + M[12], M[1] * X + M[5] * Y + M[9] * z + M[13], M[3] * X + M[7] * Y + M[11] * z + M[15]];
@@ -1828,7 +2051,17 @@ window.__pre = (function () {
       if (m.vis !== vis) { m.vis = vis; m.el.style.visibility = vis ? '' : 'hidden'; }
       if (!vis) { m.x = -1e4; m.y = -1e4; continue; }
       m.x = h[0] / h[2]; m.y = h[1] / h[2];
-      m.el.style.transform = 'translate3d(' + m.x.toFixed(1) + 'px,' + m.y.toFixed(1) + 'px,0) translate(-50%,-50%)';
+      // A plate near the edge slides back onto the screen, its point stays put (on a phone Pálava and the town hall
+      // were cut in half); the width is measured once per state of the plate
+      var dx = 0;
+      if ((m.lbl || m.car) && m.x > 0 && m.x < W && m.el.className.indexOf('is-off') < 0) {   // only a place that is itself on the screen
+        if (m.wk !== m.el.className) { m.wk = m.el.className; m.w = m.el.firstChild.offsetWidth; }
+        var cl = m.el.classList, w = m.w, side = m.car ? (cl.contains('is-up') || cl.contains('is-down') ? 'c' : cl.contains('is-left') ? 'L' : 'R') : m.lbl;
+        var x0 = side === 'l' ? m.x - w - 6 : side === 'r' ? m.x + 6 : side === 'L' ? m.x + 7 - w : side === 'R' ? m.x - 7 : m.x - w / 2;
+        dx = Math.max(8 - x0, 0) + Math.min(W - 8 - (x0 + w), 0);
+      }
+      if (m.car) { if (m.dx !== Math.round(dx)) { m.dx = Math.round(dx); m.el.firstChild.style.setProperty('--dx', m.dx + 'px'); } dx = 0; }   // a pin's dot stays on its place, only the pill slides
+      m.el.style.transform = 'translate3d(' + (m.x + dx).toFixed(1) + 'px,' + m.y.toFixed(1) + 'px,0) translate(-50%,-50%)';
     }
   }
 
@@ -1903,27 +2136,32 @@ window.__pre = (function () {
     }
   }
   var routesBlank = true;
+  var routeFade = 1;
   function drawRoutes(st, cam) {
-    var any = Object.keys(st).some(function (id) { return st[id].state !== 'hidden' && st[id].p > 0; });
+    var any = routeFade > 0.001 && Object.keys(st).some(function (id) { return !ROUTES[id].foot && st[id].state !== 'hidden' && st[id].p > 0; });
     if (!any && routesBlank) return;
     rctx.clearRect(0, 0, W, H); routesBlank = !any;
     if (!any) return;
     var zt = (Math.min(Math.max(cam.zoom, 9), 14) - 9) / 5, lw = 3.5 + 2.5 * zt, cw = 7 + 5 * zt;   // widths of the old map layers
     // Earlier routes first, faded; the current one on top, cream casing under a forest line
     Object.keys(st).forEach(function (id) {
-      if (st[id].state === 'done' && !ROUTES[id].foot) routeLines(RT[id], 1).forEach(function (l) { strokeRuns(l, lw * 0.85, 'rgba(78,102,80,.4)', true); });
+      var o = st[id].state === 'done' ? 1 : st[id].state === 'active' ? st[id].out : 0;
+      if (o <= 0 || ROUTES[id].foot) return;
+      rctx.globalAlpha = o * routeFade;
+      routeLines(RT[id], st[id].p).forEach(function (l) { strokeRuns(l, lw * 0.85, 'rgba(78,102,80,.4)', true); });
     });
     Object.keys(st).forEach(function (id) {
       if (st[id].state !== 'active' || st[id].p <= 0) return;
       var lines = routeLines(RT[id], st[id].p);
-      if (ROUTES[id].foot) {          // on foot: a thinner dotted line on a light casing
-        lines.forEach(function (l) { strokeRuns(l, cw * 0.55, C.cream); });
-        rctx.setLineDash([0.1, lw * 1.1]); lines.forEach(function (l) { strokeRuns(l, lw * 0.75, C.forest); }); rctx.setLineDash([]);
-        return;
-      }
+      // On foot no line (call of 9. 12. 2026): it cut through the village and suggested one path where people
+      // walk many ways; the larger pins with minutes and metres say it
+      if (ROUTES[id].foot) return;
+      rctx.globalAlpha = (1 - st[id].out) * routeFade;
+      if (rctx.globalAlpha <= 0) return;
       lines.forEach(function (l) { strokeRuns(l, cw, C.cream); });
       lines.forEach(function (l) { strokeRuns(l, lw, C.forest); });
     });
+    rctx.globalAlpha = 1;
   }
 
   // ---------- render with clickable houses (areas from the Nabídka site plan) ----------
@@ -2241,7 +2479,8 @@ window.__pre = (function () {
   }
 
   // ---------- frame ----------
-  var lastU = null;
+  var lastU = null, mapSkip = document.getElementById('mapSkip'), mapSkipOn = false, photoCredit = document.getElementById('photoCredit'), creditKey = '';
+  mapSkip.addEventListener('click', skipToHouses);
   function frame(u, force) {
     if (u === lastU && !force) return;
     lastU = u;
@@ -2272,8 +2511,10 @@ window.__pre = (function () {
       var a0 = withDrift(cams[i], -DRIFT), a1 = withDrift(cams[i], DRIFT);
       var last_ = i === STOPS.length - 1;
       var hold = HOLDS[id];
-      if (f < hold || last_) cam = reduce ? cams[i] : lerpCam(a0, a1, Math.min(f / hold, 1));
-      else cam = reduce ? cams[i + 1] : lerpCam(a1, withDrift(cams[i + 1], -DRIFT), flightEase(id, (f - hold) / (1 - hold)));
+      if (id === 'site' && modelCam) a1 = withDrift(modelCam, DRIFT);   // everything first, then down onto the model
+      var ht = id === 'site' && modelCam ? smooth((f / hold - 0.2) / 0.65) : Math.min(f / hold, 1);
+      if (f < hold || last_) cam = reduce ? (id === 'site' && modelCam ? modelCam : cams[i]) : lerpCam(a0, a1, ht);
+      else cam = reduce ? cams[i + 1] : (ANCHORED[id] ? lerpAnchored : lerpCam)(a1, withDrift(cams[i + 1], -DRIFT), flightEase(id, (f - hold) / (1 - hold)), ANCHORED[id]);
     }
     // Under the render the map is never seen: stop drawing it there
     var mapOn = id !== 'render';
@@ -2281,11 +2522,16 @@ window.__pre = (function () {
     if (!mapOn) walkCta.classList.remove('is-on');
     attrib.style.visibility = mapOn ? '' : 'hidden';     // map credits only while the map shows (the render is the studio's)
 
-    var cardId = u < INTRO * 0.6 ? null : (id || 'region');
+    // The map stops have no card (call of 9. 12. 2026), nor has the 3D site (15. 12.): it would cover the walking
+    // places; the button on the model leads into the walk-through, the skip button stays top right
+    var cardId = id === 'render' ? id : null;
     if (veil > 0.3 && id !== 'render') cardId = null;          // card leaves as the clouds close
     if (id === 'render' && f < 0.28) cardId = null;            // and comes back once they have parted
     showCard(cardId);
-    if (compare) compare.style.visibility = id === 'render' ? 'hidden' : '';
+    // Skip to the house picker: one fixed control in the top right corner for the whole map (call of 9. 12. 2026),
+    // not tied to any place; from the end of the intro until the picker itself
+    var skipOn = u > INTRO * 0.5 && id !== 'render';
+    if (skipOn !== mapSkipOn) { mapSkipOn = skipOn; mapSkip.classList.toggle('is-on', skipOn); }
     bar.style.transform = 'scaleX(' + (i >= 0 ? f : 0).toFixed(3) + ')';
 
     // Routes: the current one draws from Vlasatice to its end during its stop; earlier ones fade back,
@@ -2293,16 +2539,38 @@ window.__pre = (function () {
     var st = {};
     Object.keys(ROUTES).forEach(function (rid) {
       var sid = ROUTES[rid].stop || ROUTES[rid].from || rid, si = STOPS.findIndex(function (s) { return s.route === sid || s.id === sid; });
-      // drawn over the hold, from 7 % to 85 % of it; a branch draws once the main line has passed its start,
-      // so both reach their ends together
-      var p = i < si ? 0 : i > si ? 1 : reduce ? 1 : Math.min(Math.max((f / HOLDS[sid] - 0.0727) / 0.7818, 0), 1);
+      // drawn over the first half of the hold (5 % to 50 %), so the place and its pin then stay in view for the
+      // other half (Nicolas 15. 12. 2026: Aqualand and Pohořelice showed „jen pár frames“); a branch draws once the
+      // main line has passed its start, so both reach their ends together
+      var p = i < si ? 0 : i > si ? 1 : reduce ? 1 : Math.min(Math.max((f / HOLDS[sid] - 0.05) / 0.45, 0), 1);
       if (ROUTES[rid].from) p = Math.min(Math.max((p - RT[rid].start) / (1 - RT[rid].start), 0), 1);
-      st[rid] = { p: p, state: i < si ? 'hidden' : i === si ? 'active' : 'done' };
+      // leaving its stop, the route fades smoothly into the faint line of the earlier ones instead of switching
+      var h = si >= 0 ? HOLDS[STOPS[si].id] : 1, out = i === si && f > h && !reduce ? smooth((f - h) / (1 - h)) : 0;
+      st[rid] = { p: p, state: i < si ? 'hidden' : i === si ? 'active' : 'done', out: out };
     });
-    Object.keys(PINS).forEach(function (id) {
-      var r = st[PINS[id].route];
-      pins[id].classList.toggle('is-off', r.p < PINS[id].at || (!!ROUTES[PINS[id].route].foot && r.state === 'done'));
-      pins[id].classList.toggle('is-done', r.state === 'done');
+    // Over Vlasatice the drives have said their part: all lines fade out during the second half of the flight down
+    // to the village and stay away (Nicolas 15. 12. 2026)
+    var aiR = STOPS.findIndex(function (s) { return s.id === APPROACH; }), hR = HOLDS[APPROACH];
+    routeFade = i > aiR ? 0 : i === aiR && f > hR ? 1 - smooth(((f - hR) / (1 - hR) - 0.4) / 0.45) : 1;
+    // Walking places come on while the camera is still flying down to the village, as soon as the houses read,
+    // all at once and before the camera stops (Nicolas 15. 12. 2026: „naskočily pozdě“)
+    var ai = STOPS.findIndex(function (s) { return s.id === APPROACH; });
+    // Walking pills and village plates only once the camera is down over the village, all at once (Nicolas 15. 12.
+    // 2026: from as far out as Pohořelice they were already on)
+    var footOn = i > ai || (i === ai && f > HOLDS[APPROACH] + (1 - HOLDS[APPROACH]) * 0.85), villageOn = footOn;
+    // Once the village is in view its terrain is loaded in detail: the pills' sides and the close view of the site
+    // are worked out again against the real heights (at load they were off by some 40 px)
+    if (footOn && !footRefit && !reduce) { footRefit = true; footSides(cams[ai + 1]); refitSite(); }
+    var credits = [];
+    Object.keys(PINS).forEach(function (pid) {
+      var P = PINS[pid], r = st[P.route], foot = !!ROUTES[P.route].foot;
+      // Walking places: all at once as the camera reaches the village, and they stay over the 3D site (15. 12.)
+      var off = foot ? !footOn || id === 'render' || (id === 'site' && f > HOLDS.site * 0.3) : r.p < P.at;   // the walking pills leave as the camera comes down onto the model
+      var openAt = P.open || ROUTES[P.route].stop || P.route, open = !off && (id === openAt || foot) && (i < STOPS.length - 1);
+      pins[pid].classList.toggle('is-off', off);
+      pins[pid].classList.toggle('is-done', r.state === 'done' && !open);
+      pins[pid].classList.toggle('is-open', open);
+      if (open && P.photo) credits.push(PHOTO[P.photo]);
     });
 
     // Map, routes and pins in the same frame: the map is drawn now (redraw) rather than on MapLibre's own
@@ -2313,7 +2581,7 @@ window.__pre = (function () {
       // The large "Projít se areálem" button floats over the middle of the site, 34 m above the ground (clear of the
       // roofs, not over a row of houses), while the 3D
       // stop holds and the model is in (not over the clouds after it, not while the viewer is open)
-      var wOn = id === 'site' && f < HOLDS.site + 0.12 && site3dState === 2 && !frame3;
+      var wOn = id === 'site' && f > HOLDS.site * 0.6 && f < HOLDS.site + 0.12 && site3dState === 2 && !frame3;
       if (wOn) {
         var wh = hom(WALK_AT[0], WALK_AT[1], siteElev + 34);
         if (wh[2] > NEAR) walkCta.style.transform = 'translate3d(' + (wh[0] / wh[2]).toFixed(1) + 'px,' + (wh[1] / wh[2]).toFixed(1) + 'px,0) translate(-50%,-50%)';
@@ -2321,7 +2589,7 @@ window.__pre = (function () {
       }
       walkCta.classList.toggle('is-on', wOn);
       // Orthophoto: fades in over the second half of the flight from Aqualand, stays for the Vlasatice stop
-      var hq = HOLDS.aqualand, orthoOp = id === 'vlasatice' ? 1 : id === 'aqualand' && f > hq ? (reduce ? 0 : smooth(((f - hq) / (1 - hq) - 0.45) / 0.5)) : 0;
+      var hq = HOLDS[APPROACH], orthoOp = id === 'vlasatice' ? 1 : id === APPROACH && f > hq ? (reduce ? 0 : smooth(((f - hq) / (1 - hq) - 0.45) / 0.5)) : 0;
       if (LOOK === 'b') orthoOp = 0;                 // diorama: the village stays a model
       // Right after loading (orthoWarm frames) the images are drawn once at an invisible opacity: the browser
       // uploads them to the GPU the first time they are drawn, a long frame that costs nothing while the
@@ -2334,19 +2602,36 @@ window.__pre = (function () {
         placeOrtho(0, true);
         map.jumpTo(cam); camMatrix();
       } else placeOrtho(orthoOp, false);
+      var sideMoved = false;
       Object.keys(pins).forEach(function (rid) {
-        var p = PINS[rid];
-        pins[rid].classList.toggle('is-left', p.cls === 'is-foot' ? p.side === 'l' : !!p.left || pinMark[rid].x > W - 170);
+        var p = PINS[rid], was = pins[rid].className;
+        pins[rid].classList.toggle('is-left', p.cls === 'is-foot' ? p.side === 'l' : !!p.left || pinMark[rid].x > W - (W < 500 ? 230 : 170));
         if (p.cls === 'is-foot') { pins[rid].classList.toggle('is-up', p.side === 'u'); pins[rid].classList.toggle('is-down', p.side === 'd'); }
+        if (pins[rid].className !== was) sideMoved = true;
       });
+      // A pill that changed sides after the marks were placed keeps the old slide onto the screen until the camera
+      // moves again; when the scroll stops right then, the bus stop pill sat over the playground (15. 12. 2026)
+      if (sideMoved) placeMarks();
     }
 
     // Labels by zoom; a label gives way to its pin once that route is drawn
     var z = cam.zoom;
     labels.forEach(function (l) {
-      var on = u > INTRO * 0.5 && z >= l.z0 && z < l.z1 && !(l.pin && !pins[l.pin].classList.contains('is-off'));
+      // The village plates (park, castle, church…) come with the walking pills, on the view of Vlasatice itself, not
+      // already far out over Pohořelice (Nicolas 15. 12. 2026)
+      var on = u > INTRO * 0.5 && z >= l.z0 && z < l.z1 && (l.z0 < 13.8 || villageOn) && !(l.pin && !pins[l.pin].classList.contains('is-off'))
+        && l.m.y > 20 && l.m.y < H - 10 && l.m.x > -40 && l.m.x < W + 40;   // a label never shows off the map
+      var open = on && !!l.at && id === l.at;
       l.el.classList.toggle('is-off', !on);
+      l.el.classList.toggle('is-open', open);
+      if (open && l.photo) credits.push(PHOTO[l.photo]);
     });
+    // Photo credits in the map's corner while a photo shows (CC BY-SA asks for the author and the licence)
+    var ck = credits.map(function (p) { return p.by; }).join('|');
+    if (ck !== creditKey) {
+      creditKey = ck;
+      photoCredit.innerHTML = credits.length ? 'Foto: ' + credits.map(function (p) { return '<a href="' + p.url + '" target="_blank" rel="noopener">' + p.by + '</a>, ' + p.lic; }).join(' · ') + ' · ' : '';
+    }
 
     // Render: in place under the clouds for the whole last stop, clickable once they have parted
     render.style.visibility = id === 'render' ? 'visible' : 'hidden';
